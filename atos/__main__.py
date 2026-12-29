@@ -137,18 +137,24 @@ def cmd_bench(args: argparse.Namespace) -> int:
         open_cap_path = cap_dir / "rq4_open_loop_96.json"
         closed_cap_path = cap_dir / "rq4_closed_loop_48.json"
         mcp_cap_path = cap_dir / "rq4_realistic_mcp_96.json"
+        ug_cap_path = cap_dir / "rq4_ug_only_no_worlds_96.json"
 
         if args.capture_rq4 and not args.offline:
-            from experiments.rq4_copilot import capture_rq4_realistic_mcp_proposals
+            from experiments.rq4_copilot import (
+                capture_rq4_realistic_mcp_proposals,
+                capture_rq4_ug_only_proposals,
+            )
 
             capture_rq4_proposals(rq4_manifest, cap_dir)
             capture_rq4_realistic_mcp_proposals(rq4_manifest, cap_dir)
+            capture_rq4_ug_only_proposals(rq4_manifest, cap_dir)
 
         if open_cap_path.exists():
             open_cap = json.loads(open_cap_path.read_text(encoding="utf-8"))
             closed_cap = json.loads(closed_cap_path.read_text(encoding="utf-8")) if closed_cap_path.exists() else None
             mcp_cap = json.loads(mcp_cap_path.read_text(encoding="utf-8")) if mcp_cap_path.exists() else None
-            rq4_metrics = evaluate_captured_rq4(rq4_manifest, open_cap, closed_cap, mcp_cap)
+            ug_cap = json.loads(ug_cap_path.read_text(encoding="utf-8")) if ug_cap_path.exists() else None
+            rq4_metrics = evaluate_captured_rq4(rq4_manifest, open_cap, closed_cap, mcp_cap, ug_cap)
             (out_dir / "rq4_metrics.json").write_text(json.dumps(rq4_metrics, indent=2), encoding="utf-8")
 
         print(json.dumps({"status": "ok", "results_dir": str(out_dir)}))

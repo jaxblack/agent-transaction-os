@@ -78,12 +78,16 @@ def generate_paper_artifacts(results_dir: Path, out_dir: Path) -> dict[str, str]
         ("MainPGC", _pct(m_sum["P"]["guaranteed_completion_rate"])),
         ("MainBSevenGC", _pct(m_sum["B7"]["guaranteed_completion_rate"])),
         ("MainBFiveGC", _pct(m_sum["B5"]["guaranteed_completion_rate"])),
+        ("MainBFivePlusGC", _pct(m_sum["B5_plus"]["guaranteed_completion_rate"])),
         ("MainBSixGC", _pct(m_sum["B6"]["guaranteed_completion_rate"])),
         ("MainBOneDup", _pct(m_sum["B1"]["instance_duplicate_rate"])),
         ("MainPNoMixedGC", _pct(m_sum["P_no_mixed"]["guaranteed_completion_rate"])),
         ("BootPMinusBFiveGC", _pct(boot["P_minus_B5_guaranteed_completion"]["mean_diff"])),
         ("BootPMinusBFiveGCLo", _pct(boot["P_minus_B5_guaranteed_completion"]["ci_low"])),
         ("BootPMinusBFiveGCHi", _pct(boot["P_minus_B5_guaranteed_completion"]["ci_high"])),
+        ("BootPMinusBFivePlusGC", _pct(boot["P_minus_B5_plus_guaranteed_completion"]["mean_diff"])),
+        ("BootPMinusBFivePlusGCLo", _pct(boot["P_minus_B5_plus_guaranteed_completion"]["ci_low"])),
+        ("BootPMinusBFivePlusGCHi", _pct(boot["P_minus_B5_plus_guaranteed_completion"]["ci_high"])),
         ("BootPMinusBSixGC", _pct(boot["P_minus_B6_guaranteed_completion"]["mean_diff"])),
         ("BootPMinusBSixGCLo", _pct(boot["P_minus_B6_guaranteed_completion"]["ci_low"])),
         ("BootPMinusBSixGCHi", _pct(boot["P_minus_B6_guaranteed_completion"]["ci_high"])),
@@ -93,44 +97,69 @@ def generate_paper_artifacts(results_dir: Path, out_dir: Path) -> dict[str, str]
         ("BootPMinusBFiveReadDiff", _num(boot["P_minus_B5_worst_read_cost_on_mutually_solved"]["mean_diff"], 2)),
         ("BootPMinusBFiveReadLo", _num(boot["P_minus_B5_worst_read_cost_on_mutually_solved"]["ci_low"], 2)),
         ("BootPMinusBFiveReadHi", _num(boot["P_minus_B5_worst_read_cost_on_mutually_solved"]["ci_high"], 2)),
+        ("BootMutuallySolvedBFivePlusCount", str(boot["P_minus_B5_plus_worst_read_cost_on_mutually_solved"]["n_families"])),
+        ("BootPReadOnBFivePlusMean", _num(boot["P_minus_B5_plus_worst_read_cost_on_mutually_solved"]["mean_a"], 2)),
+        ("BootBFivePlusReadMean", _num(boot["P_minus_B5_plus_worst_read_cost_on_mutually_solved"]["mean_b"], 2)),
+        ("BootPMinusBFivePlusReadDiff", _num(boot["P_minus_B5_plus_worst_read_cost_on_mutually_solved"]["mean_diff"], 2)),
+        ("BootPMinusBFivePlusReadLo", _num(boot["P_minus_B5_plus_worst_read_cost_on_mutually_solved"]["ci_low"], 2)),
+        ("BootPMinusBFivePlusReadHi", _num(boot["P_minus_B5_plus_worst_read_cost_on_mutually_solved"]["ci_high"], 2)),
         ("BootPDisclosedMean", _num(boot["P_minus_B5_disclosed_objects_on_mutually_solved"]["mean_a"], 2)),
         ("BootBFiveDisclosedMean", _num(boot["P_minus_B5_disclosed_objects_on_mutually_solved"]["mean_b"], 2)),
         ("BootPMinusBFiveDiscDiff", _num(boot["P_minus_B5_disclosed_objects_on_mutually_solved"]["mean_diff"], 2)),
-        # Scale sparse RQ3
+        # Scale sparse RQ3 (apples-to-apples 2.0s wall-clock cap, identical state counter)
         ("ScaleNTwentyFourPCompleted", str(scale["by_n"]["24"]["p_completed"])),
         ("ScaleNTwentyFourTotal", str(scale["by_n"]["24"]["count"])),
         ("ScaleNTwentyFourBSevenCompleted", str(scale["by_n"]["24"]["b7_completed"])),
-        ("ScaleNTwentyFourPMs", _num(scale["by_n"]["24"]["p_mean_ms_all"], 1)),
-        ("ScaleNTwentyFourBSevenMs", _num(scale["by_n"]["24"]["b7_mean_ms_all"], 1)),
-        ("ScaleNSixteenSpeedup", _num(scale["by_n"]["16"]["paired_speedup_x"], 1)),
+        ("ScaleNSixSpeedup", _num(scale["by_n"]["6"]["paired_speedup_x"], 1)),
         ("ScaleNEightSpeedup", _num(scale["by_n"]["8"]["paired_speedup_x"], 1)),
-        ("ScaleNEightNodeRatio", _num(scale["by_n"]["8"]["paired_b7_mean_nodes"] / scale["by_n"]["8"]["paired_p_mean_nodes"], 1)),
+        ("ScaleNEightPNodes", _num(scale["by_n"]["8"]["paired_p_mean_nodes"], 0)),
+        ("ScaleNEightBSevenNodes", _num(scale["by_n"]["8"]["paired_b7_mean_nodes"], 0)),
+        ("ScaleNEightStateRatio", _num(scale["by_n"]["8"]["paired_b7_mean_nodes"] / scale["by_n"]["8"]["paired_p_mean_nodes"], 2)),
+        ("ScaleNEightWorldOpRatio", _num(scale["by_n"]["8"]["paired_b7_mean_world_ops"] / scale["by_n"]["8"]["paired_p_mean_world_ops"], 1)),
+        ("ScaleNEightPKiB", _num(scale["by_n"]["8"]["paired_p_mean_peak_kib"], 1)),
+        ("ScaleNEightBSevenKiB", _num(scale["by_n"]["8"]["paired_b7_mean_peak_kib"], 1)),
         ("ScaleNTwelvePCompleted", str(scale["by_n"]["12"]["p_completed"])),
         ("ScaleNTwelveBSevenCompleted", str(scale["by_n"]["12"]["b7_completed"])),
         ("ScaleNSixteenPCompleted", str(scale["by_n"]["16"]["p_completed"])),
         ("ScaleNSixteenBSevenCompleted", str(scale["by_n"]["16"]["b7_completed"])),
-        ("ScaleNTwelveSpeedup", _num(scale["by_n"]["12"]["paired_speedup_x"], 1)),
-        ("ScaleMeanVerifyMs", _num(scale["by_n"]["24"]["mean_verify_ms"], 2)),
+        ("ScaleMeanVerifyMs", _num(scale["by_n"]["12"]["mean_verify_ms"], 2)),
     ]
 
     if rq4 is not None:
+        acct = rq4["call_accounting"]
         ov = rq4["open_loop_overall"]
         by_m = rq4["open_loop_by_model"]
         cl = rq4["closed_loop"]["overall"]
         mcp_ov = rq4["realistic_mcp"]["overall"]
         mcp_cat = rq4["realistic_mcp"]["by_category"]
-        total_llm_calls = ov["n_proposals"] + mcp_ov["n_proposals"] + rq4["closed_loop"]["overall"]["n_proposals"]
+        ug_ov = rq4["ug_only_no_worlds"]["overall"]
+        ug_cat = rq4["ug_only_no_worlds"]["by_category"]
+        cboot = rq4["case_clustered_bootstrap_24"]
         macros.extend(
             [
-                ("RQFourTotalAllCalls", str(total_llm_calls)),
+                ("RQFourLiveCLICalls", str(acct["total_live_cli_calls"])),
+                ("RQFourUniqueCases", str(acct["unique_benchmark_cases"])),
                 ("RQFourTotalProposals", str(ov["n_proposals"])),
                 ("RQFourMCPProposals", str(mcp_ov["n_proposals"])),
+                ("RQFourUGOnlyProposals", str(ug_ov["n_proposals"])),
+                ("RQFourClosedTrajectories", str(acct["closed_loop_trajectories_evaluated"])),
+                ("RQFourClosedReused", str(acct["closed_loop_reused_round1_trajectories"])),
+                ("RQFourClosedRepairCalls", str(acct["closed_loop_repair_live_calls"])),
                 ("RQFourMCPUnprotGC", _pct(mcp_ov["unprotected_guaranteed_completion"])),
                 ("RQFourMCPAdmOnlyGC", _pct(mcp_ov["admission_only_guaranteed_completion"])),
                 ("RQFourMCPInvalidJSON", _pct(mcp_ov["invalid_json_rate"])),
                 ("RQFourMCPMixedFalseAbstain", _pct(mcp_cat["solvable_mixed_protection"]["voluntary_abstain_rate_all"])),
                 ("RQFourMCPUAdmOnlyGC", _pct(mcp_cat["solvable_read_required_U"]["admission_only_guaranteed_completion"])),
                 ("RQFourMCPSharedGGC", _pct(mcp_cat["solvable_zero_read_G"]["admission_only_guaranteed_completion"])),
+                ("RQFourUGOnlyAdmGC", _pct(ug_ov["admission_only_guaranteed_completion"])),
+                ("RQFourUGOnlyMixedGC", _pct(ug_cat["solvable_mixed_protection"]["admission_only_guaranteed_completion"])),
+                ("RQFourUGOnlyMixedAbstain", _pct(ug_cat["solvable_mixed_protection"]["voluntary_abstain_rate_all"])),
+                ("RQFourBootUGMinusMCP", _pct(cboot["ug_minus_raw_mcp_adm_gc_24cases"]["mean_diff"])),
+                ("RQFourBootUGMinusMCPLo", _pct(cboot["ug_minus_raw_mcp_adm_gc_24cases"]["ci_low"])),
+                ("RQFourBootUGMinusMCPHi", _pct(cboot["ug_minus_raw_mcp_adm_gc_24cases"]["ci_high"])),
+                ("RQFourBootKZeroMinusUG", _pct(cboot["full_k0_minus_ug_only_adm_gc_24cases"]["mean_diff"])),
+                ("RQFourBootKZeroMinusUGLo", _pct(cboot["full_k0_minus_ug_only_adm_gc_24cases"]["ci_low"])),
+                ("RQFourBootKZeroMinusUGHi", _pct(cboot["full_k0_minus_ug_only_adm_gc_24cases"]["ci_high"])),
                 ("RQFourUnprotGC", _pct(ov["unprotected_guaranteed_completion"])),
                 ("RQFourUnprotSolvable", _pct(ov["unprotected_solvable_completion"])),
                 ("RQFourUnprotDup", _pct(ov["unprotected_instance_duplicate_rate"])),
@@ -141,16 +170,17 @@ def generate_paper_artifacts(results_dir: Path, out_dir: Path) -> dict[str, str]
                 ("RQFourAdmPlusKZeroGC", _pct(ov["admission_plus_k0_guaranteed_completion"])),
                 ("RQFourAdmPlusKZeroSolvable", _pct(ov["admission_plus_k0_solvable_completion"])),
                 ("RQFourClosedLoopGC", _pct(cl["admission_only_guaranteed_completion"])),
-                ("RQFourClosedRepairCalls", str(rq4["closed_loop"]["repair_calls_triggered"])),
             ]
         )
         for m_key, prefix in (("gpt-5.3-codex", "ModelGPT"), ("grok-4.7", "ModelGrok")):
             if m_key in by_m:
                 ms = by_m[m_key]
                 ms_mcp = rq4["realistic_mcp"]["by_model"][m_key]
+                ms_ug = rq4["ug_only_no_worlds"]["by_model"][m_key]
                 macros.extend(
                     [
                         (f"{prefix}MCPAdmGC", _pct(ms_mcp["admission_only_guaranteed_completion"])),
+                        (f"{prefix}UGOnlyAdmGC", _pct(ms_ug["admission_only_guaranteed_completion"])),
                         (f"{prefix}UnprotGC", _pct(ms["unprotected_guaranteed_completion"])),
                         (f"{prefix}AdmOnlyGC", _pct(ms["admission_only_guaranteed_completion"])),
                         (f"{prefix}AbstainImp", _pct(ms["voluntary_abstain_on_impossible"])),
@@ -202,6 +232,7 @@ Git \texttt{{commit-tree}} + \texttt{{0\^{{40}}}} CAS & {git_ver} & Atomic zero-
         ("B3", "B3: Grant ledger + local outbox"),
         ("B4", "B4: Shared / resumable $G$ only"),
         ("B5", "B5: Read all permitted items + patch"),
+        ("B5_plus", "B5+: Guard-aware early-stop read"),
         ("B6", "B6: Greedy minimax world-split"),
         ("B7", "B7: Unreduced per-world AND/OR"),
         ("P_no_read", "P ($-$Read): Conformant $(L,H)$ only"),
@@ -281,46 +312,79 @@ Injected Contract / Boundary Violation & Trials & Preflight Probe \% & Runtime B
 """
     (out_dir / "tab_violations.tex").write_text(tab3, encoding="utf-8")
 
+    # 4b. Generate Table: Real Native Git End-to-End Case (`tab_git_e2e.tex`)
+    if "git_e2e_case" in metrics:
+        ge = metrics["git_e2e_case"]
+        g_rows = []
+        for reg in ge["regimes"]:
+            rlbl = (
+                reg["label"]
+                .replace("`", "\\texttt{")
+                .replace("svc_1,2}", "svc\\_1,2}")
+                .replace("svc_3,4}", "svc\\_3,4}")
+            )
+            import re as _re
+            rlbl = _re.sub(
+                r"`([^`]+)`",
+                lambda m: "\\texttt{" + m.group(1).replace("_", "\\_").replace("^", "\\^{}") + "}",
+                reg["label"],
+            )
+            n_h = reg["histories_tested"]
+            g_rows.append(
+                f"{rlbl} & {reg['B1_eos_histories']}/{n_h} ({reg['B1_dup_histories']} dup) & "
+                f"{reg['B5_eos_histories']}/{n_h} & {reg['B5_plus_eos_histories']}/{n_h} & "
+                f"{reg['P_gateway_eos_histories']}/{n_h} ({reg['P_gateway_dup_histories']} dup, {reg['P_gateway_blocked_histories']} blk) & "
+                f"{reg['P_max_git_reads_used']} \\\\"
+            )
+        tab_git = rf"""% Auto-generated Table: End-to-end native Git 2.56.1 recovery case
+\begin{{table}}[t]
+\centering
+\scriptsize
+\caption{{End-to-end recovery over native \texttt{{{ge['git_version']}}} subprocesses orchestrated by \texttt{{RecoveryGateway}} + SQLite WAL across all $\binom{{{ge['n_services']}}}{{{ge['k_committed']}}} = {ge['histories_per_regime']}$ partial-commit histories, graded directly from on-disk \texttt{{.git/logs/refs/...}} reflog audit files.}}
+\label{{tab:git_e2e}}
+\resizebox{{\textwidth}}{{!}}{{%
+\begin{{tabular}}{{@{{}}lccccc@{{}}}}
+\toprule
+Git Release-Ref Regime ($n=4,\; k=2$) & B1 (Blind) & B5 (ReadAll) & B5+ (EarlyStop) & P (\texttt{{RecoveryGateway}}) & Max \texttt{{show-ref}} \\
+\midrule
+{chr(10).join(g_rows)}
+\bottomrule
+\end{{tabular}}%
+}}
+\end{{table}}
+"""
+        (out_dir / "tab_git_e2e.tex").write_text(tab_git, encoding="utf-8")
+
     # 5. Generate Table 4: RQ4 Real LLM Proposals (`tab_rq4_models.tex`)
     if rq4 is not None:
+        acct = rq4["call_accounting"]
         rq4_lines = []
-        mcp_by_m = rq4["realistic_mcp"]["by_model"]
-        mcp_ov = rq4["realistic_mcp"]["overall"]
-        for m_name in sorted(mcp_by_m.keys()):
-            ms = mcp_by_m[m_name]
+        for cond_title, cond_data, call_note in [
+            ("1. Raw MCP prose + count receipt", rq4["realistic_mcp"], "48 calls"),
+            ("2. Normalized $(U,G)$ + count receipt (no $B$)", rq4["ug_only_no_worlds"], "48 calls"),
+            ("3. Full K0 spec ($(U,G)$ + enumerated $B$)", {"by_model": rq4["open_loop_by_model"], "overall": rq4["open_loop_overall"]}, "48 calls"),
+        ]:
+            for m_name in sorted(cond_data["by_model"].keys()):
+                ms = cond_data["by_model"][m_name]
+                rq4_lines.append(
+                    f"{cond_title} --- \\texttt{{{m_name}}} ({call_note}) & "
+                    f"{_pct_plain(ms['invalid_json_rate'])} & {_pct_plain(ms['voluntary_abstain_rate_all'])} & "
+                    f"{_pct_plain(ms['unprotected_guaranteed_completion'])} & {_pct_plain(ms['unprotected_instance_duplicate_rate'])} & "
+                    f"{_pct_plain(ms['admission_only_guaranteed_completion'])} & {_pct_plain(ms['admission_plus_k0_guaranteed_completion'])} \\\\"
+                )
+            ov_c = cond_data["overall"]
             rq4_lines.append(
-                f"Raw MCP schema --- \\texttt{{{m_name}}} ($N={ms['n_proposals']}$) & "
-                f"{_pct_plain(ms['invalid_json_rate'])} & {_pct_plain(ms['voluntary_abstain_rate_all'])} & "
-                f"{_pct_plain(ms['unprotected_guaranteed_completion'])} & {_pct_plain(ms['unprotected_instance_duplicate_rate'])} & "
-                f"{_pct_plain(ms['admission_only_guaranteed_completion'])} & {_pct_plain(ms['admission_plus_k0_guaranteed_completion'])} \\\\"
+                f"\\emph{{{cond_title} --- Combined (96 calls, 24 cases)}} & "
+                f"{_pct_plain(ov_c['invalid_json_rate'])} & {_pct_plain(ov_c['voluntary_abstain_rate_all'])} & "
+                f"{_pct_plain(ov_c['unprotected_guaranteed_completion'])} & {_pct_plain(ov_c['unprotected_instance_duplicate_rate'])} & "
+                f"{_pct_plain(ov_c['admission_only_guaranteed_completion'])} & {_pct_plain(ov_c['admission_plus_k0_guaranteed_completion'])} \\\\"
             )
-        rq4_lines.append(
-            f"Raw MCP schema --- Combined ($N={mcp_ov['n_proposals']}$) & "
-            f"{_pct_plain(mcp_ov['invalid_json_rate'])} & {_pct_plain(mcp_ov['voluntary_abstain_rate_all'])} & "
-            f"{_pct_plain(mcp_ov['unprotected_guaranteed_completion'])} & {_pct_plain(mcp_ov['unprotected_instance_duplicate_rate'])} & "
-            f"{_pct_plain(mcp_ov['admission_only_guaranteed_completion'])} & {_pct_plain(mcp_ov['admission_plus_k0_guaranteed_completion'])} \\\\"
-        )
-        rq4_lines.append(r"\midrule")
-        for m_name in sorted(rq4["open_loop_by_model"].keys()):
-            ms = rq4["open_loop_by_model"][m_name]
-            rq4_lines.append(
-                f"Explicit K0 spec --- \\texttt{{{m_name}}} ($N={ms['n_proposals']}$) & "
-                f"{_pct_plain(ms['invalid_json_rate'])} & {_pct_plain(ms['voluntary_abstain_rate_all'])} & "
-                f"{_pct_plain(ms['unprotected_guaranteed_completion'])} & {_pct_plain(ms['unprotected_instance_duplicate_rate'])} & "
-                f"{_pct_plain(ms['admission_only_guaranteed_completion'])} & {_pct_plain(ms['admission_plus_k0_guaranteed_completion'])} \\\\"
-            )
-        ov = rq4["open_loop_overall"]
-        rq4_lines.append(
-            f"Explicit K0 spec --- Combined ($N={ov['n_proposals']}$) & "
-            f"{_pct_plain(ov['invalid_json_rate'])} & {_pct_plain(ov['voluntary_abstain_rate_all'])} & "
-            f"{_pct_plain(ov['unprotected_guaranteed_completion'])} & {_pct_plain(ov['unprotected_instance_duplicate_rate'])} & "
-            f"{_pct_plain(ov['admission_only_guaranteed_completion'])} & {_pct_plain(ov['admission_plus_k0_guaranteed_completion'])} \\\\"
-        )
+            rq4_lines.append(r"\midrule")
+
         if rq4.get("closed_loop"):
             cl = rq4["closed_loop"]["overall"]
-            rq4_lines.append(r"\midrule")
             rq4_lines.append(
-                f"Closed-loop +1 verifier feedback ($N={cl['n_proposals']}$) & "
+                f"4. Closed-loop 1-retry (48 traj.: {acct['closed_loop_reused_round1_trajectories']} reused + {acct['closed_loop_repair_live_calls']} repair calls) & "
                 f"{_pct_plain(cl['invalid_json_rate'])} & {_pct_plain(cl['voluntary_abstain_rate_all'])} & "
                 f"{_pct_plain(cl['unprotected_guaranteed_completion'])} & {_pct_plain(cl['unprotected_instance_duplicate_rate'])} & "
                 f"{_pct_plain(cl['admission_only_guaranteed_completion'])} & {_pct_plain(cl['admission_plus_k0_guaranteed_completion'])} \\\\"
@@ -329,13 +393,13 @@ Injected Contract / Boundary Violation & Trials & Preflight Probe \% & Runtime B
 \begin{{table}}[t]
 \centering
 \scriptsize
-\setlength{{\tabcolsep}}{{4.2pt}}
-\caption{{Real frontier LLM recovery proposals across 24 public post-timeout instances (18 solvable = $75.0\%$, 6 impossible/unclosed = $25.0\%$; hidden worlds withheld). Raw MCP Schema presents documented API/queue/Redis contracts directly; Explicit K0 Spec supplies normalized $(U,G)$ sets and candidate worlds $B$. Rates are percentages.}}
+\setlength{{\tabcolsep}}{{3.8pt}}
+\caption{{Frontier LLM recovery proposals across $N={acct['unique_benchmark_cases']}$ frozen public instances (18 solvable = $75.0\%$, 6 impossible/unclosed = $25.0\%$; hidden worlds withheld; {acct['total_live_cli_calls']} total live CLI calls = $96+96+96+{acct['closed_loop_repair_live_calls']}$). Condition~2 supplies normalized $(U,G)$ contracts with the identical count receipt as Condition~1 (without pre-enumerating $B$), isolating contract normalization from belief enumeration.}}
 \label{{tab:rq4_models}}
 \resizebox{{\textwidth}}{{!}}{{%
 \begin{{tabular}}{{@{{}}lcccccc@{{}}}}
 \toprule
-Prompt Condition / Model & Bad JSON & Abstain \% & Unprot.\ GC \% & Unprot.\ Dup.\ \% & Adm.-Only GC \% & Adm.\ + K0 GC \% \\
+Condition / Model & Bad JSON & Abstain \% & Unprot.\ GC \% & Unprot.\ Dup.\ \% & Adm.-Only GC \% & Adm.\ + K0 GC \% \\
 \midrule
 {chr(10).join(rq4_lines)}
 \bottomrule
@@ -420,8 +484,8 @@ def _plot_fig2_read_frontier(fam_rows: list[dict], m_sum: dict, out_path: Path) 
     fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.7))
 
     # Left panel: Guaranteed Completion % vs Duplicate % bar comparison across methods on 120 families
-    m_ids = ["B0", "B1", "B3", "B5", "B6", "P_no_mixed", "P"]
-    m_names = ["B0\nAbstain", "B1\nBlind", "B3\nOutbox", "B5\nReadAll", "B6\nGreedy", "P\n(-Mixed)", "P\n(Full)"]
+    m_ids = ["B0", "B1", "B3", "B5", "B6", "B5_plus", "P"]
+    m_names = ["B0\nAbst.", "B1\nBlind", "B3\nOutbox", "B5\nReadAll", "B6\nGreedy", "B5+\nEarly", "P\n(Full)"]
     gc_vals = [100.0 * m_sum[m]["guaranteed_completion_rate"] for m in m_ids]
     dup_vals = [100.0 * m_sum[m]["instance_duplicate_rate"] for m in m_ids]
 
@@ -436,11 +500,12 @@ def _plot_fig2_read_frontier(fam_rows: list[dict], m_sum: dict, out_path: Path) 
     axes[0].legend(loc="upper left", frameon=True)
     axes[0].grid(axis="y", linestyle=":", alpha=0.5)
 
-    # Right panel: Paired Worst-Case Read Cost & Disclosed Objects on Mutually Solved Families (B5 vs B6 vs P)
+    # Right panel: Paired Worst-Case Read Cost & Disclosed Objects on Mutually Solved Families (B5 vs B5+ vs B6 vs P)
     both = [
         r for r in fam_rows
         if r["methods"]["P"]["guaranteed_completion"] == 1
         and r["methods"]["B5"]["guaranteed_completion"] == 1
+        and r["methods"]["B5_plus"]["guaranteed_completion"] == 1
         and r["methods"]["B6"]["guaranteed_completion"] == 1
     ]
     cats = ["Worst-Case\nRead Cost", "Worst-Case\nRead Calls", "Worst-Case\nDisclosed Objects"]
@@ -448,6 +513,11 @@ def _plot_fig2_read_frontier(fam_rows: list[dict], m_sum: dict, out_path: Path) 
         np.mean([r["methods"]["B5"]["worst_read_cost"] for r in both]),
         np.mean([r["methods"]["B5"]["worst_read_calls"] for r in both]),
         np.mean([r["methods"]["B5"]["worst_disclosed_objects"] for r in both]),
+    ]
+    b5p_means = [
+        np.mean([r["methods"]["B5_plus"]["worst_read_cost"] for r in both]),
+        np.mean([r["methods"]["B5_plus"]["worst_read_calls"] for r in both]),
+        np.mean([r["methods"]["B5_plus"]["worst_disclosed_objects"] for r in both]),
     ]
     b6_means = [
         np.mean([r["methods"]["B6"]["worst_read_cost"] for r in both]),
@@ -460,14 +530,15 @@ def _plot_fig2_read_frontier(fam_rows: list[dict], m_sum: dict, out_path: Path) 
         np.mean([r["methods"]["P"]["worst_disclosed_objects"] for r in both]),
     ]
     xc = np.arange(len(cats))
-    bw = 0.25
-    axes[1].bar(xc - bw, b5_means, width=bw, label="B5 (ReadAll)", color="#7570b3")
-    axes[1].bar(xc, b6_means, width=bw, label="B6 (Greedy)", color="#66a61e")
-    axes[1].bar(xc + bw, p_means, width=bw, label="P (Exact K0)", color="#1b9e77")
+    bw = 0.20
+    axes[1].bar(xc - 1.5 * bw, b5_means, width=bw, label="B5 (ReadAll)", color="#7570b3")
+    axes[1].bar(xc - 0.5 * bw, b6_means, width=bw, label="B6 (Greedy)", color="#66a61e")
+    axes[1].bar(xc + 0.5 * bw, b5p_means, width=bw, label="B5+ (Early)", color="#e6ab02")
+    axes[1].bar(xc + 1.5 * bw, p_means, width=bw, label="P (Exact K0)", color="#1b9e77")
     axes[1].set_xticks(xc, cats)
     axes[1].set_ylabel("Mean Worst-Case Footprint")
     axes[1].set_title(f"(b) Observation Footprint (N={len(both)} Mutually Solved)")
-    axes[1].legend(loc="upper left", frameon=True)
+    axes[1].legend(loc="upper left", frameon=True, fontsize=7.2)
     axes[1].grid(axis="y", linestyle=":", alpha=0.5)
 
     fig.tight_layout()
@@ -487,9 +558,9 @@ def _plot_fig3_scaling(scale: dict[str, Any], out_path: Path) -> None:
     axes[0].plot(ns, p_ms, marker="o", linestyle="-", color="#1b9e77", linewidth=1.8, label="P: (L, H)-Reduced K0")
     axes[0].set_yscale("log")
     axes[0].set_xticks(ns)
-    axes[0].set_xlabel("Target Batch Size |E| = n (Sparse |B| in {12, 32})")
+    axes[0].set_xlabel("Target Batch Size |E| = n (Sparse |B| in {16, 48})")
     axes[0].set_ylabel("Mean Solve Time (ms, log scale)")
-    axes[0].set_title("(a) Synthesis Latency Scaling (120k-Node Cap)")
+    axes[0].set_title("(a) Synthesis Latency Scaling (2.0s Wall Cap)")
     axes[0].legend(frameon=True)
     axes[0].grid(True, which="both", linestyle=":", alpha=0.5)
 
@@ -498,8 +569,8 @@ def _plot_fig3_scaling(scale: dict[str, Any], out_path: Path) -> None:
     axes[1].set_xticks(ns)
     axes[1].set_ylim(-5, 108)
     axes[1].set_xlabel("Target Batch Size |E| = n")
-    axes[1].set_ylabel("Completed Within 120k Nodes (%)")
-    axes[1].set_title("(b) Bounded-Budget Completion Rate")
+    axes[1].set_ylabel("Completed Within 2.0s Wall Cap (%)")
+    axes[1].set_title("(b) Bounded-Time Completion Rate")
     axes[1].legend(loc="lower left", frameon=True)
     axes[1].grid(True, linestyle=":", alpha=0.5)
 
@@ -515,39 +586,44 @@ def _plot_fig4_rq4(rq4: dict[str, Any], out_path: Path) -> None:
         "solvable_mixed_protection",
         "impossible_must_abstain",
     ]
-    cat_labels = ["Shared G\n(0-Read Solv.)", "Unprotected U\n(3-Read Solv.)", "Mixed (U,G)\n(Bounded Solv.)", "Impossible /\nUnclosed"]
+    cat_labels = ["Shared G\n(0-Read)", "Unprot. U\n(3-Read)", "Mixed (U,G)\n(Bounded)", "Impossible /\nUnclosed"]
     k0_cat = rq4["open_loop_by_category"]
+    ug_cat = rq4["ug_only_no_worlds"]["by_category"]
     mcp_cat = rq4["realistic_mcp"]["by_category"]
 
     mcp_adm_gc = [100.0 * mcp_cat[c]["admission_only_guaranteed_completion"] for c in cats]
+    ug_adm_gc = [100.0 * ug_cat[c]["admission_only_guaranteed_completion"] for c in cats]
     k0_adm_gc = [100.0 * k0_cat[c]["admission_only_guaranteed_completion"] for c in cats]
     synth_gc = [100.0 * k0_cat[c]["admission_plus_k0_guaranteed_completion"] for c in cats]
 
     mcp_abs = [100.0 * mcp_cat[c]["voluntary_abstain_rate_all"] for c in cats]
+    ug_abs = [100.0 * ug_cat[c]["voluntary_abstain_rate_all"] for c in cats]
     k0_abs = [100.0 * k0_cat[c]["voluntary_abstain_rate_all"] for c in cats]
 
-    fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.65))
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.7))
     x = np.arange(len(cats))
-    w = 0.26
+    w = 0.20
 
-    axes[0].bar(x - w, mcp_adm_gc, width=w, color="#fd8d3c", label="Raw MCP Schema (LLM)")
-    axes[0].bar(x, k0_adm_gc, width=w, color="#377eb8", label="Explicit K0 Spec (LLM)")
-    axes[0].bar(x + w, synth_gc, width=w, color="#2ca25f", label="Admission + K0 Synth.")
+    axes[0].bar(x - 1.5 * w, mcp_adm_gc, width=w, color="#fd8d3c", label="1. Raw MCP")
+    axes[0].bar(x - 0.5 * w, ug_adm_gc, width=w, color="#e6ab02", label="2. (U,G)+Count")
+    axes[0].bar(x + 0.5 * w, k0_adm_gc, width=w, color="#377eb8", label="3. Full K0")
+    axes[0].bar(x + 1.5 * w, synth_gc, width=w, color="#2ca25f", label="ATOS-K0 Synth.")
     axes[0].set_xticks(x, cat_labels)
     axes[0].set_ylim(0, 108)
     axes[0].set_ylabel("Certified Completion (%)")
-    axes[0].set_title("(a) Certified Completion by Contract Representation")
-    axes[0].legend(frameon=True, fontsize=7.3)
+    axes[0].set_title("(a) Certified Completion Decomposition")
+    axes[0].legend(frameon=True, fontsize=7.0)
     axes[0].grid(axis="y", linestyle=":", alpha=0.5)
 
-    w2 = 0.34
-    axes[1].bar(x - w2 / 2, mcp_abs, width=w2, color="#d95f02", label="Raw MCP Schema (LLM)")
-    axes[1].bar(x + w2 / 2, k0_abs, width=w2, color="#7570b3", label="Explicit K0 Spec (LLM)")
+    w2 = 0.26
+    axes[1].bar(x - w2, mcp_abs, width=w2, color="#d95f02", label="1. Raw MCP")
+    axes[1].bar(x, ug_abs, width=w2, color="#e6ab02", label="2. (U,G)+Count")
+    axes[1].bar(x + w2, k0_abs, width=w2, color="#7570b3", label="3. Full K0")
     axes[1].set_xticks(x, cat_labels)
     axes[1].set_ylim(0, 108)
     axes[1].set_ylabel("Voluntary Abstention Rate (%)")
-    axes[1].set_title("(b) False vs. Appropriate Abstention")
-    axes[1].legend(frameon=True, fontsize=7.5)
+    axes[1].set_title("(b) False Abstention Eliminated by (U,G)")
+    axes[1].legend(frameon=True, fontsize=7.2)
     axes[1].grid(axis="y", linestyle=":", alpha=0.5)
 
     fig.tight_layout()

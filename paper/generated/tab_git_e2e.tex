@@ -1,0 +1,19 @@
+% Auto-generated Table: End-to-end native Git 2.56.1 recovery case
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{End-to-end recovery over native \texttt{git version 2.56.1.windows.1} subprocesses orchestrated by \texttt{RecoveryGateway} + SQLite WAL across all $\binom{4}{2} = 6$ partial-commit histories, graded directly from on-disk \texttt{.git/logs/refs/...} reflog audit files.}
+\label{tab:git_e2e}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Git Release-Ref Regime ($n=4,\; k=2$) & B1 (Blind) & B5 (ReadAll) & B5+ (EarlyStop) & P (\texttt{RecoveryGateway}) & Max \texttt{show-ref} \\
+\midrule
+Mixed (\texttt{svc\_1,2} \texttt{0\^{}40} CAS $G$, \texttt{svc\_3,4} \texttt{commit-tree} $U$, $d_{\max}=2$) & 1/6 (5 dup) & 0/6 & 6/6 & 6/6 (0 dup, 0 blk) & 2 \\
+Pure unguarded \texttt{commit-tree} ($U$ on all 4, $d_{\max}=3$) & 0/6 (6 dup) & 6/6 & 6/6 & 6/6 (0 dup, 0 blk) & 3 \\
+Pure unguarded \texttt{commit-tree} ($U$ on all 4, $d_{\max}=2 < \lceil\log_2 6\rceil$) & 0/6 (6 dup) & 0/6 & 0/6 & 0/6 (0 dup, 6 blk) & 0 \\
+Content-addressed identical \texttt{blob\_oid} ($G$ via \texttt{oideq}, $d_{\max}=0$) & 6/6 (0 dup) & 6/6 & 6/6 & 6/6 (0 dup, 0 blk) & 0 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

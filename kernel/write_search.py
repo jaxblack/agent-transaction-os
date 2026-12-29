@@ -25,12 +25,18 @@ class SearchBudgetTracker:
     max_rss_bytes: int | None = None
     max_nodes: int | None = None
     nodes_expanded: int = 0
+    world_ops: int = 0
 
     def tick(self, count: int = 1) -> None:
         self.nodes_expanded += count
         if self.max_nodes is not None and self.nodes_expanded > self.max_nodes:
             raise ResourceExhaustedError(f"Exceeded max_nodes={self.max_nodes}")
         if (self.nodes_expanded & 63) == 0:
+            self._check_wall_and_mem()
+
+    def record_world_ops(self, count: int = 1) -> None:
+        self.world_ops += count
+        if (self.world_ops & 511) == 0:
             self._check_wall_and_mem()
 
     def _check_wall_and_mem(self) -> None:
@@ -251,6 +257,8 @@ def solve_fixed_write_lh(
             continue
 
         for act in usable_actions:
+            if tracker is not None:
+                tracker.record_world_ops(1)
             # Admissibility condition (Corollary 1): U(a) disjoint from H_cur
             if act.u_mask & h_cur:
                 continue

@@ -309,7 +309,7 @@ def generate_scale_sparse_manifest(seed: int = 20261231) -> dict[str, Any]:
 
     for n in (6, 8, 12, 16, 24):
         effects = [f"E{i+1}" for i in range(n)]
-        for world_budget in (12, 32):
+        for world_budget in (16, 48):
             for trial in range(4):
                 import time
 
@@ -355,8 +355,7 @@ def generate_scale_sparse_manifest(seed: int = 20261231) -> dict[str, Any]:
                     "limits": {
                         "reads": 2,
                         "writes": n,
-                        "max_nodes": 120000,
-                        "timeout_sec": 10.0,
+                        "timeout_sec": 2.0,
                     },
                 }
                 instances.append(

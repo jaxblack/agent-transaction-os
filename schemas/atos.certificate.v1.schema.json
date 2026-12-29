@@ -48,6 +48,8 @@
         "worst_write_cost": { "type": ["number", "null"] },
         "worst_write_steps": { "type": ["integer", "null"] },
         "solver_nodes_expanded": { "type": "integer", "minimum": 0 },
+        "world_ops_evaluated": { "type": "integer", "minimum": 0 },
+        "unique_lh_write_queries": { "type": "integer", "minimum": 0 },
         "solve_time_ms": { "type": "number", "minimum": 0 }
       }
     },

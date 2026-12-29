@@ -258,6 +258,8 @@ def synthesize(
                     "worst_write_cost": root_sol.worst_write_cost,
                     "worst_write_steps": root_sol.worst_write_steps,
                     "solver_nodes_expanded": tracker.nodes_expanded,
+                    "world_ops_evaluated": tracker.world_ops,
+                    "unique_lh_write_queries": len(write_memo),
                     "solve_time_ms": elapsed_ms,
                 },
             )
@@ -322,6 +324,8 @@ def synthesize(
                 "worst_write_cost": None,
                 "worst_write_steps": None,
                 "solver_nodes_expanded": tracker.nodes_expanded,
+                "world_ops_evaluated": tracker.world_ops,
+                "unique_lh_write_queries": len(write_memo),
                 "solve_time_ms": elapsed_ms,
             },
         )
@@ -341,6 +345,8 @@ def synthesize(
                 "worst_write_cost": None,
                 "worst_write_steps": None,
                 "solver_nodes_expanded": tracker.nodes_expanded,
+                "world_ops_evaluated": tracker.world_ops,
+                "unique_lh_write_queries": len(write_memo),
                 "solve_time_ms": elapsed_ms,
             },
         )

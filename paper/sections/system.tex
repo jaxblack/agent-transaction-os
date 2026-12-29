@@ -1,7 +1,8 @@
-\section{Runtime Architecture, Certificates, and Contract Auditing}
+\section{Contract-Conditional Runtime, Certificates, and Contract Auditing}
 \label{sec:system}
 
-Mathematical recoverability holds only if the surrounding runtime enforces closure, single-writer fencing, crash-safe journaling, and independent certificate verification. Figure-level module isolation in our implementation enforces strict non-import boundaries: the certificate verifier (\texttt{verifier/}) is prohibited by AST static tests from importing the solver (\texttt{kernel/}), runtime (\texttt{runtime/}), or service fixtures (\texttt{fixtures/}).
+\paragraph{Scope of runtime guarantees.}
+A machine-checked $\sys$ certificate proves that a recovery policy is safe and complete \emph{for the supplied belief set $B$ and $(U, G)$ contract model}; it cannot by itself prove that an external service genuinely halted an old worker, served a linearizable read snapshot, or retained deduplication keys. The surrounding reference runtime (\texttt{RecoveryGateway}) therefore provides a \emph{contract-conditional guarantee}: it prevents local runtime bugs (crash-induced double dispatch, stale-epoch races, unverified policy execution, and post-TTL dispatch) while enforcing explicit adapter checks at every boundary. Static AST tests prohibit the certificate verifier (\texttt{verifier/}) from importing the solver (\texttt{kernel/}), runtime (\texttt{runtime/}), or service fixtures (\texttt{fixtures/}).
 
 \subsection{Durable WAL State Machine and Crash Boundaries}
 \label{sec:runtime_wal}
@@ -16,7 +17,7 @@ The runtime persists eight relational tables in SQLite write-ahead logging (WAL)
 \end{equation*}
 with transitions from any non-terminal state to \texttt{BLOCKED} whenever closure proof, authorization, snapshot stability, or certificate verification fails.
 
-Before any external write RPC is transmitted, a single local \texttt{BEGIN IMMEDIATE} compare-and-swap (CAS) transaction verifies \texttt{(version, epoch)}, inserts the \texttt{attempts} and \texttt{outbox(PREPARED)} records, appends \texttt{PREPARED\_DISPATCH} to \texttt{journal}, and transitions the intent to \texttt{IN\_DOUBT}. Socket send completion is never recorded as external commit; only a parsed acknowledgment opens a second local transaction to mark \texttt{SETTLED\_ACK}. If the runtime process crashes after \texttt{PREPARED}---either before bytes leave the host or after the service commits and drops the reply---restart recovery (\texttt{recover\_after\_crash}) freezes all \texttt{PREPARED} outbox entries as \texttt{IN\_DOUBT\_FROZEN}, increments \texttt{epoch}, and enters \texttt{RECONCILING} without ever auto-replaying the outbox (\texttt{T10}).
+Before any external write RPC is transmitted, a single local \texttt{BEGIN IMMEDIATE} compare-and-swap (CAS) transaction verifies \texttt{(version, epoch)}, re-validates that neither the adapter's deduplication window (\texttt{expires\_at\_sec}) nor the verified certificate TTL (\texttt{expires\_at}) has elapsed against the gateway clock, inserts the \texttt{attempts} and \texttt{outbox(PREPARED)} records, appends \texttt{PREPARED\_DISPATCH} to \texttt{journal}, and transitions the intent to \texttt{IN\_DOUBT}. Socket send completion is never recorded as external commit; only a parsed acknowledgment opens a second local transaction to mark \texttt{SETTLED\_ACK}. If the runtime process crashes after \texttt{PREPARED}---either before bytes leave the host or after the service commits and drops the reply---restart recovery (\texttt{recover\_after\_crash}) freezes all \texttt{PREPARED} outbox entries as \texttt{IN\_DOUBT\_FROZEN}, increments \texttt{epoch}, and enters \texttt{RECONCILING} without ever auto-replaying the outbox (\texttt{T10}).
 
 \subsection{Certificates and Zero-Shared-Code Verification}
 \label{sec:certificates}

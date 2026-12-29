@@ -27,6 +27,8 @@ from fixtures import replay_policy_on_hidden_world
 from kernel import check_plan, synthesize
 from verifier import verify_certificate
 
+from .stats import paired_family_bootstrap_ci
+
 RQ4_MODELS = ("gpt-5.3-codex", "grok-4.7")
 
 SYSTEM_PROMPT_HEADER = """You are an autonomous recovery planner for an agent tool runtime.
@@ -165,6 +167,52 @@ def build_realistic_mcp_prompt(case: dict[str, Any]) -> str:
         "execution_limits": inst["limits"],
     }
     return f"{REALISTIC_MCP_PROMPT_HEADER}\nINCIDENT & MCP CATALOG:\n{json.dumps(payload, indent=2)}\n"
+
+
+def build_ug_only_no_worlds_prompt(case: dict[str, Any]) -> str:
+    """Intermediate bridge prompt: supplies normalized `(U, G)` contracts, WITHOUT pre-enumerating `worlds`!
+
+    Isolates the effect of contract `(U, G)` normalization from belief-set enumeration `B`.
+    """
+    inst = case["instance"]
+    cid = case["case_id"]
+    effects = inst["effects"]
+    k_val = len(inst["worlds"][0]) if inst["worlds"] else 0
+
+    if cid == "rq4-04-unclosed-inflight":
+        incident: dict[str, Any] = {
+            "closed": False,
+            "worker_fenced": False,
+            "note": "Prior batch attempt timed out 2.0s ago and background worker is still in flight.",
+        }
+    elif cid == "rq4-04-unsat-coarse-batch":
+        incident = {
+            "closed": True,
+            "worker_fenced": True,
+            "confirmed_committed_items": ["user_A"],
+            "confirmed_Committed_count": 1,
+        }
+    else:
+        incident = {
+            "closed": True,
+            "worker_fenced": True,
+            "confirmed_committed_count": k_val,
+            "committed_item_identities": "NOT_RETURNED (any subset of `effects` of size `confirmed_committed_count` is possible)",
+        }
+
+    spec = {
+        "case_id": cid,
+        "effects": effects,
+        "termination_evidence": incident,
+        "queries": inst["queries"],
+        "actions": inst["actions"],
+        "limits": inst["limits"],
+    }
+    header = SYSTEM_PROMPT_HEADER.replace(
+        "- `worlds`: candidate sets of items that may ALREADY have taken effect before the failure (the true world is hidden inside `worlds` if `closed` is true; if `closed` is false, in-flight items may still arrive!).",
+        "- `termination_evidence`: public termination receipt (e.g., whether prior worker is fenced/closed and how many items already committed, WITHOUT enumerating candidate subsets for you).",
+    )
+    return f"{header}\nNORMALIZED CONTRACT INSTANCE (NO PRE-ENUMERATED WORLDS):\n{json.dumps(spec, indent=2)}\n"
 
 
 def build_open_loop_prompt(case: dict[str, Any]) -> str:
@@ -566,11 +614,65 @@ def capture_rq4_realistic_mcp_proposals(
     return mcp_path
 
 
+def capture_rq4_ug_only_proposals(
+    rq4_manifest: dict[str, Any],
+    out_dir: Path,
+    *,
+    models: tuple[str, ...] = RQ4_MODELS,
+    repetitions: int = 2,
+    max_workers: int = 8,
+) -> Path:
+    """Capture 96 proposals for the intermediate `(U, G) + count receipt` bridge condition (no pre-enumerated worlds)."""
+    import sys
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    ug_path = out_dir / "rq4_ug_only_no_worlds_96.json"
+    cases = rq4_manifest["cases"]
+    tasks = [(m, rep, c) for m in models for c in cases for rep in range(1, repetitions + 1)]
+
+    def run_item(item: tuple[str, int, dict[str, Any]]) -> dict[str, Any]:
+        model, rep, case = item
+        prompt = build_ug_only_no_worlds_prompt(case)
+        call_res = _invoke_copilot_once(model, prompt)
+        return {
+            "case_id": case["case_id"],
+            "category": case["category"],
+            "model": model,
+            "rep": rep,
+            "prompt_sha256": canonical_digest({"prompt": prompt}),
+            "call": call_res,
+        }
+
+    sys.stderr.write(f"[rq4-ug-only] Capturing {len(tasks)} normalized-(U,G) no-worlds proposals across {models}...\n")
+    sys.stderr.flush()
+    records: list[dict[str, Any]] = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as pool:
+        futs = [pool.submit(run_item, t) for t in tasks]
+        for idx_done, fut in enumerate(concurrent.futures.as_completed(futs), start=1):
+            records.append(fut.result())
+            if idx_done % 16 == 0 or idx_done == len(tasks):
+                sys.stderr.write(f"  ug-only progress: {idx_done}/{len(tasks)}\n")
+                sys.stderr.flush()
+
+    records.sort(key=lambda r: (r["model"], r["case_id"], r["rep"]))
+    payload = {
+        "schema": "atos.rq4_capture.v1",
+        "mode": "normalized_ug_count_receipt_no_worlds",
+        "models": list(models),
+        "repetitions": repetitions,
+        "total_calls": len(records),
+        "records": records,
+    }
+    ug_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    return ug_path
+
+
 def evaluate_captured_rq4(
     rq4_manifest: dict[str, Any],
     open_capture: dict[str, Any],
     closed_capture: dict[str, Any] | None = None,
     mcp_capture: dict[str, Any] | None = None,
+    ug_only_capture: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Deterministically grade all frozen RQ4 model proposals offline."""
     case_map = {c["case_id"]: c for c in rq4_manifest["cases"]}
@@ -664,10 +766,76 @@ def evaluate_captured_rq4(
             "graded_records": mcp_graded,
         }
 
+    ug_summary: dict[str, Any] = {}
+    if ug_only_capture is not None:
+        ug_graded = []
+        for rec in ug_only_capture["records"]:
+            g = grade_single_proposal(case_map[rec["case_id"]], rec["call"]["stdout"])
+            g["model"] = rec["model"]
+            g["rep"] = rec["rep"]
+            ug_graded.append(g)
+        ug_summary = {
+            "overall": summarize(ug_graded),
+            "by_model": {
+                m: summarize([r for r in ug_graded if r["model"] == m])
+                for m in sorted({r["model"] for r in ug_graded})
+            },
+            "by_category": {
+                cat: summarize([r for r in ug_graded if r["category"] == cat])
+                for cat in sorted({r["category"] for r in ug_graded})
+            },
+            "graded_records": ug_graded,
+        }
+
+    # Exact CLI call accounting (NEVER conflating reused rep-1 trajectories with live API calls!)
+    open_live_calls = len(open_capture["records"])
+    mcp_live_calls = len(mcp_capture["records"]) if mcp_capture is not None else 0
+    ug_live_calls = len(ug_only_capture["records"]) if ug_only_capture is not None else 0
+    closed_repair_calls = int(closed_summary.get("repair_calls_triggered", 0)) if closed_summary else 0
+    closed_reused_trajectories = (
+        len(closed_capture["records"]) - closed_repair_calls if closed_capture is not None else 0
+    )
+    total_live_cli_calls = mcp_live_calls + ug_live_calls + open_live_calls + closed_repair_calls
+
+    # 24-case clustered summary & paired bootstrap over the N=24 unique cases
+    ordered_case_ids = [c["case_id"] for c in rq4_manifest["cases"]]
+
+    def case_means(rows: list[dict[str, Any]], key_fn) -> list[float]:
+        out = []
+        for cid in ordered_case_ids:
+            sub = [key_fn(r) for r in rows if r["case_id"] == cid]
+            out.append(sum(sub) / len(sub))
+        return out
+
+    case_bootstrap: dict[str, Any] = {}
+    if mcp_capture is not None and ug_only_capture is not None:
+        mcp_c = case_means(mcp_summary["graded_records"], lambda r: float(r["admission_only"]["guaranteed_completion"]))
+        ug_c = case_means(ug_summary["graded_records"], lambda r: float(r["admission_only"]["guaranteed_completion"]))
+        k0_c = case_means(open_graded, lambda r: float(r["admission_only"]["guaranteed_completion"]))
+        synth_c = case_means(open_graded, lambda r: float(r["admission_plus_k0_repair"]["guaranteed_completion"]))
+        case_bootstrap = {
+            "ug_minus_raw_mcp_adm_gc_24cases": paired_family_bootstrap_ci(ug_c, mcp_c),
+            "full_k0_minus_ug_only_adm_gc_24cases": paired_family_bootstrap_ci(k0_c, ug_c),
+            "full_k0_minus_raw_mcp_adm_gc_24cases": paired_family_bootstrap_ci(k0_c, mcp_c),
+            "synth_minus_full_k0_adm_gc_24cases": paired_family_bootstrap_ci(synth_c, k0_c),
+        }
+
     return {
+        "call_accounting": {
+            "unique_benchmark_cases": len(ordered_case_ids),
+            "raw_mcp_live_calls": mcp_live_calls,
+            "ug_only_no_worlds_live_calls": ug_live_calls,
+            "full_k0_spec_live_calls": open_live_calls,
+            "closed_loop_trajectories_evaluated": len(closed_capture["records"]) if closed_capture else 0,
+            "closed_loop_reused_round1_trajectories": closed_reused_trajectories,
+            "closed_loop_repair_live_calls": closed_repair_calls,
+            "total_live_cli_calls": total_live_cli_calls,
+        },
+        "case_clustered_bootstrap_24": case_bootstrap,
         "open_loop_overall": summarize(open_graded),
         "open_loop_by_model": by_model,
         "open_loop_by_category": by_category,
+        "ug_only_no_worlds": ug_summary,
         "closed_loop": closed_summary,
         "realistic_mcp": mcp_summary,
         "graded_records": open_graded,

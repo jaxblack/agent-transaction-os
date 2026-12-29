@@ -10,6 +10,7 @@ from .baselines import (
     run_baseline_b2_endpoint_key,
     run_baseline_b3_local_outbox,
     run_baseline_b4_shared_or_resumable_key,
+    run_baseline_b5_plus_early_stop,
     run_baseline_b5_read_all_then_patch,
     run_baseline_b6_greedy_world_split,
 )
@@ -35,6 +36,7 @@ __all__ = [
     "run_baseline_b2_endpoint_key",
     "run_baseline_b3_local_outbox",
     "run_baseline_b4_shared_or_resumable_key",
+    "run_baseline_b5_plus_early_stop",
     "run_baseline_b5_read_all_then_patch",
     "run_baseline_b6_greedy_world_split",
     "solve_fixed_write_lh",

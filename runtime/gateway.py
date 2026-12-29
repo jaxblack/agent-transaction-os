@@ -14,7 +14,9 @@ Strict invariants:
 
 from __future__ import annotations
 
+import time
 from dataclasses import dataclass
+from datetime import datetime, timezone
 from typing import Any, Callable
 
 from contracts import GrantSpec, canonical_digest, load_k0_instance, observe
@@ -35,10 +37,18 @@ class ExecutionOutcome:
 
 
 class RecoveryGateway:
-    """Controlled admission and certified recovery executor over `RuntimeStore`."""
+    """Controlled admission and contract-conditional recovery executor over `RuntimeStore`."""
 
-    def __init__(self, store: RuntimeStore) -> None:
+    def __init__(
+        self,
+        store: RuntimeStore,
+        *,
+        clock_fn: Callable[[], float] | None = None,
+        now_utc_fn: Callable[[], datetime] | None = None,
+    ) -> None:
         self.store = store
+        self._clock_fn = clock_fn or time.time
+        self._now_utc_fn = now_utc_fn or (lambda: datetime.now(timezone.utc))
 
     def issue_initial_lease(self, grant: GrantSpec) -> IntentSnapshot:
         snap = self.store.register_grant(grant)
@@ -138,6 +148,7 @@ class RecoveryGateway:
         query_executor: Callable[[str], tuple[str, str]],  # returns (value_str, snapshot_id)
         action_executor: Callable[[str, int], dict[str, Any]],  # (action_id, epoch) -> {"ok": bool, ...}
         proposed_fixed_plan: list[str] | None = None,
+        certificate_ttl_sec: int = 3600,
     ) -> ExecutionOutcome:
         """Run certified reconciliation from `RECONCILING` state."""
         snap = self.store.get_intent(grant.tenant, grant.intent_id, grant.revision)
@@ -161,7 +172,7 @@ class RecoveryGateway:
             return ExecutionOutcome("BLOCKED", "UNKNOWN", "Old worker unfenced or unclosed history")
 
         target_ids = [t.effect_id for t in grant.targets]
-        obs = observe(target_ids, evidence)
+        obs = observe(target_ids, evidence, now_epoch_sec=self._clock_fn())
         if obs.status != "OK":
             snap = self.store.transition_state_cas(
                 grant.tenant,
@@ -237,8 +248,8 @@ class RecoveryGateway:
                     f"Proposed plan unsafe and allow_rewrite=False: {chk.counterexample}",
                 )
 
-        cert = synthesize(inst)
-        vres = verify_certificate(public_raw, cert)
+        cert = synthesize(inst, certificate_ttl_sec=certificate_ttl_sec, now_utc=self._now_utc_fn())
+        vres = verify_certificate(public_raw, cert, now_utc=self._now_utc_fn())
         self.store.record_decision(
             grant.tenant,
             grant.intent_id,
@@ -350,8 +361,65 @@ class RecoveryGateway:
 
         writes_done = 0
         plan_dig = canonical_digest(leaf_actions)
+        expires_at_sec = evidence.get("expires_at_sec")
         for step_idx, aid in enumerate(leaf_actions, start=1):
+            # Spec §6.1: Re-check key retention window, certificate TTL, and permissions BEFORE every write step!
+            now_sec = self._clock_fn()
+            if expires_at_sec is not None and now_sec > float(expires_at_sec):
+                snap = self.store.transition_state_cas(
+                    grant.tenant,
+                    grant.intent_id,
+                    grant.revision,
+                    expected_version=snap.version,
+                    expected_epoch=snap.epoch,
+                    new_state="BLOCKED",
+                    event_type="WINDOW_EXPIRED_BEFORE_DISPATCH",
+                    detail={"step": step_idx, "now_sec": now_sec, "expires_at_sec": expires_at_sec},
+                )
+                return ExecutionOutcome(
+                    "BLOCKED",
+                    "UNKNOWN",
+                    f"Deduplication/evidence window expired before step {step_idx} ({now_sec} > {expires_at_sec})",
+                    reads_executed=reads_done,
+                    writes_executed=writes_done,
+                    certificate=cert,
+                )
+
+            reverify = verify_certificate(public_raw, cert, now_utc=self._now_utc_fn())
+            if not reverify.accepted:
+                snap = self.store.transition_state_cas(
+                    grant.tenant,
+                    grant.intent_id,
+                    grant.revision,
+                    expected_version=snap.version,
+                    expected_epoch=snap.epoch,
+                    new_state="BLOCKED",
+                    event_type="CERTIFICATE_INVALID_BEFORE_DISPATCH",
+                    detail={"step": step_idx, "reason": reverify.reason},
+                )
+                return ExecutionOutcome(
+                    "BLOCKED",
+                    "UNKNOWN",
+                    f"Certificate no longer valid before step {step_idx}: {reverify.reason}",
+                    reads_executed=reads_done,
+                    writes_executed=writes_done,
+                    certificate=cert,
+                )
+
             act_spec = actions_lookup[aid]
+            if grant.allowed_permissions and act_spec.permission is not None:
+                if act_spec.permission not in grant.allowed_permissions:
+                    snap = self.store.transition_state_cas(
+                        grant.tenant,
+                        grant.intent_id,
+                        grant.revision,
+                        expected_version=snap.version,
+                        expected_epoch=snap.epoch,
+                        new_state="BLOCKED",
+                        event_type="PERMISSION_REVOKED_BEFORE_DISPATCH",
+                    )
+                    return ExecutionOutcome("BLOCKED", "UNAUTHORIZED", f"Permission missing for {aid}")
+
             eff_modes = [
                 (e, "U", payload_lookup[e]) for e in sorted(act_spec.U)
             ] + [

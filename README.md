@@ -33,7 +33,7 @@ Suppose an agent invokes `batch_send(users=[A, B, C, D])`, the call times out wi
 | `kernel/` | `(L, H)`-reduced write synthesis, Bellman conditional read synthesis `P`, unreduced `B7`, baselines `B0`–`B6`, minimal conflict sets | Reading hidden service truth or model scores |
 | `runtime/` | 8-table SQLite WAL persistence, CAS `(version, epoch)` state machine, crash-boundary outbox freeze | Treating local socket send as external commit |
 | `fixtures/` | Process-isolated HTTP service subprocess (`server_proc.py`) + post-drain read-only truth grader (`grader.py`) | Leaking hidden committed identities in error strings or request IDs |
-| `experiments/` | Pre-registration, 288-cell factorial grid, 120 sealed task families, `n=6..24` scaling, 7 violation classes, 96+48 Copilot LLM proposals | Dropping `UNKNOWN`, rejected, or failed runs |
+| `experiments/` | Frozen benchmark protocol (`BENCHMARK_PROTOCOL.md`), 288-cell grid, 120 sealed task families, native `git` e2e case, `n=6..24` scaling, 7 violation classes, 291 live Copilot CLI calls | Dropping `UNKNOWN`, rejected, or failed runs |
 | `paper/` | TMLR / arXiv LaTeX manuscript, `claims.csv`, `generated/` macros/tables/figures, `make_arxiv.py` | Hand-typing empirical numbers in `.tex` prose or tables |
 
 ---

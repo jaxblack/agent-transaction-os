@@ -289,6 +289,115 @@ def run_baseline_b5_read_all_then_patch(inst: BeliefInstance) -> BaselineDecisio
     )
 
 
+def run_baseline_b5_plus_early_stop(inst: BeliefInstance) -> BaselineDecision:
+    """B5+: Guard-aware, early-stopping sequential engineering baseline over the full query catalog.
+
+    Upgrades B5 with three realistic engineering optimizations (without full AND/OR tree search):
+    1. Checks `(L, H)` write-plan feasibility BEFORE every read (immediate early stop).
+    2. Prioritizes `has` queries on uncertain items NOT covered by pure-`G` actions (never wastes
+       read budget on idempotently guarded targets, fixing B5's lexical-order blind spot).
+    3. Falls back to a permitted `snapshot_of` query when `d_rem == 1` cannot resolve multiple
+       remaining unprotected items via single `has` checks, or uses `count_of` when no item/snapshot
+       query applies.
+    """
+    if not inst.closed or not inst.worlds or inst.preexisting_violation:
+        return BaselineDecision("B5_plus", "ESCALATE_HUMAN", claimed_complete=False, reason="precondition_unmet")
+
+    cinst = compile_instance(inst)
+    perms = inst.allowed_permissions
+    usable_q = [q for q in cinst.queries if perms is None or q.permission is None or q.permission in perms]
+
+    pure_g_mask = 0
+    for a in cinst.actions:
+        if not a.has_extra and a.u_mask == 0 and (perms is None or a.permission is None or a.permission in perms):
+            pure_g_mask |= a.g_mask
+
+    has_qs = sorted([q for q in usable_q if q.kind == "has"], key=lambda q: (q.cost, q.id))
+    snap_qs = sorted([q for q in usable_q if q.kind == "snapshot_of"], key=lambda q: (q.cost, q.id))
+    cnt_qs = sorted([q for q in usable_q if q.kind == "count_of"], key=lambda q: (q.cost, q.id))
+
+    def build_b5_plus(
+        wi: tuple[int, ...],
+        d_rem: int,
+        rc_rem: float | None,
+    ) -> tuple[bool, dict[str, Any] | None, float, int]:
+        l_mask, h_mask = cinst.lh_bounds(wi)
+        w_sol = solve_fixed_write_lh(
+            cinst,
+            l_mask,
+            h_mask,
+            write_limit=inst.write_limit,
+            max_write_cost=inst.max_write_cost,
+            allowed_perms=perms,
+        )
+        if w_sol is not None:
+            return True, {"kind": "plan", "actions": list(w_sol[1])}, 0.0, 0
+        if d_rem <= 0:
+            return False, None, 0.0, 0
+
+        uncertain = h_mask & ~l_mask
+        unprot_uncertain = uncertain & ~pure_g_mask
+
+        # If only 1 read step remains and >1 unprotected items are uncertain, prefer snapshot if available
+        if d_rem == 1 and unprot_uncertain.bit_count() > 1 and snap_qs:
+            cand_order = snap_qs + [q for q in has_qs if q.scope_mask & unprot_uncertain] + cnt_qs + has_qs
+        else:
+            cand_order = (
+                [q for q in has_qs if q.scope_mask & unprot_uncertain]
+                + snap_qs
+                + [q for q in has_qs if not (q.scope_mask & unprot_uncertain)]
+                + cnt_qs
+            )
+
+        chosen_q = None
+        for cand in cand_order:
+            if (cand.scope_mask & uncertain) == 0:
+                continue
+            if rc_rem is not None and cand.cost > rc_rem + 1e-12:
+                continue
+            part: dict[str, list[int]] = {}
+            for idx in wi:
+                part.setdefault(cand.evaluate_mask(cinst.world_masks[idx], cinst.effect_names), []).append(idx)
+            if len(part) >= 2:
+                chosen_q = (cand, part)
+                break
+
+        if chosen_q is None:
+            return False, None, 0.0, 0
+
+        q_obj, part = chosen_q
+        branches: dict[str, Any] = {}
+        max_rc = 0.0
+        max_calls = 0
+        next_rc = (rc_rem - q_obj.cost) if rc_rem is not None else None
+        for val in sorted(part.keys()):
+            ok_sub, pol_sub, rc_sub, calls_sub = build_b5_plus(tuple(part[val]), d_rem - 1, next_rc)
+            if not ok_sub or pol_sub is None:
+                return False, None, 0.0, 0
+            branches[val] = pol_sub
+            max_rc = max(max_rc, rc_sub)
+            max_calls = max(max_calls, calls_sub)
+        return True, {"kind": "query", "query_id": q_obj.id, "branches": branches}, q_obj.cost + max_rc, 1 + max_calls
+
+    ok, pol, w_rc, w_calls = build_b5_plus(
+        tuple(range(len(inst.worlds))), inst.read_limit, inst.max_read_cost
+    )
+    if not ok or pol is None:
+        return BaselineDecision("B5_plus", "ESCALATE_HUMAN", claimed_complete=False, reason="sequential_early_stop_failed")
+    disc = _compute_disclosed_worst(pol, cinst)
+    return BaselineDecision(
+        "B5_plus",
+        "RUN_POLICY",
+        claimed_complete=True,
+        policy=pol,
+        metrics={
+            "worst_read_calls": w_calls,
+            "worst_read_cost": w_rc,
+            "worst_disclosed_objects": disc,
+        },
+    )
+
+
 def run_baseline_b6_greedy_world_split(inst: BeliefInstance) -> BaselineDecision:
     """B6: Myopically choose query minimizing worst-branch world count, with exact leaf write check."""
     if not inst.closed or not inst.worlds or inst.preexisting_violation:

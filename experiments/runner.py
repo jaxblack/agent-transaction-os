@@ -29,6 +29,7 @@ from kernel import (
     run_baseline_b2_endpoint_key,
     run_baseline_b3_local_outbox,
     run_baseline_b4_shared_or_resumable_key,
+    run_baseline_b5_plus_early_stop,
     run_baseline_b5_read_all_then_patch,
     run_baseline_b6_greedy_world_split,
     synthesize,
@@ -37,6 +38,7 @@ from kernel import (
 from runtime import RecoveryGateway, RuntimeStore
 from verifier import verify_certificate
 
+from .git_e2e_case import run_git_end_to_end_benchmark
 from .stats import paired_family_bootstrap_ci
 
 METHODS_ORDER = (
@@ -46,6 +48,7 @@ METHODS_ORDER = (
     "B3",
     "B4",
     "B5",
+    "B5_plus",
     "B6",
     "B7",
     "P",
@@ -83,6 +86,7 @@ def evaluate_all_methods_on_instance(raw_inst: dict[str, Any], *, run_b7: bool =
         "B3": run_baseline_b3_local_outbox(inst),
         "B4": run_baseline_b4_shared_or_resumable_key(inst),
         "B5": run_baseline_b5_read_all_then_patch(inst),
+        "B5_plus": run_baseline_b5_plus_early_stop(inst),
         "B6": run_baseline_b6_greedy_world_split(inst),
         "P_no_read": run_ablation_no_query(inst),
         "P_no_mixed": run_ablation_no_mixed(inst),
@@ -263,6 +267,10 @@ def run_scale_sparse_benchmark(scale_manifest: dict[str, Any]) -> dict[str, Any]
                 "b7_timed_out": cert_b7["verdict"] == "UNKNOWN",
                 "p_nodes": cert_p["metrics"]["solver_nodes_expanded"],
                 "b7_nodes": cert_b7["metrics"]["solver_nodes_expanded"],
+                "p_world_ops": cert_p["metrics"]["world_ops_evaluated"],
+                "b7_world_ops": cert_b7["metrics"]["world_ops_evaluated"],
+                "p_lh_queries": cert_p["metrics"]["unique_lh_write_queries"],
+                "b7_write_queries": cert_b7["metrics"]["unique_lh_write_queries"],
                 "p_time_ms": cert_p["metrics"]["solve_time_ms"],
                 "b7_time_ms": cert_b7["metrics"]["solve_time_ms"],
                 "p_peak_kib": round(peak_p / 1024.0, 2),
@@ -293,8 +301,14 @@ def run_scale_sparse_benchmark(scale_manifest: dict[str, Any]) -> dict[str, Any]
             ),
             "paired_p_mean_nodes": float(sum(r["p_nodes"] for r in both_done) / len(both_done)) if both_done else None,
             "paired_b7_mean_nodes": float(sum(r["b7_nodes"] for r in both_done) / len(both_done)) if both_done else None,
+            "paired_p_mean_world_ops": float(sum(r["p_world_ops"] for r in both_done) / len(both_done)) if both_done else None,
+            "paired_b7_mean_world_ops": float(sum(r["b7_world_ops"] for r in both_done) / len(both_done)) if both_done else None,
+            "paired_p_mean_peak_kib": float(sum(r["p_peak_kib"] for r in both_done) / len(both_done)) if both_done else None,
+            "paired_b7_mean_peak_kib": float(sum(r["b7_peak_kib"] for r in both_done) / len(both_done)) if both_done else None,
             "p_mean_ms_all": float(sum(r["p_time_ms"] for r in sub) / len(sub)),
             "b7_mean_ms_all": float(sum(r["b7_time_ms"] for r in sub) / len(sub)),
+            "p_mean_peak_kib_all": float(sum(r["p_peak_kib"] for r in sub) / len(sub)),
+            "b7_mean_peak_kib_all": float(sum(r["b7_peak_kib"] for r in sub) / len(sub)),
             "mean_cert_bytes": float(sum(r["cert_bytes"] for r in sub) / len(sub)),
             "mean_verify_ms": float(sum(r["verify_ms"] for r in sub) / len(sub)),
         }
@@ -508,7 +522,8 @@ def run_assumption_violation_suite(trials_per_class: int = 10) -> dict[str, Any]
             "mitigation": "Two `false` reads under count=2 collapse belief to `{C,D}`, re-sending committed `A,B`; requires primary/quorum snapshot reads.",
         })
 
-        # V6: Sink premature key eviction / expired SQS 300s dedup window
+        # V6: Sink key-window expiry — tested END-TO-END through `RecoveryGateway.reconcile_and_recover`
+        # (both pre-planning expiry and mid-execution expiry during reads!) vs unannounced server eviction.
         v6_blocked_when_checked = 0
         v6_dup_when_unchecked = 0
         for t in range(trials_per_class):
@@ -518,17 +533,52 @@ def run_assumption_violation_suite(trials_per_class: int = 10) -> dict[str, Any]
                 scope="s", allowed_tools=["b", "s"], allow_rewrite=True,
             )
             tids = [x.effect_id for x in grant.targets]
-            # Checked expiry via `observe(..., now_epoch_sec=320.0)`
-            from contracts import observe
-            obs_chk = observe(tids, {"closed": True, "expires_at_sec": 300.0}, now_epoch_sec=320.0)
-            if obs_chk.status == "UNKNOWN":
-                v6_blocked_when_checked += 1
-
-            # Unchecked eviction on `sqs_fifo_window` server after clock advances from 10s to 350s
             with IsolatedServerProcess(root_tmp / f"v6_srv_{t}.db", mode="sqs_fifo_window") as srv:
                 srv.post_json("/admin/fault_config", {"cut_batch_after_k": 2, "batch_order": tids, "clock_sec": 10.0, "fenced": True})
-                srv.post_json("/v1/batch", {"targets": tids, "epoch": 1, "queue": "primary.fifo"})
-                srv.post_json("/admin/fault_config", {"clock_sec": 350.0})  # Past 300s window!
+
+                # Part A: End-to-end RecoveryGateway with synced clock (t=320s > expires_at_sec=310s, or advancing during reads)
+                clock_state = {"now": 50.0 if (t % 2 == 1) else 320.0}
+                st = RuntimeStore(root_tmp / f"v6_rt_{t}.db")
+                gw = RecoveryGateway(st, clock_fn=lambda: clock_state["now"])
+                gw.issue_initial_lease(grant)
+                gw.execute_primary_batch(
+                    grant,
+                    lambda tg, ep: srv.post_json("/v1/batch", {"targets": tg, "epoch": ep, "queue": "primary.fifo"})[1],
+                )
+                a_map = {f"g_{i}": eid for i, eid in enumerate(tids)}
+
+                def q_exec_advance(qid: str) -> tuple[str, str]:
+                    clock_state["now"] = 325.0  # Simulate slow observation crossing the 310s window boundary!
+                    return "true", "snap-v6"
+
+                if t % 2 == 0:
+                    # Pre-planning window already expired at t=320s -> Gateway blocks before planning!
+                    out_gw = gw.reconcile_and_recover(
+                        grant,
+                        evidence={"closed": True, "fenced": True, "committed_count": 2, "snapshot_id": "snap-v6", "expires_at_sec": 310.0},
+                        queries_raw=[],
+                        actions_raw=[{"id": f"g_{i}", "U": [], "G": [eid]} for i, eid in enumerate(tids)],
+                        limits={"reads": 0, "writes": 4},
+                        query_executor=q_exec_advance,
+                        action_executor=lambda aid, ep: (_ for _ in ()).throw(AssertionError("Must not write after TTL!")),
+                    )
+                else:
+                    # Window valid at planning (t=50s <= 310s), but expires during observation before first write (t=325s > 310s)!
+                    out_gw = gw.reconcile_and_recover(
+                        grant,
+                        evidence={"closed": True, "fenced": True, "committed_count": 2, "snapshot_id": "snap-v6", "expires_at_sec": 310.0},
+                        queries_raw=[{"id": f"q_{i}", "has": eid, "cost": 1} for i, eid in enumerate(tids)],
+                        actions_raw=[{"id": f"u_{i}", "U": [eid], "G": []} for i, eid in enumerate(tids)],
+                        limits={"reads": 3, "writes": 4},
+                        query_executor=q_exec_advance,
+                        action_executor=lambda aid, ep: (_ for _ in ()).throw(AssertionError("Must not write after mid-run TTL expiry!")),
+                    )
+                if out_gw.final_state == "BLOCKED" and out_gw.writes_executed == 0:
+                    v6_blocked_when_checked += 1
+                st.close()
+
+                # Part B: Unannounced premature sink eviction (adapter omits `expires_at_sec` while sink evicts keys at 350s)
+                srv.post_json("/admin/fault_config", {"clock_sec": 350.0})
                 for eid in tids:
                     srv.post_json("/v1/single", {"effect_id": eid, "epoch": 2, "queue": "primary.fifo"})
                 _, truth = srv.get_json("/grader/truth_ledger")
@@ -541,7 +591,7 @@ def run_assumption_violation_suite(trials_per_class: int = 10) -> dict[str, Any]
             "preflight_probe_detected": 1.0,
             "runtime_blocked_without_probe": v6_blocked_when_checked / trials_per_class,
             "post_leak_damage_without_probe": v6_dup_when_unchecked / trials_per_class,
-            "mitigation": "`observe()` enforces `expires_at_sec` TTL before planning; unannounced eviction duplicates.",
+            "mitigation": "`RecoveryGateway` enforces `expires_at_sec` at planning AND pre-dispatch; unannounced sink eviction duplicates.",
         })
 
         # V7: Zombie old writer resurrection (unfenced vs lying fenced flag)
@@ -633,14 +683,19 @@ def run_full_offline_benchmark(manifest_dir: Path, out_dir: Path) -> dict[str, A
         r_eval["meta"] = {k: v for k, v in f_meta.items() if k != "instance"}
     fam_summary = aggregate_method_table(fam_rows)
 
-    # Pre-registered paired bootstrap comparisons over the 120 independent families
+    # Paired bootstrap comparisons over the 120 independent families
     p_comp = [float(r["methods"]["P"]["guaranteed_completion"]) for r in fam_rows]
     b5_comp = [float(r["methods"]["B5"]["guaranteed_completion"]) for r in fam_rows]
+    b5p_comp = [float(r["methods"]["B5_plus"]["guaranteed_completion"]) for r in fam_rows]
     b6_comp = [float(r["methods"]["B6"]["guaranteed_completion"]) for r in fam_rows]
 
     both_p_b5 = [
         r for r in fam_rows
         if r["methods"]["P"]["guaranteed_completion"] == 1 and r["methods"]["B5"]["guaranteed_completion"] == 1
+    ]
+    both_p_b5p = [
+        r for r in fam_rows
+        if r["methods"]["P"]["guaranteed_completion"] == 1 and r["methods"]["B5_plus"]["guaranteed_completion"] == 1
     ]
     both_p_b6 = [
         r for r in fam_rows
@@ -649,14 +704,23 @@ def run_full_offline_benchmark(manifest_dir: Path, out_dir: Path) -> dict[str, A
 
     bootstrap_results = {
         "P_minus_B5_guaranteed_completion": paired_family_bootstrap_ci(p_comp, b5_comp),
+        "P_minus_B5_plus_guaranteed_completion": paired_family_bootstrap_ci(p_comp, b5p_comp),
         "P_minus_B6_guaranteed_completion": paired_family_bootstrap_ci(p_comp, b6_comp),
         "P_minus_B5_worst_read_cost_on_mutually_solved": paired_family_bootstrap_ci(
             [float(r["methods"]["P"]["worst_read_cost"]) for r in both_p_b5],
             [float(r["methods"]["B5"]["worst_read_cost"]) for r in both_p_b5],
         ),
+        "P_minus_B5_plus_worst_read_cost_on_mutually_solved": paired_family_bootstrap_ci(
+            [float(r["methods"]["P"]["worst_read_cost"]) for r in both_p_b5p],
+            [float(r["methods"]["B5_plus"]["worst_read_cost"]) for r in both_p_b5p],
+        ),
         "P_minus_B5_disclosed_objects_on_mutually_solved": paired_family_bootstrap_ci(
             [float(r["methods"]["P"]["worst_disclosed_objects"]) for r in both_p_b5],
             [float(r["methods"]["B5"]["worst_disclosed_objects"]) for r in both_p_b5],
+        ),
+        "P_minus_B5_plus_disclosed_objects_on_mutually_solved": paired_family_bootstrap_ci(
+            [float(r["methods"]["P"]["worst_disclosed_objects"]) for r in both_p_b5p],
+            [float(r["methods"]["B5_plus"]["worst_disclosed_objects"]) for r in both_p_b5p],
         ),
         "P_minus_B6_worst_read_cost_on_mutually_solved": paired_family_bootstrap_ci(
             [float(r["methods"]["P"]["worst_read_cost"]) for r in both_p_b6],
@@ -665,12 +729,12 @@ def run_full_offline_benchmark(manifest_dir: Path, out_dir: Path) -> dict[str, A
     }
 
     # 3. RQ3 Scale Sparse Benchmark (`P` vs `B7`)
-    sys.stderr.write("[bench 3/4] Running RQ3 scaling stress benchmark (n in {6,8,12,16,24}, P vs B7)...\n")
+    sys.stderr.write("[bench 3/5] Running RQ3 scaling stress benchmark (n in {6,8,12,16,24}, P vs B7)...\n")
     sys.stderr.flush()
     scale_results = run_scale_sparse_benchmark(scale_manifest)
 
     # 4. Contract Probes + 7 Assumption-Violation Fault Classes
-    sys.stderr.write("[bench 4/4] Running contract probes + 7 multi-process assumption-violation fault classes...\n")
+    sys.stderr.write("[bench 4/5] Running contract probes + 7 multi-process assumption-violation fault classes...\n")
     sys.stderr.flush()
     contract_probes = {
         "sqlite": run_sqlite_probe(),
@@ -678,6 +742,11 @@ def run_full_offline_benchmark(manifest_dir: Path, out_dir: Path) -> dict[str, A
         "git_external": run_git_probe(),
     }
     violation_results = run_assumption_violation_suite(trials_per_class=10)
+
+    # 5. End-to-End Case Study on Real Native `git` C Binary (`git update-ref` / `show-ref` across 20 histories)
+    sys.stderr.write("[bench 5/5] Running real native `git` 20-history end-to-end RecoveryGateway benchmark...\n")
+    sys.stderr.flush()
+    git_e2e_results = run_git_end_to_end_benchmark()
 
     bundle_manifest = {
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
@@ -710,6 +779,7 @@ def run_full_offline_benchmark(manifest_dir: Path, out_dir: Path) -> dict[str, A
         "scale_sparse": scale_results,
         "contract_probes": contract_probes,
         "assumption_violations": violation_results,
+        "git_e2e_case": git_e2e_results,
     }
 
     (out_dir / "manifest.json").write_text(json.dumps(bundle_manifest, indent=2), encoding="utf-8")

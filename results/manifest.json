@@ -1,12 +1,12 @@
 {
-  "generated_at_utc": "2026-12-29T04:34:44.691318+00:00",
-  "git_commit": "uncommitted",
+  "generated_at_utc": "2026-12-29T08:11:31.989085+00:00",
+  "git_commit": "01d8223949ea8aebbb520b58810df3684194ed93",
   "python_version": "3.12.10",
   "sqlite_version": "3.49.1",
   "platform": "Windows-11-10.0.26300-SP0",
   "manifest_digests": {
     "factorial_288": "137c0184a879f9f269b54100040bcc535fa9ca17ff2bb103f04014de35eb95ba",
     "main_families_120": "a83ad89d4a73750efe06f723d81a94fb148f6bce949ffc8f962beb86964fd881",
-    "scale_sparse": "25b57cac6aac7bc827851e576f205922e7df0dbd295eee267241b66977c56007"
+    "scale_sparse": "565298d36dc3abd950bb35da5f076b6dda832245642c0bda09b328bfce234ac6"
   }
 }

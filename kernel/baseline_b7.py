@@ -10,6 +10,7 @@ from __future__ import annotations
 import heapq
 import time
 from datetime import datetime, timedelta, timezone
+from fractions import Fraction
 from typing import Any
 
 from contracts import BeliefInstance
@@ -69,12 +70,12 @@ def _solve_fixed_write_unreduced_per_world(
             if max_write_cost is not None and next_cost > max_write_cost + 1e-12:
                 continue
 
-            # Explicitly step every world's count vector
+            # Explicitly step every world's count vector (counted separately in world_ops, NOT nodes_expanded!)
             next_rows: list[tuple[int, ...]] = []
             violated = False
             changed = False
             for row in cur_state:
-                tracker.tick(1)  # Count explicit per-world transition work!
+                tracker.record_world_ops(1)
                 nrow = list(row)
                 for e_idx in range(n_eff):
                     if (act.u_mask >> e_idx) & 1:
@@ -162,15 +163,17 @@ def synthesize_b7_unreduced(
         max_nodes=inst.max_nodes,
     )
 
-    dp_memo: dict[tuple[tuple[int, ...], int, float | None], _NodeSolution] = {}
+    dp_memo: dict[tuple[tuple[int, ...], int, Fraction | None], _NodeSolution] = {}
+    write_calls = 0
 
-    def solve_node(wi: tuple[int, ...], d_rem: int, rc_rem: float | None) -> _NodeSolution:
-        rc_key = round(rc_rem, 9) if rc_rem is not None else None
-        key = (wi, d_rem, rc_key)
+    def solve_node(wi: tuple[int, ...], d_rem: int, rc_rem: Fraction | None) -> _NodeSolution:
+        nonlocal write_calls
+        key = (wi, d_rem, rc_rem)
         if key in dp_memo:
             return dp_memo[key]
         tracker.tick(1)
 
+        write_calls += 1
         w_sol = _solve_fixed_write_unreduced_per_world(
             cinst,
             wi,
@@ -199,13 +202,14 @@ def synthesize_b7_unreduced(
             return sol
 
         best_sol: _NodeSolution | None = None
-        best_rank: tuple[float, float, Any] | None = None
+        best_rank: tuple[Fraction, Fraction, Any] | None = None
 
         for q in cinst.queries:
             if inst.allowed_permissions is not None and q.permission is not None:
                 if q.permission not in inst.allowed_permissions:
                     continue
-            if rc_rem is not None and q.cost > rc_rem + 1e-12:
+            q_cost_f = Fraction(str(q.cost))
+            if rc_rem is not None and q_cost_f > rc_rem:
                 continue
 
             partition: dict[str, list[int]] = {}
@@ -215,12 +219,12 @@ def synthesize_b7_unreduced(
             if len(partition) < 2:
                 continue
 
-            next_rc = (rc_rem - q.cost) if rc_rem is not None else None
+            next_rc = (rc_rem - q_cost_f) if rc_rem is not None else None
             branch_policies: dict[str, dict[str, Any]] = {}
             branch_ties: list[tuple[str, Any]] = []
-            max_sub_rc = 0.0
+            max_sub_rc_f = Fraction(0)
             max_sub_calls = 0
-            max_sub_wc = 0.0
+            max_sub_wc_f = Fraction(0)
             max_sub_ws = 0
             failed = False
 
@@ -232,25 +236,25 @@ def synthesize_b7_unreduced(
                 assert sub_sol.policy is not None
                 branch_policies[val] = sub_sol.policy
                 branch_ties.append((val, sub_sol.tie_key))
-                max_sub_rc = max(max_sub_rc, sub_sol.worst_read_cost)
+                max_sub_rc_f = max(max_sub_rc_f, Fraction(str(sub_sol.worst_read_cost)))
                 max_sub_calls = max(max_sub_calls, sub_sol.worst_read_calls)
-                max_sub_wc = max(max_sub_wc, sub_sol.worst_write_cost)
+                max_sub_wc_f = max(max_sub_wc_f, Fraction(str(sub_sol.worst_write_cost)))
                 max_sub_ws = max(max_sub_ws, sub_sol.worst_write_steps)
 
             if failed:
                 continue
 
-            cand_rc = q.cost + max_sub_rc
+            cand_rc_f = q_cost_f + max_sub_rc_f
             cand_calls = 1 + max_sub_calls
             cand_tie = ("query", q.id, tuple(branch_ties))
-            cand_rank = (round(cand_rc, 9), round(max_sub_wc, 9), cand_tie)
+            cand_rank = (cand_rc_f, max_sub_wc_f, cand_tie)
             if best_rank is None or cand_rank < best_rank:
                 best_rank = cand_rank
                 best_sol = _NodeSolution(
                     feasible=True,
-                    worst_read_cost=cand_rc,
+                    worst_read_cost=float(cand_rc_f),
                     worst_read_calls=cand_calls,
-                    worst_write_cost=max_sub_wc,
+                    worst_write_cost=float(max_sub_wc_f),
                     worst_write_steps=max_sub_ws,
                     tie_key=cand_tie,
                     policy={"kind": "query", "query_id": q.id, "branches": branch_policies},
@@ -260,8 +264,9 @@ def synthesize_b7_unreduced(
         dp_memo[key] = final_sol
         return final_sol
 
+    init_rc_f = Fraction(str(inst.max_read_cost)) if inst.max_read_cost is not None else None
     try:
-        root_sol = solve_node(tuple(range(len(inst.worlds))), inst.read_limit, inst.max_read_cost)
+        root_sol = solve_node(tuple(range(len(inst.worlds))), inst.read_limit, init_rc_f)
         elapsed_ms = (time.perf_counter() - t_start) * 1000.0
         if root_sol.feasible:
             assert root_sol.policy is not None
@@ -277,6 +282,8 @@ def synthesize_b7_unreduced(
                     "worst_write_cost": root_sol.worst_write_cost,
                     "worst_write_steps": root_sol.worst_write_steps,
                     "solver_nodes_expanded": tracker.nodes_expanded,
+                    "world_ops_evaluated": tracker.world_ops,
+                    "unique_lh_write_queries": write_calls,
                     "solve_time_ms": elapsed_ms,
                 },
             )
@@ -289,6 +296,8 @@ def synthesize_b7_unreduced(
                 "worst_write_cost": None,
                 "worst_write_steps": None,
                 "solver_nodes_expanded": tracker.nodes_expanded,
+                "world_ops_evaluated": tracker.world_ops,
+                "unique_lh_write_queries": write_calls,
                 "solve_time_ms": elapsed_ms,
             },
         )
@@ -304,6 +313,8 @@ def synthesize_b7_unreduced(
                 "worst_write_cost": None,
                 "worst_write_steps": None,
                 "solver_nodes_expanded": tracker.nodes_expanded,
+                "world_ops_evaluated": tracker.world_ops,
+                "unique_lh_write_queries": write_calls,
                 "solve_time_ms": elapsed_ms,
             },
         )

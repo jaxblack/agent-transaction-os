@@ -433,3 +433,58 @@ def test_t12_false_g_contract_caught_by_independent_grader_and_preflight_probe()
             assert grade.false_success_claim
             assert target_ids[1] in grade.duplicated_effects
             store.close()
+
+
+def test_gateway_enforces_dedup_window_and_certificate_ttl_before_and_during_execution() -> None:
+    """End-to-end test verifying `RecoveryGateway` blocks expired `expires_at_sec` both pre-planning and pre-dispatch."""
+    from datetime import datetime, timedelta, timezone
+
+    with tempfile.TemporaryDirectory(prefix="atos_ttl_") as tmp:
+        store = RuntimeStore(Path(tmp) / "runtime.db")
+        clock = {"sec": 400.0, "utc": datetime(2026, 12, 29, 12, 0, 0, tzinfo=timezone.utc)}
+        gw = RecoveryGateway(store, clock_fn=lambda: clock["sec"], now_utc_fn=lambda: clock["utc"])
+
+        # Case A: Window already expired at planning time (400.0 > 300.0) -> BLOCKED, 0 writes
+        g1 = _make_grant(intent_id="intent-ttl-a", grant_id="grant-ttl-a")
+        t1 = [t.effect_id for t in g1.targets]
+        gw.issue_initial_lease(g1)
+        gw.execute_primary_batch(g1, lambda tg, ep: {"ok": False, "error": "timeout"})
+        out_a = gw.reconcile_and_recover(
+            g1,
+            evidence={"closed": True, "fenced": True, "committed_count": 2, "snapshot_id": "s1", "expires_at_sec": 300.0},
+            queries_raw=[],
+            actions_raw=[{"id": f"g_{i}", "U": [], "G": [eid]} for i, eid in enumerate(t1)],
+            limits={"reads": 0, "writes": 4},
+            query_executor=lambda q: ("true", "s1"),
+            action_executor=lambda a, ep: (_ for _ in ()).throw(AssertionError("Must not write!")),
+        )
+        assert out_a.final_state == "BLOCKED"
+        assert out_a.verdict == "UNKNOWN"
+        assert out_a.writes_executed == 0
+
+        # Case B: Certificate valid during planning (`sec=100 <= 300`), but certificate TTL expires during slow read!
+        clock["sec"] = 100.0
+        g2 = _make_grant(intent_id="intent-ttl-b", grant_id="grant-ttl-b")
+        t2 = [t.effect_id for t in g2.targets]
+        gw.issue_initial_lease(g2)
+        gw.execute_primary_batch(g2, lambda tg, ep: {"ok": False, "error": "timeout"})
+
+        def slow_query(qid: str) -> tuple[str, str]:
+            clock["utc"] = clock["utc"] + timedelta(seconds=120)  # Exceeds 60s certificate_ttl_sec!
+            return ("true" if qid in ("q_0", "q_1") else "false"), "s2"
+
+        out_b = gw.reconcile_and_recover(
+            g2,
+            evidence={"closed": True, "fenced": True, "committed_count": 2, "snapshot_id": "s2", "expires_at_sec": 300.0},
+            queries_raw=[{"id": f"q_{i}", "has": eid, "cost": 1} for i, eid in enumerate(t2)],
+            actions_raw=[{"id": f"u_{i}", "U": [eid], "G": []} for i, eid in enumerate(t2)],
+            limits={"reads": 3, "writes": 4},
+            query_executor=slow_query,
+            action_executor=lambda a, ep: (_ for _ in ()).throw(AssertionError("Must not write with expired cert!")),
+            certificate_ttl_sec=60,
+        )
+        assert out_b.final_state == "BLOCKED"
+        assert out_b.verdict == "UNKNOWN"
+        assert out_b.writes_executed == 0
+        store.close()
+
