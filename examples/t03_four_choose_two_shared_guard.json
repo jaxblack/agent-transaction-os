@@ -1,0 +1,27 @@
+{
+  "schema": "atos.k0.v1",
+  "id": "t03-four-choose-two-shared-guard",
+  "effects": ["A", "B", "C", "D"],
+  "worlds": [
+    ["A", "B"],
+    ["A", "C"],
+    ["A", "D"],
+    ["B", "C"],
+    ["B", "D"],
+    ["C", "D"]
+  ],
+  "closed": true,
+  "queries": [
+    {"id": "qA", "has": "A", "cost": 1},
+    {"id": "qB", "has": "B", "cost": 1},
+    {"id": "qC", "has": "C", "cost": 1},
+    {"id": "qD", "has": "D", "cost": 1}
+  ],
+  "actions": [
+    {"id": "guard_A", "U": [], "G": ["A"]},
+    {"id": "guard_B", "U": [], "G": ["B"]},
+    {"id": "guard_C", "U": [], "G": ["C"]},
+    {"id": "guard_D", "U": [], "G": ["D"]}
+  ],
+  "limits": {"reads": 4, "writes": 4}
+}

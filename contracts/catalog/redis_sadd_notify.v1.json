@@ -1,0 +1,36 @@
+{
+  "schema": "atos.contract.v1",
+  "contract_id": "redis-sadd-notify-v1",
+  "version": "1.0.0",
+  "source_url": "https://redis.io/docs/latest/commands/sadd/",
+  "engine_version": "fakeredis >=2.23 (BSD-3-Clause Redis command emulator)",
+  "is_self_built_wrapper": false,
+  "observation_point": "Set membership in `entitlements:{intent}` plus notification list `notifications:{intent}`",
+  "closure_mechanism": "fenced_receipt",
+  "read_consistency": "strong_snapshot",
+  "key_scope": "state_only_not_side_effect",
+  "retention_sec": null,
+  "side_effects": ["set_membership_sadd", "notification_stream_rpush"],
+  "operations": [
+    {
+      "op_id": "sadd_members_only",
+      "granularity": "single",
+      "protection_on_primary": "G",
+      "protection_after_switch": "G",
+      "extra_unprotected_effects": []
+    },
+    {
+      "op_id": "sadd_plus_unconditional_rpush_notify",
+      "granularity": "single",
+      "protection_on_primary": "U",
+      "protection_after_switch": "U",
+      "extra_unprotected_effects": ["notification_stream_rpush"]
+    }
+  ],
+  "queries": [
+    { "query_id": "sismember", "kind": "has" },
+    { "query_id": "scard", "kind": "count_total" },
+    { "query_id": "smembers", "kind": "snapshot_all" }
+  ],
+  "notes": "Demonstrates the critical distinction between set-state idempotence (SADD alone -> G) and side-effect multiplicity when a fallback tool unconditionally appends to a notification queue (RPUSH -> U). Executed locally against fakeredis; explicitly labeled as Redis command-semantics emulation rather than a clustered Redis deployment."
+}

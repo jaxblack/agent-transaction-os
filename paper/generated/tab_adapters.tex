@@ -1,0 +1,25 @@
+% Auto-generated Table 1: Adapter contract audit and black-box probe results
+\begin{table}[t]
+\centering
+\small
+\caption{Audited adapter contracts and local black-box probe findings across partial-batch transitions. \emph{Self-built} marks harness-implemented SQL/window services versus independently maintained engines/tools.}
+\label{tab:adapters}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllcc@{}}
+\toprule
+Adapter / Mechanism & Engine & Key / Dedup Scope & Batch $\to$ Single & Self-Built & Probe Dup. \\
+\midrule
+SQL shared domain key & SQLite 3.49.1 & \texttt{UNIQUE(tenant,effect)} & $G$ (0 reads) & Wrapper & 0 / 4 \\
+SQL endpoint \texttt{Idempotency-Key} & SQLite 3.49.1 & \texttt{UNIQUE(endpoint,key)} & $U$ (reads req.) & Wrapper & 2 / 4 \\
+SQL split-tx defective guard & SQLite 3.49.1 & Non-atomic 2-tx key & $U$ (falsifies $G$) & Wrapper & 1 / 1 \\
+Redis \texttt{SADD} membership only & fakeredis 2.42.0 & Set member identity & $G$ (0 reads) & Emulator & 0 / 4 \\
+Redis \texttt{SADD} + \texttt{RPUSH} notify & fakeredis 2.42.0 & State only, not log & $U$ on notify & Emulator & 2 / 4 \\
+SQS FIFO same queue ($\le 300$\,s) & Sim.\ (AWS spec) & Per-queue 5-min ID & $G$ (0 reads) & Simulator & 0 / 4 \\
+SQS FIFO fallback queue / $>300$\,s & Sim.\ (AWS spec) & Queue/TTL boundary & $U$ (reads req.) & Simulator & 2 / 4 \\
+Git \texttt{update-ref} same blob OID & Git 2.56.1.windows.1 & \texttt{oideq} no-op skip & $G$ (probe surprise) & External & 0 / 4 \\
+Git \texttt{commit-tree} + unguarded ref & Git 2.56.1.windows.1 & Fresh commit OID & $U$ on reflog & External & 2 / 4 \\
+Git \texttt{commit-tree} + \texttt{0\^{40}} CAS & Git 2.56.1.windows.1 & Atomic zero-OID CAS & $G$ (0 reads) & External & 0 / 4 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

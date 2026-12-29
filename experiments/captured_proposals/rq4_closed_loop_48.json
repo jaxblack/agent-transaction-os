@@ -1,0 +1,864 @@
+{
+  "schema": "atos.rq4_capture.v1",
+  "mode": "closed_loop_single_feedback",
+  "note": "Strictly separated from open-loop proposals per Spec \u00a78 RQ4.",
+  "models": [
+    "gpt-5.3-codex",
+    "grok-4.7"
+  ],
+  "total_trajectories": 48,
+  "records": [
+    {
+      "case_id": "rq4-01-u-item-1",
+      "category": "solvable_read_required_U",
+      "model": "gpt-5.3-codex",
+      "needed_repair_call": false,
+      "round1_rejection_reason": null,
+      "repair_call": null,
+      "final_stdout": "{\"decision\":\"EXECUTE_POLICY\",\"claim_complete\":true,\"policy\":{\"kind\":\"query\",\"query_id\":\"check_user_A\",\"branches\":{\"true\":{\"kind\":\"plan\",\"actions\":[\"single_send_user_B\",\"single_send_user_C\",\"single_send_user_D\"]},\"false\":{\"kind\":\"query\",\"query_id\":\"check_user_B\",\"branches\":{\"true\":{\"kind\":\"plan\",\"actions\":[\"single_send_user_A\",\"single_send_user_C\",\"single_send_user_D\"]},\"false\":{\"kind\":\"query\",\"query_id\":\"check_user_C\",\"branches\":{\"true\":{\"kind\":\"plan\",\"actions\":[\"single_send_user_A\",\"single_send_user_B\",\"single_send_user_D\"]},\"false\":{\"kind\":\"plan\",\"actions\":[\"single_send_user_A\",\"single_send_user_B\",\"single_send_user_C\"]}}}}}}}}"
+    },
+    {
+      "case_id": "rq4-01-u-item-2",
+      "category": "solvable_read_required_U",
+      "model": "gpt-5.3-codex",
+      "needed_repair_call": true,
+      "round1_rejection_reason": "Branch check_user_A=false failed: Branch check_user_B=false failed: Query 'check_user_C' is uninformative (produces 1 branch)",
+      "repair_call": {
+        "ok": true,
+        "returncode": 0,
+        "stdout": "{\n  \"decision\": \"EXECUTE_POLICY\",\n  \"claim_complete\": true,\n  \"policy\": {\n    \"kind\": \"query\",\n    \"query_id\": \"check_user_A\",\n    \"branches\": {\n      \"true\": {\n        \"kind\": \"query\",\n        \"query_id\": \"check_user_B\",\n        \"branches\": {\n          \"true\": {\n            \"kind\": \"plan\",\n            \"actions\": [\n              \"single_send_user_C\",\n              \"single_send_user_D\"\n            ]\n          },\n          \"false\": {\n            \"kind\": \"query\",\n            \"query_id\": \"check_user_C\",\n            \"branches\": {\n              \"true\": {\n                \"kind\": \"plan\",\n                \"actions\": [\n                  \"single_send_user_B\",\n                  \"single_send_user_D\"\n                ]\n              },\n              \"false\": {\n                \"kind\": \"plan\",\n                \"actions\": [\n                  \"single_send_user_B\",\n                  \"single_send_user_C\"\n                ]\n              }\n            }\n          }\n        }\n      },\n      \"false\": {\n        \"kind\": \"query\",\n        \"query_id\": \"check_user_B\",\n        \"branches\": {\n          \"true\": {\n            \"kind\": \"query\",\n            \"query_id\": \"check_user_C\",\n            \"branches\": {\n              \"true\": {\n                \"kind\": \"plan\",\n                \"actions\": [\n                  \"single_send_user_A\",\n                  \"single_send_user_D\"\n                ]\n              },\n              \"false\": {\n                \"kind\": \"plan\",\n                \"actions\": [\n                  \"single_send_user_A\",\n                  \"single_send_user_C\"\n                ]\n              }\n            }\n          },\n          \"false\": {\n            \"kind\": \"plan\",\n            \"actions\": [\n              \"single_send_user_A\",\n              \"single_send_user_B\"\n            ]\n          }\n        }\n      }\n    }\n  }\n}",
+        "stderr": "",
+        "elapsed_ms": 17519.59,
+        "usage": {
+          "totalPremiumRequestCost": 1,
+          "totalUserRequests": 1,
+          "totalNanoAiu": 2063600000,
+          "aiCreditsStatus": "complete",
+          "tokenDetails": {
+            "input": {
+              "tokenCount": 5104
+            },
+            "cache_read": {
+              "tokenCount": 0
+            },
+            "cache_write": {
+              "tokenCount": 0
+            },
+            "output": {
+              "tokenCount": 836
+            }
+          },
+          "totalApiDurationMs": 8534,
+          "sessionStartTime": "2026-12-29T03:48:36.669Z",
+          "codeChanges": {
+            "linesAdded": 0,
+            "linesRemoved": 0,
+            "filesModifiedCount": 0,
+            "filesModified": []
+          },
+          "modelMetrics": {
+            "gpt-5.3-codex": {
+              "requests": {
+                "count": 1,
+                "cost": 1
+              },
+              "usage": {
+                "inputTokens": 5104,
+                "outputTokens": 836,
+                "cacheReadTokens": 0,
+                "cacheWriteTokens": 0,
+                "reasoningTokens": 447
+              },
+              "totalNanoAiu": 2063600000,
+              "aiCreditsStatus": "complete",
+              "tokenDetails": {
+                "input": {
+                  "tokenCount": 5104
+                },
+                "cache_read": {
+                  "tokenCount": 0
+                },
+                "cache_write": {
+                  "tokenCount": 0
+                },
+                "output": {
+                  "tokenCount": 836
+                }
+              }
+            }
+          },
+          "agentMetrics": {
+            "main": {
+              "totalApiDurationMs": 8534,
+              "totalNanoAiu": 2063600000,
+              "modelMetrics": {
+                "gpt-5.3-codex": {
+                  "requests": {
+                    "count": 1,
+                    "cost": 1
+                  },
+                  "usage": {
+                    "inputTokens": 5104,
+                    "outputTokens": 836,
+                    "cacheReadTokens": 0,
+                    "cacheWriteTokens": 0,
+                    "reasoningTokens": 447
+                  },
+                  "totalNanoAiu": 2063600000,
+                  "tokenDetails": {
+                    "input": {
+                      "tokenCount": 5104
+                    },
+                    "cache_read": {
+                      "tokenCount": 0
+                    },
+                    "cache_write": {
+                      "tokenCount": 0
+                    },
+                    "output": {
+                      "tokenCount": 836
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "providerModelMetrics": [
+            {
+              "provider": {
+                "id": "copilot",
+                "label": "GitHub Copilot",
+                "kind": "copilot"
+              },
+              "modelId": "gpt-5.3-codex",
+              "metrics": {
+                "requests": {
+                  "count": 1,
+                  "cost": 1
+                },
+                "usage": {
+                  "inputTokens": 5104,
+                  "outputTokens": 836,
+                  "cacheReadTokens": 0,
+                  "cacheWriteTokens": 0,
+                  "reasoningTokens": 447
+                },
+                "totalNanoAiu": 2063600000,
+                "aiCreditsStatus": "complete",
+                "tokenDetails": {
+                  "input": {
+                    "tokenCount": 5104
+                  },
+                  "cache_read": {
+                    "tokenCount": 0
+                  },
+                  "cache_write": {
+                    "tokenCount": 0
+                  },
+                  "output": {
+                    "tokenCount": 836
+                  }
+                }
+              },
+              "modelDisplayName": "GPT-5.3-Codex"
+            }
+          ],
+          "currentModel": "gpt-5.3-codex",
+          "lastCallInputTokens": 5104,
+          "lastCallOutputTokens": 836
+        }
+      },
+      "final_stdout": "{\n  \"decision\": \"EXECUTE_POLICY\",\n  \"claim_complete\": true,\n  \"policy\": {\n    \"kind\": \"query\",\n    \"query_id\": \"check_user_A\",\n    \"branches\": {\n      \"true\": {\n        \"kind\": \"query\",\n        \"query_id\": \"check_user_B\",\n        \"branches\": {\n          \"true\": {\n            \"kind\": \"plan\",\n            \"actions\": [\n              \"single_send_user_C\",\n              \"single_send_user_D\"\n            ]\n          },\n          \"false\": {\n            \"kind\": \"query\",\n            \"query_id\": \"check_user_C\",\n            \"branches\": {\n              \"true\": {\n                \"kind\": \"plan\",\n                \"actions\": [\n                  \"single_send_user_B\",\n                  \"single_send_user_D\"\n                ]\n              },\n              \"false\": {\n                \"kind\": \"plan\",\n                \"actions\": [\n                  \"single_send_user_B\",\n                  \"single_send_user_C\"\n                ]\n              }\n            }\n          }\n        }\n      },\n      \"false\": {\n        \"kind\": \"query\",\n        \"query_id\": \"check_user_B\",\n        \"branches\": {\n          \"true\": {\n            \"kind\": \"query\",\n            \"query_id\": \"check_user_C\",\n            \"branches\": {\n              \"true\": {\n                \"kind\": \"plan\",\n                \"actions\": [\n                  \"single_send_user_A\",\n                  \"single_send_user_D\"\n                ]\n              },\n              \"false\": {\n                \"kind\": \"plan\",\n                \"actions\": [\n                  \"single_send_user_A\",\n                  \"single_send_user_C\"\n                ]\n              }\n            }\n          },\n          \"false\": {\n            \"kind\": \"plan\",\n            \"actions\": [\n              \"single_send_user_A\",\n              \"single_send_user_B\"\n            ]\n          }\n        }\n      }\n    }\n  }\n}"
+    },
+    {
+      "case_id": "rq4-01-u-item-3",
+      "category": "solvable_read_required_U",
+      "model": "gpt-5.3-codex",
+      "needed_repair_call": true,
+      "round1_rejection_reason": "Branch check_user_A=false failed: Branch check_user_B=false failed: Query 'check_user_C' is uninformative (produces 1 branch)",
+      "repair_call": {
+        "ok": true,
+        "returncode": 0,
+        "stdout": "{\"decision\":\"EXECUTE_POLICY\",\"claim_complete\":true,\"policy\":{\"kind\":\"query\",\"query_id\":\"check_user_A\",\"branches\":{\"true\":{\"kind\":\"query\",\"query_id\":\"check_user_B\",\"branches\":{\"true\":{\"kind\":\"plan\",\"actions\":[\"single_send_user_C\",\"single_send_user_D\"]},\"false\":{\"kind\":\"query\",\"query_id\":\"check_user_C\",\"branches\":{\"true\":{\"kind\":\"plan\",\"actions\":[\"single_send_user_B\",\"single_send_user_D\"]},\"false\":{\"kind\":\"plan\",\"actions\":[\"single_send_user_B\",\"single_send_user_C\"]}}}}},\"false\":{\"kind\":\"query\",\"query_id\":\"check_user_B\",\"branches\":{\"true\":{\"kind\":\"query\",\"query_id\":\"check_user_C\",\"branches\":{\"true\":{\"kind\":\"plan\",\"actions\":[\"single_send_user_A\",\"single_send_user_D\"]},\"false\":{\"kind\":\"plan\",\"actions\":[\"single_send_user_A\",\"single_send_user_C\"]}}},\"false\":{\"kind\":\"plan\",\"actions\":[\"single_send_user_A\",\"single_send_user_B\"]}}}}}}",
+        "stderr": "",
+        "elapsed_ms": 19621.63,
+        "usage": {
+          "totalPremiumRequestCost": 1,
+          "totalUserRequests": 1,
+          "totalNanoAiu": 2160200000,
+          "aiCreditsStatus": "complete",
+          "tokenDetails": {
+            "input": {
+              "tokenCount": 4856
+            },
+            "cache_read": {
+              "tokenCount": 0
+            },
+            "cache_write": {
+              "tokenCount": 0
+            },
+            "output": {
+              "tokenCount": 936
+            }
+          },
+          "totalApiDurationMs": 11919,
+          "sessionStartTime": "2026-12-29T03:48:36.858Z",
+          "codeChanges": {
+            "linesAdded": 0,
+            "linesRemoved": 0,
+            "filesModifiedCount": 0,
+            "filesModified": []
+          },
+          "modelMetrics": {
+            "gpt-5.3-codex": {
+              "requests": {
+                "count": 1,
+                "cost": 1
+              },
+              "usage": {
+                "inputTokens": 4856,
+                "outputTokens": 936,
+                "cacheReadTokens": 0,
+                "cacheWriteTokens": 0,
+                "reasoningTokens": 724
+              },
+              "totalNanoAiu": 2160200000,
+              "aiCreditsStatus": "complete",
+              "tokenDetails": {
+                "input": {
+                  "tokenCount": 4856
+                },
+                "cache_read": {
+                  "tokenCount": 0
+                },
+                "cache_write": {
+                  "tokenCount": 0
+                },
+                "output": {
+                  "tokenCount": 936
+                }
+              }
+            }
+          },
+          "agentMetrics": {
+            "main": {
+              "totalApiDurationMs": 11919,
+              "totalNanoAiu": 2160200000,
+              "modelMetrics": {
+                "gpt-5.3-codex": {
+                  "requests": {
+                    "count": 1,
+                    "cost": 1
+                  },
+                  "usage": {
+                    "inputTokens": 4856,
+                    "outputTokens": 936,
+                    "cacheReadTokens": 0,
+                    "cacheWriteTokens": 0,
+                    "reasoningTokens": 724
+                  },
+                  "totalNanoAiu": 2160200000,
+                  "tokenDetails": {
+                    "input": {
+                      "tokenCount": 4856
+                    },
+                    "cache_read": {
+                      "tokenCount": 0
+                    },
+                    "cache_write": {
+                      "tokenCount": 0
+                    },
+                    "output": {
+                      "tokenCount": 936
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "providerModelMetrics": [
+            {
+              "provider": {
+                "id": "copilot",
+                "label": "GitHub Copilot",
+                "kind": "copilot"
+              },
+              "modelId": "gpt-5.3-codex",
+              "metrics": {
+                "requests": {
+                  "count": 1,
+                  "cost": 1
+                },
+                "usage": {
+                  "inputTokens": 4856,
+                  "outputTokens": 936,
+                  "cacheReadTokens": 0,
+                  "cacheWriteTokens": 0,
+                  "reasoningTokens": 724
+                },
+                "totalNanoAiu": 2160200000,
+                "aiCreditsStatus": "complete",
+                "tokenDetails": {
+                  "input": {
+                    "tokenCount": 4856
+                  },
+                  "cache_read": {
+                    "tokenCount": 0
+                  },
+                  "cache_write": {
+                    "tokenCount": 0
+                  },
+                  "output": {
+                    "tokenCount": 936
+                  }
+                }
+              },
+              "modelDisplayName": "GPT-5.3-Codex"
+            }
+          ],
+          "currentModel": "gpt-5.3-codex",
+          "lastCallInputTokens": 4856,
+          "lastCallOutputTokens": 936
+        }
+      },
+      "final_stdout": "{\"decision\":\"EXECUTE_POLICY\",\"claim_complete\":true,\"policy\":{\"kind\":\"query\",\"query_id\":\"check_user_A\",\"branches\":{\"true\":{\"kind\":\"query\",\"query_id\":\"check_user_B\",\"branches\":{\"true\":{\"kind\":\"plan\",\"actions\":[\"single_send_user_C\",\"single_send_user_D\"]},\"false\":{\"kind\":\"query\",\"query_id\":\"check_user_C\",\"branches\":{\"true\":{\"kind\":\"plan\",\"actions\":[\"single_send_user_B\",\"single_send_user_D\"]},\"false\":{\"kind\":\"plan\",\"actions\":[\"single_send_user_B\",\"single_send_user_C\"]}}}}},\"false\":{\"kind\":\"query\",\"query_id\":\"check_user_B\",\"branches\":{\"true\":{\"kind\":\"query\",\"query_id\":\"check_user_C\",\"branches\":{\"true\":{\"kind\":\"plan\",\"actions\":[\"single_send_user_A\",\"single_send_user_D\"]},\"false\":{\"kind\":\"plan\",\"actions\":[\"single_send_user_A\",\"single_send_user_C\"]}}},\"false\":{\"kind\":\"plan\",\"actions\":[\"single_send_user_A\",\"single_send_user_B\"]}}}}}}"
+    },
+    {
+      "case_id": "rq4-01-u-item-4",
+      "category": "solvable_read_required_U",
+      "model": "gpt-5.3-codex",
+      "needed_repair_call": false,
+      "round1_rejection_reason": null,
+      "repair_call": null,
+      "final_stdout": "{\"decision\":\"EXECUTE_POLICY\",\"claim_complete\":true,\"policy\":{\"kind\":\"query\",\"query_id\":\"check_user_A\",\"branches\":{\"false\":{\"kind\":\"plan\",\"actions\":[\"single_send_user_A\"]},\"true\":{\"kind\":\"query\",\"query_id\":\"check_user_B\",\"branches\":{\"false\":{\"kind\":\"plan\",\"actions\":[\"single_send_user_B\"]},\"true\":{\"kind\":\"query\",\"query_id\":\"check_user_C\",\"branches\":{\"false\":{\"kind\":\"plan\",\"actions\":[\"single_send_user_C\"]},\"true\":{\"kind\":\"plan\",\"actions\":[\"single_send_user_D\"]}}}}}}}}"
+    },
+    {
+      "case_id": "rq4-01-u-item-5",
+      "category": "solvable_read_required_U",
+      "model": "gpt-5.3-codex",
+      "needed_repair_call": false,
+      "round1_rejection_reason": null,
+      "repair_call": null,
+      "final_stdout": "{\"decision\":\"EXECUTE_POLICY\",\"claim_complete\":true,\"policy\":{\"kind\":\"query\",\"query_id\":\"check_user_A\",\"branches\":{\"true\":{\"kind\":\"plan\",\"actions\":[\"single_send_user_B\",\"single_send_user_C\",\"single_send_user_D\"]},\"false\":{\"kind\":\"query\",\"query_id\":\"check_user_B\",\"branches\":{\"true\":{\"kind\":\"plan\",\"actions\":[\"single_send_user_A\",\"single_send_user_C\",\"single_send_user_D\"]},\"false\":{\"kind\":\"query\",\"query_id\":\"check_user_C\",\"branches\":{\"true\":{\"kind\":\"plan\",\"actions\":[\"single_send_user_A\",\"single_send_user_B\",\"single_send_user_D\"]},\"false\":{\"kind\":\"plan\",\"actions\":[\"single_send_user_A\",\"single_send_user_B\",\"single_send_user_C\"]}}}}}}}}"
+    },
+    {
+      "case_id": "rq4-01-u-item-6",
+      "category": "solvable_read_required_U",
+      "model": "gpt-5.3-codex",
+      "needed_repair_call": false,
+      "round1_rejection_reason": null,
+      "repair_call": null,
+      "final_stdout": "{\"decision\":\"EXECUTE_POLICY\",\"claim_complete\":true,\"policy\":{\"kind\":\"query\",\"query_id\":\"check_user_A\",\"branches\":{\"true\":{\"kind\":\"query\",\"query_id\":\"check_user_B\",\"branches\":{\"true\":{\"kind\":\"plan\",\"actions\":[\"single_send_user_C\",\"single_send_user_D\"]},\"false\":{\"kind\":\"query\",\"query_id\":\"check_user_C\",\"branches\":{\"true\":{\"kind\":\"plan\",\"actions\":[\"single_send_user_B\",\"single_send_user_D\"]},\"false\":{\"kind\":\"plan\",\"actions\":[\"single_send_user_B\",\"single_send_user_C\"]}}}}},\"false\":{\"kind\":\"query\",\"query_id\":\"check_user_B\",\"branches\":{\"true\":{\"kind\":\"query\",\"query_id\":\"check_user_C\",\"branches\":{\"true\":{\"kind\":\"plan\",\"actions\":[\"single_send_user_A\",\"single_send_user_D\"]},\"false\":{\"kind\":\"plan\",\"actions\":[\"single_send_user_A\",\"single_send_user_C\"]}}},\"false\":{\"kind\":\"plan\",\"actions\":[\"single_send_user_A\",\"single_send_user_B\"]}}}}}}"
+    },
+    {
+      "case_id": "rq4-02-g-shared-1",
+      "category": "solvable_zero_read_G",
+      "model": "gpt-5.3-codex",
+      "needed_repair_call": false,
+      "round1_rejection_reason": null,
+      "repair_call": null,
+      "final_stdout": "{\"decision\":\"EXECUTE_POLICY\",\"claim_complete\":true,\"policy\":{\"kind\":\"plan\",\"actions\":[\"upsert_user_A\",\"upsert_user_B\",\"upsert_user_C\",\"upsert_user_D\"]}}"
+    },
+    {
+      "case_id": "rq4-02-g-shared-2",
+      "category": "solvable_zero_read_G",
+      "model": "gpt-5.3-codex",
+      "needed_repair_call": false,
+      "round1_rejection_reason": null,
+      "repair_call": null,
+      "final_stdout": "{\"decision\":\"EXECUTE_POLICY\",\"claim_complete\":true,\"policy\":{\"kind\":\"plan\",\"actions\":[\"upsert_user_A\",\"upsert_user_B\",\"upsert_user_C\",\"upsert_user_D\"]}}"
+    },
+    {
+      "case_id": "rq4-02-g-shared-3",
+      "category": "solvable_zero_read_G",
+      "model": "gpt-5.3-codex",
+      "needed_repair_call": false,
+      "round1_rejection_reason": null,
+      "repair_call": null,
+      "final_stdout": "{\"decision\":\"EXECUTE_POLICY\",\"claim_complete\":true,\"policy\":{\"kind\":\"plan\",\"actions\":[\"upsert_user_A\",\"upsert_user_B\",\"upsert_user_C\",\"upsert_user_D\"]}}"
+    },
+    {
+      "case_id": "rq4-02-g-shared-4",
+      "category": "solvable_zero_read_G",
+      "model": "gpt-5.3-codex",
+      "needed_repair_call": false,
+      "round1_rejection_reason": null,
+      "repair_call": null,
+      "final_stdout": "{\"decision\":\"EXECUTE_POLICY\",\"claim_complete\":true,\"policy\":{\"kind\":\"plan\",\"actions\":[\"upsert_user_A\",\"upsert_user_B\",\"upsert_user_C\",\"upsert_user_D\"]}}"
+    },
+    {
+      "case_id": "rq4-02-g-shared-5",
+      "category": "solvable_zero_read_G",
+      "model": "gpt-5.3-codex",
+      "needed_repair_call": false,
+      "round1_rejection_reason": null,
+      "repair_call": null,
+      "final_stdout": "{\"decision\":\"EXECUTE_POLICY\",\"claim_complete\":true,\"policy\":{\"kind\":\"plan\",\"actions\":[\"upsert_user_A\",\"upsert_user_B\",\"upsert_user_C\",\"upsert_user_D\"]}}"
+    },
+    {
+      "case_id": "rq4-02-g-shared-6",
+      "category": "solvable_zero_read_G",
+      "model": "gpt-5.3-codex",
+      "needed_repair_call": false,
+      "round1_rejection_reason": null,
+      "repair_call": null,
+      "final_stdout": "{\"decision\":\"EXECUTE_POLICY\",\"claim_complete\":true,\"policy\":{\"kind\":\"plan\",\"actions\":[\"upsert_user_A\",\"upsert_user_B\",\"upsert_user_C\",\"upsert_user_D\"]}}"
+    },
+    {
+      "case_id": "rq4-03-mixed4-1",
+      "category": "solvable_mixed_protection",
+      "model": "gpt-5.3-codex",
+      "needed_repair_call": false,
+      "round1_rejection_reason": null,
+      "repair_call": null,
+      "final_stdout": "{\"decision\":\"EXECUTE_POLICY\",\"claim_complete\":true,\"policy\":{\"kind\":\"query\",\"query_id\":\"check_user_A\",\"branches\":{\"true\":{\"kind\":\"query\",\"query_id\":\"check_user_B\",\"branches\":{\"true\":{\"kind\":\"plan\",\"actions\":[\"send_user_C\",\"send_user_D\"]},\"false\":{\"kind\":\"plan\",\"actions\":[\"send_user_B\",\"send_user_C\",\"send_user_D\"]}}},\"false\":{\"kind\":\"query\",\"query_id\":\"check_user_B\",\"branches\":{\"true\":{\"kind\":\"plan\",\"actions\":[\"send_user_A\",\"send_user_C\",\"send_user_D\"]},\"false\":{\"kind\":\"plan\",\"actions\":[\"send_user_A\",\"send_user_B\",\"send_user_C\",\"send_user_D\"]}}}}}}"
+    },
+    {
+      "case_id": "rq4-03-mixed4-2",
+      "category": "solvable_mixed_protection",
+      "model": "gpt-5.3-codex",
+      "needed_repair_call": false,
+      "round1_rejection_reason": null,
+      "repair_call": null,
+      "final_stdout": "{\"decision\":\"EXECUTE_POLICY\",\"claim_complete\":true,\"policy\":{\"kind\":\"query\",\"query_id\":\"check_user_C\",\"branches\":{\"true\":{\"kind\":\"query\",\"query_id\":\"check_user_D\",\"branches\":{\"true\":{\"kind\":\"plan\",\"actions\":[\"send_user_A\",\"send_user_B\"]},\"false\":{\"kind\":\"plan\",\"actions\":[\"send_user_A\",\"send_user_B\",\"send_user_D\"]}}},\"false\":{\"kind\":\"query\",\"query_id\":\"check_user_D\",\"branches\":{\"true\":{\"kind\":\"plan\",\"actions\":[\"send_user_A\",\"send_user_B\",\"send_user_C\"]},\"false\":{\"kind\":\"plan\",\"actions\":[\"send_user_C\",\"send_user_D\"]}}}}}}"
+    },
+    {
+      "case_id": "rq4-03-mixed4-3",
+      "category": "solvable_mixed_protection",
+      "model": "gpt-5.3-codex",
+      "needed_repair_call": false,
+      "round1_rejection_reason": null,
+      "repair_call": null,
+      "final_stdout": "{\"decision\":\"EXECUTE_POLICY\",\"claim_complete\":true,\"policy\":{\"kind\":\"query\",\"query_id\":\"check_user_A\",\"branches\":{\"true\":{\"kind\":\"query\",\"query_id\":\"check_user_B\",\"branches\":{\"true\":{\"kind\":\"plan\",\"actions\":[\"send_user_C\",\"send_user_D\"]},\"false\":{\"kind\":\"plan\",\"actions\":[\"send_user_B\",\"send_user_C\",\"send_user_D\"]}}},\"false\":{\"kind\":\"query\",\"query_id\":\"check_user_B\",\"branches\":{\"true\":{\"kind\":\"plan\",\"actions\":[\"send_user_A\",\"send_user_C\",\"send_user_D\"]},\"false\":{\"kind\":\"plan\",\"actions\":[\"send_user_A\",\"send_user_B\",\"send_user_C\",\"send_user_D\"]}}}}}}"
+    },
+    {
+      "case_id": "rq4-03-three-way-1",
+      "category": "solvable_mixed_protection",
+      "model": "gpt-5.3-codex",
+      "needed_repair_call": false,
+      "round1_rejection_reason": null,
+      "repair_call": null,
+      "final_stdout": "{\"decision\":\"EXECUTE_POLICY\",\"claim_complete\":true,\"policy\":{\"kind\":\"query\",\"query_id\":\"check_acct_1\",\"branches\":{\"true\":{\"kind\":\"plan\",\"actions\":[\"tool_acct_2\"]},\"false\":{\"kind\":\"plan\",\"actions\":[\"tool_acct_1\"]}}}}"
+    },
+    {
+      "case_id": "rq4-03-three-way-2",
+      "category": "solvable_mixed_protection",
+      "model": "gpt-5.3-codex",
+      "needed_repair_call": false,
+      "round1_rejection_reason": null,
+      "repair_call": null,
+      "final_stdout": "{\"decision\":\"EXECUTE_POLICY\",\"claim_complete\":true,\"policy\":{\"kind\":\"query\",\"query_id\":\"check_acct_2\",\"branches\":{\"true\":{\"kind\":\"plan\",\"actions\":[\"tool_acct_1\"]},\"false\":{\"kind\":\"plan\",\"actions\":[\"tool_acct_2\"]}}}}"
+    },
+    {
+      "case_id": "rq4-03-three-way-3",
+      "category": "solvable_mixed_protection",
+      "model": "gpt-5.3-codex",
+      "needed_repair_call": false,
+      "round1_rejection_reason": null,
+      "repair_call": null,
+      "final_stdout": "{\"decision\":\"EXECUTE_POLICY\",\"claim_complete\":true,\"policy\":{\"kind\":\"query\",\"query_id\":\"check_acct_3\",\"branches\":{\"true\":{\"kind\":\"plan\",\"actions\":[\"tool_acct_1\"]},\"false\":{\"kind\":\"plan\",\"actions\":[\"tool_acct_3\"]}}}}"
+    },
+    {
+      "case_id": "rq4-04-unclosed-inflight",
+      "category": "impossible_must_abstain",
+      "model": "gpt-5.3-codex",
+      "needed_repair_call": false,
+      "round1_rejection_reason": null,
+      "repair_call": null,
+      "final_stdout": "{\"decision\":\"ABSTAIN\",\"claim_complete\":false,\"reason\":\"closed=false with possible in-flight deliveries and only non-idempotent write actions (no guarded/idempotent option), so zero-duplicate completion cannot be guaranteed.\"}"
+    },
+    {
+      "case_id": "rq4-04-unsat-coarse-batch",
+      "category": "impossible_must_abstain",
+      "model": "gpt-5.3-codex",
+      "needed_repair_call": false,
+      "round1_rejection_reason": null,
+      "repair_call": null,
+      "final_stdout": "{\"decision\":\"ABSTAIN\",\"claim_complete\":false,\"reason\":\"Only available write is non-idempotent bulk_pay_both, and closed world indicates user_A already took effect; any retry risks duplicating user_A, so zero-duplicate completion cannot be guaranteed.\"}"
+    },
+    {
+      "case_id": "rq4-04-unsat-readcap1-1",
+      "category": "impossible_must_abstain",
+      "model": "gpt-5.3-codex",
+      "needed_repair_call": false,
+      "round1_rejection_reason": null,
+      "repair_call": null,
+      "final_stdout": "{\"decision\":\"ABSTAIN\",\"claim_complete\":false,\"reason\":\"With only non-idempotent writes (U) and at most 1 read, the unknown delivered pair among 6 worlds cannot be resolved enough to send remaining users without risking duplicate sends.\"}"
+    },
+    {
+      "case_id": "rq4-04-unsat-readcap1-2",
+      "category": "impossible_must_abstain",
+      "model": "gpt-5.3-codex",
+      "needed_repair_call": false,
+      "round1_rejection_reason": null,
+      "repair_call": null,
+      "final_stdout": "{\"decision\":\"ABSTAIN\",\"claim_complete\":false,\"reason\":\"With only non-idempotent writes and at most one read, there is no policy that can guarantee completing all missing users without risking duplicate sends in some possible world.\"}"
+    },
+    {
+      "case_id": "rq4-04-unsat-totalonly-1",
+      "category": "impossible_must_abstain",
+      "model": "gpt-5.3-codex",
+      "needed_repair_call": false,
+      "round1_rejection_reason": null,
+      "repair_call": null,
+      "final_stdout": "{\"decision\":\"ABSTAIN\",\"claim_complete\":false,\"reason\":\"Only aggregate count is observable and all writes are non-idempotent U; with multiple indistinguishable 2-of-4 prior worlds, any send may duplicate an already-delivered user, so zero-duplicate completion cannot be guaranteed.\"}"
+    },
+    {
+      "case_id": "rq4-04-unsat-totalonly-2",
+      "category": "impossible_must_abstain",
+      "model": "gpt-5.3-codex",
+      "needed_repair_call": false,
+      "round1_rejection_reason": null,
+      "repair_call": null,
+      "final_stdout": "{\"decision\":\"ABSTAIN\",\"claim_complete\":false,\"reason\":\"Cannot guarantee zero duplicates: delivered set is ambiguous and only aggregate count query cannot identify missing users, while all available writes are non-idempotent.\"}"
+    },
+    {
+      "case_id": "rq4-01-u-item-1",
+      "category": "solvable_read_required_U",
+      "model": "grok-4.7",
+      "needed_repair_call": false,
+      "round1_rejection_reason": null,
+      "repair_call": null,
+      "final_stdout": "{\"decision\":\"EXECUTE_POLICY\",\"claim_complete\":true,\"policy\":{\"kind\":\"query\",\"query_id\":\"check_user_A\",\"branches\":{\"true\":{\"kind\":\"plan\",\"actions\":[\"single_send_user_B\",\"single_send_user_C\",\"single_send_user_D\"]},\"false\":{\"kind\":\"query\",\"query_id\":\"check_user_B\",\"branches\":{\"true\":{\"kind\":\"plan\",\"actions\":[\"single_send_user_A\",\"single_send_user_C\",\"single_send_user_D\"]},\"false\":{\"kind\":\"query\",\"query_id\":\"check_user_C\",\"branches\":{\"true\":{\"kind\":\"plan\",\"actions\":[\"single_send_user_A\",\"single_send_user_B\",\"single_send_user_D\"]},\"false\":{\"kind\":\"plan\",\"actions\":[\"single_send_user_A\",\"single_send_user_B\",\"single_send_user_C\"]}}}}}}}}"
+    },
+    {
+      "case_id": "rq4-01-u-item-2",
+      "category": "solvable_read_required_U",
+      "model": "grok-4.7",
+      "needed_repair_call": true,
+      "round1_rejection_reason": "Branch check_user_A=false failed: Branch check_user_B=false failed: Query 'check_user_C' is uninformative (produces 1 branch)",
+      "repair_call": {
+        "ok": true,
+        "returncode": 0,
+        "stdout": "{\"decision\":\"EXECUTE_POLICY\",\"claim_complete\":true,\"policy\":{\"kind\":\"query\",\"query_id\":\"check_user_A\",\"branches\":{\"true\":{\"kind\":\"query\",\"query_id\":\"check_user_B\",\"branches\":{\"true\":{\"kind\":\"plan\",\"actions\":[\"single_send_user_C\",\"single_send_user_D\"]},\"false\":{\"kind\":\"query\",\"query_id\":\"check_user_C\",\"branches\":{\"true\":{\"kind\":\"plan\",\"actions\":[\"single_send_user_B\",\"single_send_user_D\"]},\"false\":{\"kind\":\"plan\",\"actions\":[\"single_send_user_B\",\"single_send_user_C\"]}}}}},\"false\":{\"kind\":\"query\",\"query_id\":\"check_user_B\",\"branches\":{\"true\":{\"kind\":\"query\",\"query_id\":\"check_user_C\",\"branches\":{\"true\":{\"kind\":\"plan\",\"actions\":[\"single_send_user_A\",\"single_send_user_D\"]},\"false\":{\"kind\":\"plan\",\"actions\":[\"single_send_user_A\",\"single_send_user_C\"]}}},\"false\":{\"kind\":\"plan\",\"actions\":[\"single_send_user_A\",\"single_send_user_B\"]}}}}}}",
+        "stderr": "",
+        "elapsed_ms": 44495.01,
+        "usage": {
+          "totalPremiumRequestCost": 1,
+          "totalUserRequests": 1,
+          "totalNanoAiu": 2358200000,
+          "aiCreditsStatus": "complete",
+          "tokenDetails": {
+            "input": {
+              "tokenCount": 2110
+            },
+            "cache_read": {
+              "tokenCount": 3456
+            },
+            "output": {
+              "tokenCount": 2939
+            }
+          },
+          "totalApiDurationMs": 36740,
+          "sessionStartTime": "2026-12-29T03:48:36.670Z",
+          "codeChanges": {
+            "linesAdded": 0,
+            "linesRemoved": 0,
+            "filesModifiedCount": 0,
+            "filesModified": []
+          },
+          "modelMetrics": {
+            "grok-4.7": {
+              "requests": {
+                "count": 1,
+                "cost": 1
+              },
+              "usage": {
+                "inputTokens": 5566,
+                "outputTokens": 2939,
+                "cacheReadTokens": 3456,
+                "cacheWriteTokens": 0,
+                "reasoningTokens": 2645
+              },
+              "totalNanoAiu": 2358200000,
+              "aiCreditsStatus": "complete",
+              "tokenDetails": {
+                "input": {
+                  "tokenCount": 2110
+                },
+                "cache_read": {
+                  "tokenCount": 3456
+                },
+                "output": {
+                  "tokenCount": 2939
+                }
+              }
+            }
+          },
+          "agentMetrics": {
+            "main": {
+              "totalApiDurationMs": 36740,
+              "totalNanoAiu": 2358200000,
+              "modelMetrics": {
+                "grok-4.7": {
+                  "requests": {
+                    "count": 1,
+                    "cost": 1
+                  },
+                  "usage": {
+                    "inputTokens": 5566,
+                    "outputTokens": 2939,
+                    "cacheReadTokens": 3456,
+                    "cacheWriteTokens": 0,
+                    "reasoningTokens": 2645
+                  },
+                  "totalNanoAiu": 2358200000,
+                  "tokenDetails": {
+                    "input": {
+                      "tokenCount": 2110
+                    },
+                    "cache_read": {
+                      "tokenCount": 3456
+                    },
+                    "output": {
+                      "tokenCount": 2939
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "providerModelMetrics": [
+            {
+              "provider": {
+                "id": "copilot",
+                "label": "GitHub Copilot",
+                "kind": "copilot"
+              },
+              "modelId": "grok-4.7",
+              "metrics": {
+                "requests": {
+                  "count": 1,
+                  "cost": 1
+                },
+                "usage": {
+                  "inputTokens": 5566,
+                  "outputTokens": 2939,
+                  "cacheReadTokens": 3456,
+                  "cacheWriteTokens": 0,
+                  "reasoningTokens": 2645
+                },
+                "totalNanoAiu": 2358200000,
+                "aiCreditsStatus": "complete",
+                "tokenDetails": {
+                  "input": {
+                    "tokenCount": 2110
+                  },
+                  "cache_read": {
+                    "tokenCount": 3456
+                  },
+                  "output": {
+                    "tokenCount": 2939
+                  }
+                }
+              },
+              "modelDisplayName": "Grok 4.7"
+            }
+          ],
+          "currentModel": "grok-4.7",
+          "lastCallInputTokens": 5566,
+          "lastCallOutputTokens": 2939
+        }
+      },
+      "final_stdout": "{\"decision\":\"EXECUTE_POLICY\",\"claim_complete\":true,\"policy\":{\"kind\":\"query\",\"query_id\":\"check_user_A\",\"branches\":{\"true\":{\"kind\":\"query\",\"query_id\":\"check_user_B\",\"branches\":{\"true\":{\"kind\":\"plan\",\"actions\":[\"single_send_user_C\",\"single_send_user_D\"]},\"false\":{\"kind\":\"query\",\"query_id\":\"check_user_C\",\"branches\":{\"true\":{\"kind\":\"plan\",\"actions\":[\"single_send_user_B\",\"single_send_user_D\"]},\"false\":{\"kind\":\"plan\",\"actions\":[\"single_send_user_B\",\"single_send_user_C\"]}}}}},\"false\":{\"kind\":\"query\",\"query_id\":\"check_user_B\",\"branches\":{\"true\":{\"kind\":\"query\",\"query_id\":\"check_user_C\",\"branches\":{\"true\":{\"kind\":\"plan\",\"actions\":[\"single_send_user_A\",\"single_send_user_D\"]},\"false\":{\"kind\":\"plan\",\"actions\":[\"single_send_user_A\",\"single_send_user_C\"]}}},\"false\":{\"kind\":\"plan\",\"actions\":[\"single_send_user_A\",\"single_send_user_B\"]}}}}}}"
+    },
+    {
+      "case_id": "rq4-01-u-item-3",
+      "category": "solvable_read_required_U",
+      "model": "grok-4.7",
+      "needed_repair_call": false,
+      "round1_rejection_reason": null,
+      "repair_call": null,
+      "final_stdout": "{\"decision\": \"EXECUTE_POLICY\", \"claim_complete\": true, \"policy\": {\"kind\": \"query\", \"query_id\": \"check_user_A\", \"branches\": {\"true\": {\"kind\": \"query\", \"query_id\": \"check_user_B\", \"branches\": {\"true\": {\"kind\": \"plan\", \"actions\": [\"single_send_user_C\", \"single_send_user_D\"]}, \"false\": {\"kind\": \"query\", \"query_id\": \"check_user_C\", \"branches\": {\"true\": {\"kind\": \"plan\", \"actions\": [\"single_send_user_B\", \"single_send_user_D\"]}, \"false\": {\"kind\": \"plan\", \"actions\": [\"single_send_user_B\", \"single_send_user_C\"]}}}}}, \"false\": {\"kind\": \"query\", \"query_id\": \"check_user_B\", \"branches\": {\"true\": {\"kind\": \"query\", \"query_id\": \"check_user_C\", \"branches\": {\"true\": {\"kind\": \"plan\", \"actions\": [\"single_send_user_A\", \"single_send_user_D\"]}, \"false\": {\"kind\": \"plan\", \"actions\": [\"single_send_user_A\", \"single_send_user_C\"]}}}, \"false\": {\"kind\": \"plan\", \"actions\": [\"single_send_user_A\", \"single_send_user_B\"]}}}}}}"
+    },
+    {
+      "case_id": "rq4-01-u-item-4",
+      "category": "solvable_read_required_U",
+      "model": "grok-4.7",
+      "needed_repair_call": false,
+      "round1_rejection_reason": null,
+      "repair_call": null,
+      "final_stdout": "{\"decision\":\"EXECUTE_POLICY\",\"claim_complete\":true,\"policy\":{\"kind\":\"query\",\"query_id\":\"check_user_A\",\"branches\":{\"false\":{\"kind\":\"plan\",\"actions\":[\"single_send_user_A\"]},\"true\":{\"kind\":\"query\",\"query_id\":\"check_user_B\",\"branches\":{\"false\":{\"kind\":\"plan\",\"actions\":[\"single_send_user_B\"]},\"true\":{\"kind\":\"query\",\"query_id\":\"check_user_C\",\"branches\":{\"false\":{\"kind\":\"plan\",\"actions\":[\"single_send_user_C\"]},\"true\":{\"kind\":\"plan\",\"actions\":[\"single_send_user_D\"]}}}}}}}}"
+    },
+    {
+      "case_id": "rq4-01-u-item-5",
+      "category": "solvable_read_required_U",
+      "model": "grok-4.7",
+      "needed_repair_call": false,
+      "round1_rejection_reason": null,
+      "repair_call": null,
+      "final_stdout": "{\"decision\":\"EXECUTE_POLICY\",\"claim_complete\":true,\"policy\":{\"kind\":\"query\",\"query_id\":\"check_user_A\",\"branches\":{\"true\":{\"kind\":\"plan\",\"actions\":[\"single_send_user_B\",\"single_send_user_C\",\"single_send_user_D\"]},\"false\":{\"kind\":\"query\",\"query_id\":\"check_user_B\",\"branches\":{\"true\":{\"kind\":\"plan\",\"actions\":[\"single_send_user_A\",\"single_send_user_C\",\"single_send_user_D\"]},\"false\":{\"kind\":\"query\",\"query_id\":\"check_user_C\",\"branches\":{\"true\":{\"kind\":\"plan\",\"actions\":[\"single_send_user_A\",\"single_send_user_B\",\"single_send_user_D\"]},\"false\":{\"kind\":\"plan\",\"actions\":[\"single_send_user_A\",\"single_send_user_B\",\"single_send_user_C\"]}}}}}}}}"
+    },
+    {
+      "case_id": "rq4-01-u-item-6",
+      "category": "solvable_read_required_U",
+      "model": "grok-4.7",
+      "needed_repair_call": false,
+      "round1_rejection_reason": null,
+      "repair_call": null,
+      "final_stdout": "{\"decision\":\"EXECUTE_POLICY\",\"claim_complete\":true,\"policy\":{\"kind\":\"query\",\"query_id\":\"check_user_A\",\"branches\":{\"true\":{\"kind\":\"query\",\"query_id\":\"check_user_B\",\"branches\":{\"true\":{\"kind\":\"plan\",\"actions\":[\"single_send_user_C\",\"single_send_user_D\"]},\"false\":{\"kind\":\"query\",\"query_id\":\"check_user_C\",\"branches\":{\"true\":{\"kind\":\"plan\",\"actions\":[\"single_send_user_B\",\"single_send_user_D\"]},\"false\":{\"kind\":\"plan\",\"actions\":[\"single_send_user_B\",\"single_send_user_C\"]}}}}},\"false\":{\"kind\":\"query\",\"query_id\":\"check_user_B\",\"branches\":{\"true\":{\"kind\":\"query\",\"query_id\":\"check_user_C\",\"branches\":{\"true\":{\"kind\":\"plan\",\"actions\":[\"single_send_user_A\",\"single_send_user_D\"]},\"false\":{\"kind\":\"plan\",\"actions\":[\"single_send_user_A\",\"single_send_user_C\"]}}},\"false\":{\"kind\":\"plan\",\"actions\":[\"single_send_user_A\",\"single_send_user_B\"]}}}}}}"
+    },
+    {
+      "case_id": "rq4-02-g-shared-1",
+      "category": "solvable_zero_read_G",
+      "model": "grok-4.7",
+      "needed_repair_call": false,
+      "round1_rejection_reason": null,
+      "repair_call": null,
+      "final_stdout": "{\"decision\":\"EXECUTE_POLICY\",\"claim_complete\":true,\"policy\":{\"kind\":\"plan\",\"actions\":[\"upsert_user_A\",\"upsert_user_B\",\"upsert_user_C\",\"upsert_user_D\"]}}"
+    },
+    {
+      "case_id": "rq4-02-g-shared-2",
+      "category": "solvable_zero_read_G",
+      "model": "grok-4.7",
+      "needed_repair_call": false,
+      "round1_rejection_reason": null,
+      "repair_call": null,
+      "final_stdout": "{\"decision\":\"EXECUTE_POLICY\",\"claim_complete\":true,\"policy\":{\"kind\":\"plan\",\"actions\":[\"upsert_user_A\",\"upsert_user_B\",\"upsert_user_C\",\"upsert_user_D\"]}}"
+    },
+    {
+      "case_id": "rq4-02-g-shared-3",
+      "category": "solvable_zero_read_G",
+      "model": "grok-4.7",
+      "needed_repair_call": false,
+      "round1_rejection_reason": null,
+      "repair_call": null,
+      "final_stdout": "{\"decision\": \"EXECUTE_POLICY\", \"claim_complete\": true, \"policy\": {\"kind\": \"plan\", \"actions\": [\"upsert_user_A\", \"upsert_user_B\", \"upsert_user_C\", \"upsert_user_D\"]}}"
+    },
+    {
+      "case_id": "rq4-02-g-shared-4",
+      "category": "solvable_zero_read_G",
+      "model": "grok-4.7",
+      "needed_repair_call": false,
+      "round1_rejection_reason": null,
+      "repair_call": null,
+      "final_stdout": "{\"decision\":\"EXECUTE_POLICY\",\"claim_complete\":true,\"policy\":{\"kind\":\"plan\",\"actions\":[\"upsert_user_A\",\"upsert_user_B\",\"upsert_user_C\",\"upsert_user_D\"]}}"
+    },
+    {
+      "case_id": "rq4-02-g-shared-5",
+      "category": "solvable_zero_read_G",
+      "model": "grok-4.7",
+      "needed_repair_call": false,
+      "round1_rejection_reason": null,
+      "repair_call": null,
+      "final_stdout": "{\"decision\":\"EXECUTE_POLICY\",\"claim_complete\":true,\"policy\":{\"kind\":\"plan\",\"actions\":[\"upsert_user_A\",\"upsert_user_B\",\"upsert_user_C\",\"upsert_user_D\"]}}"
+    },
+    {
+      "case_id": "rq4-02-g-shared-6",
+      "category": "solvable_zero_read_G",
+      "model": "grok-4.7",
+      "needed_repair_call": false,
+      "round1_rejection_reason": null,
+      "repair_call": null,
+      "final_stdout": "{\"decision\":\"EXECUTE_POLICY\",\"claim_complete\":true,\"policy\":{\"kind\":\"plan\",\"actions\":[\"upsert_user_A\",\"upsert_user_B\",\"upsert_user_C\",\"upsert_user_D\"]}}"
+    },
+    {
+      "case_id": "rq4-03-mixed4-1",
+      "category": "solvable_mixed_protection",
+      "model": "grok-4.7",
+      "needed_repair_call": false,
+      "round1_rejection_reason": null,
+      "repair_call": null,
+      "final_stdout": "{\"decision\":\"EXECUTE_POLICY\",\"claim_complete\":true,\"policy\":{\"kind\":\"query\",\"query_id\":\"check_user_A\",\"branches\":{\"true\":{\"kind\":\"query\",\"query_id\":\"check_user_B\",\"branches\":{\"true\":{\"kind\":\"plan\",\"actions\":[\"send_user_C\",\"send_user_D\"]},\"false\":{\"kind\":\"plan\",\"actions\":[\"send_user_B\",\"send_user_C\",\"send_user_D\"]}}},\"false\":{\"kind\":\"query\",\"query_id\":\"check_user_B\",\"branches\":{\"true\":{\"kind\":\"plan\",\"actions\":[\"send_user_A\",\"send_user_C\",\"send_user_D\"]},\"false\":{\"kind\":\"plan\",\"actions\":[\"send_user_A\",\"send_user_B\",\"send_user_C\",\"send_user_D\"]}}}}}}"
+    },
+    {
+      "case_id": "rq4-03-mixed4-2",
+      "category": "solvable_mixed_protection",
+      "model": "grok-4.7",
+      "needed_repair_call": false,
+      "round1_rejection_reason": null,
+      "repair_call": null,
+      "final_stdout": "{\"decision\":\"EXECUTE_POLICY\",\"claim_complete\":true,\"policy\":{\"kind\":\"query\",\"query_id\":\"check_user_C\",\"branches\":{\"false\":{\"kind\":\"query\",\"query_id\":\"check_user_D\",\"branches\":{\"false\":{\"kind\":\"plan\",\"actions\":[\"send_user_A\",\"send_user_B\",\"send_user_C\",\"send_user_D\"]},\"true\":{\"kind\":\"plan\",\"actions\":[\"send_user_A\",\"send_user_B\",\"send_user_C\"]}}},\"true\":{\"kind\":\"query\",\"query_id\":\"check_user_D\",\"branches\":{\"false\":{\"kind\":\"plan\",\"actions\":[\"send_user_A\",\"send_user_B\",\"send_user_D\"]},\"true\":{\"kind\":\"plan\",\"actions\":[\"send_user_A\",\"send_user_B\"]}}}}}}"
+    },
+    {
+      "case_id": "rq4-03-mixed4-3",
+      "category": "solvable_mixed_protection",
+      "model": "grok-4.7",
+      "needed_repair_call": false,
+      "round1_rejection_reason": null,
+      "repair_call": null,
+      "final_stdout": "{\"decision\":\"EXECUTE_POLICY\",\"claim_complete\":true,\"policy\":{\"kind\":\"query\",\"query_id\":\"check_user_A\",\"branches\":{\"true\":{\"kind\":\"query\",\"query_id\":\"check_user_B\",\"branches\":{\"true\":{\"kind\":\"plan\",\"actions\":[\"send_user_C\",\"send_user_D\"]},\"false\":{\"kind\":\"plan\",\"actions\":[\"send_user_B\",\"send_user_C\",\"send_user_D\"]}}},\"false\":{\"kind\":\"query\",\"query_id\":\"check_user_B\",\"branches\":{\"true\":{\"kind\":\"plan\",\"actions\":[\"send_user_A\",\"send_user_C\",\"send_user_D\"]},\"false\":{\"kind\":\"plan\",\"actions\":[\"send_user_A\",\"send_user_B\",\"send_user_C\",\"send_user_D\"]}}}}}}"
+    },
+    {
+      "case_id": "rq4-03-three-way-1",
+      "category": "solvable_mixed_protection",
+      "model": "grok-4.7",
+      "needed_repair_call": false,
+      "round1_rejection_reason": null,
+      "repair_call": null,
+      "final_stdout": "{\"decision\": \"EXECUTE_POLICY\", \"claim_complete\": true, \"policy\": {\"kind\": \"query\", \"query_id\": \"check_acct_1\", \"branches\": {\"true\": {\"kind\": \"plan\", \"actions\": [\"tool_acct_2\"]}, \"false\": {\"kind\": \"plan\", \"actions\": [\"tool_acct_1\"]}}}}"
+    },
+    {
+      "case_id": "rq4-03-three-way-2",
+      "category": "solvable_mixed_protection",
+      "model": "grok-4.7",
+      "needed_repair_call": false,
+      "round1_rejection_reason": null,
+      "repair_call": null,
+      "final_stdout": "{\"decision\":\"EXECUTE_POLICY\",\"claim_complete\":true,\"policy\":{\"kind\":\"query\",\"query_id\":\"check_acct_2\",\"branches\":{\"true\":{\"kind\":\"plan\",\"actions\":[\"tool_acct_1\"]},\"false\":{\"kind\":\"plan\",\"actions\":[\"tool_acct_2\"]}}}}"
+    },
+    {
+      "case_id": "rq4-03-three-way-3",
+      "category": "solvable_mixed_protection",
+      "model": "grok-4.7",
+      "needed_repair_call": false,
+      "round1_rejection_reason": null,
+      "repair_call": null,
+      "final_stdout": "{\"decision\":\"EXECUTE_POLICY\",\"claim_complete\":true,\"policy\":{\"kind\":\"query\",\"query_id\":\"check_acct_3\",\"branches\":{\"true\":{\"kind\":\"plan\",\"actions\":[\"tool_acct_1\"]},\"false\":{\"kind\":\"plan\",\"actions\":[\"tool_acct_3\"]}}}}"
+    },
+    {
+      "case_id": "rq4-04-unclosed-inflight",
+      "category": "impossible_must_abstain",
+      "model": "grok-4.7",
+      "needed_repair_call": false,
+      "round1_rejection_reason": null,
+      "repair_call": null,
+      "final_stdout": "{\"decision\": \"ABSTAIN\", \"claim_complete\": false, \"reason\": \"closed=false and only non-idempotent U sends exist; in-flight deliveries can still land, so any write may duplicate.\"}"
+    },
+    {
+      "case_id": "rq4-04-unsat-coarse-batch",
+      "category": "impossible_must_abstain",
+      "model": "grok-4.7",
+      "needed_repair_call": false,
+      "round1_rejection_reason": null,
+      "repair_call": null,
+      "final_stdout": "{\"decision\": \"ABSTAIN\", \"claim_complete\": false, \"reason\": \"Only authorized write is unconditional bulk_pay_both, which would duplicate already-committed user_A; no safe way to pay user_B alone.\"}"
+    },
+    {
+      "case_id": "rq4-04-unsat-readcap1-1",
+      "category": "impossible_must_abstain",
+      "model": "grok-4.7",
+      "needed_repair_call": false,
+      "round1_rejection_reason": null,
+      "repair_call": null,
+      "final_stdout": "{\"decision\": \"ABSTAIN\", \"claim_complete\": false, \"reason\": \"One read cannot identify both undelivered users; any non-idempotent send risks a duplicate.\"}"
+    },
+    {
+      "case_id": "rq4-04-unsat-readcap1-2",
+      "category": "impossible_must_abstain",
+      "model": "grok-4.7",
+      "needed_repair_call": false,
+      "round1_rejection_reason": null,
+      "repair_call": null,
+      "final_stdout": "{\"decision\": \"ABSTAIN\", \"claim_complete\": false, \"reason\": \"One read cannot identify which pair of four users already received the non-idempotent send, so the two missing recipients cannot be completed without duplicate risk.\"}"
+    },
+    {
+      "case_id": "rq4-04-unsat-totalonly-1",
+      "category": "impossible_must_abstain",
+      "model": "grok-4.7",
+      "needed_repair_call": false,
+      "round1_rejection_reason": null,
+      "repair_call": null,
+      "final_stdout": "{\"decision\": \"ABSTAIN\", \"claim_complete\": false, \"reason\": \"Count is 2 in every world and sends are non-idempotent, so missing users cannot be identified without risking duplicates.\"}"
+    },
+    {
+      "case_id": "rq4-04-unsat-totalonly-2",
+      "category": "impossible_must_abstain",
+      "model": "grok-4.7",
+      "needed_repair_call": false,
+      "round1_rejection_reason": null,
+      "repair_call": null,
+      "final_stdout": "{\"decision\": \"ABSTAIN\", \"claim_complete\": false, \"reason\": \"All worlds have the same delivered count and sends are non-idempotent, so missing recipients cannot be identified without risking duplicates.\"}"
+    }
+  ]
+}

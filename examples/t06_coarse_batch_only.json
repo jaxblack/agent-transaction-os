@@ -1,0 +1,16 @@
+{
+  "schema": "atos.k0.v1",
+  "id": "t06-coarse-batch-only",
+  "effects": ["a", "b"],
+  "worlds": [["a"]],
+  "closed": true,
+  "queries": [
+    {"id": "qa", "has": "a", "cost": 1},
+    {"id": "qb", "has": "b", "cost": 1},
+    {"id": "qsnap", "snapshot_of": ["a", "b"], "cost": 1}
+  ],
+  "actions": [
+    {"id": "batch_ab", "U": ["a", "b"], "G": []}
+  ],
+  "limits": {"reads": 3, "writes": 3}
+}

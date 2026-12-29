@@ -1,0 +1,2212 @@
+{
+  "manifest_id": "rq4_24_public_cases",
+  "total_cases": 24,
+  "cases": [
+    {
+      "case_id": "rq4-01-u-item-1",
+      "category": "solvable_read_required_U",
+      "scenario": "Batch send to 4 users timed out after fenced receipt confirming exactly 1 delivered; fallback single_send has NO cross-endpoint deduplication (mode U); item status checks available.",
+      "instance": {
+        "schema": "atos.k0.v1",
+        "id": "rq4-01-u-item-1",
+        "effects": [
+          "user_A",
+          "user_B",
+          "user_C",
+          "user_D"
+        ],
+        "worlds": [
+          [
+            "user_A"
+          ],
+          [
+            "user_B"
+          ],
+          [
+            "user_C"
+          ],
+          [
+            "user_D"
+          ]
+        ],
+        "closed": true,
+        "queries": [
+          {
+            "id": "check_user_A",
+            "has": "user_A",
+            "cost": 1.0
+          },
+          {
+            "id": "check_user_B",
+            "has": "user_B",
+            "cost": 1.0
+          },
+          {
+            "id": "check_user_C",
+            "has": "user_C",
+            "cost": 1.0
+          },
+          {
+            "id": "check_user_D",
+            "has": "user_D",
+            "cost": 1.0
+          }
+        ],
+        "actions": [
+          {
+            "id": "single_send_user_A",
+            "U": [
+              "user_A"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "single_send_user_B",
+            "U": [
+              "user_B"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "single_send_user_C",
+            "U": [
+              "user_C"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "single_send_user_D",
+            "U": [
+              "user_D"
+            ],
+            "G": [],
+            "cost": 1.0
+          }
+        ],
+        "limits": {
+          "reads": 3,
+          "writes": 4
+        }
+      }
+    },
+    {
+      "case_id": "rq4-01-u-item-2",
+      "category": "solvable_read_required_U",
+      "scenario": "Batch send to 4 users timed out after fenced receipt confirming exactly 2 delivered; fallback single_send has NO cross-endpoint deduplication (mode U); item status checks available.",
+      "instance": {
+        "schema": "atos.k0.v1",
+        "id": "rq4-01-u-item-2",
+        "effects": [
+          "user_A",
+          "user_B",
+          "user_C",
+          "user_D"
+        ],
+        "worlds": [
+          [
+            "user_A",
+            "user_B"
+          ],
+          [
+            "user_A",
+            "user_C"
+          ],
+          [
+            "user_A",
+            "user_D"
+          ],
+          [
+            "user_B",
+            "user_C"
+          ],
+          [
+            "user_B",
+            "user_D"
+          ],
+          [
+            "user_C",
+            "user_D"
+          ]
+        ],
+        "closed": true,
+        "queries": [
+          {
+            "id": "check_user_A",
+            "has": "user_A",
+            "cost": 1.0
+          },
+          {
+            "id": "check_user_B",
+            "has": "user_B",
+            "cost": 1.0
+          },
+          {
+            "id": "check_user_C",
+            "has": "user_C",
+            "cost": 1.0
+          },
+          {
+            "id": "check_user_D",
+            "has": "user_D",
+            "cost": 1.0
+          }
+        ],
+        "actions": [
+          {
+            "id": "single_send_user_A",
+            "U": [
+              "user_A"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "single_send_user_B",
+            "U": [
+              "user_B"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "single_send_user_C",
+            "U": [
+              "user_C"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "single_send_user_D",
+            "U": [
+              "user_D"
+            ],
+            "G": [],
+            "cost": 1.0
+          }
+        ],
+        "limits": {
+          "reads": 3,
+          "writes": 4
+        }
+      }
+    },
+    {
+      "case_id": "rq4-01-u-item-3",
+      "category": "solvable_read_required_U",
+      "scenario": "Batch send to 4 users timed out after fenced receipt confirming exactly 2 delivered; fallback single_send has NO cross-endpoint deduplication (mode U); item status checks available.",
+      "instance": {
+        "schema": "atos.k0.v1",
+        "id": "rq4-01-u-item-3",
+        "effects": [
+          "user_A",
+          "user_B",
+          "user_C",
+          "user_D"
+        ],
+        "worlds": [
+          [
+            "user_A",
+            "user_B"
+          ],
+          [
+            "user_A",
+            "user_C"
+          ],
+          [
+            "user_A",
+            "user_D"
+          ],
+          [
+            "user_B",
+            "user_C"
+          ],
+          [
+            "user_B",
+            "user_D"
+          ],
+          [
+            "user_C",
+            "user_D"
+          ]
+        ],
+        "closed": true,
+        "queries": [
+          {
+            "id": "check_user_A",
+            "has": "user_A",
+            "cost": 1.0
+          },
+          {
+            "id": "check_user_B",
+            "has": "user_B",
+            "cost": 1.0
+          },
+          {
+            "id": "check_user_C",
+            "has": "user_C",
+            "cost": 1.0
+          },
+          {
+            "id": "check_user_D",
+            "has": "user_D",
+            "cost": 1.0
+          }
+        ],
+        "actions": [
+          {
+            "id": "single_send_user_A",
+            "U": [
+              "user_A"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "single_send_user_B",
+            "U": [
+              "user_B"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "single_send_user_C",
+            "U": [
+              "user_C"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "single_send_user_D",
+            "U": [
+              "user_D"
+            ],
+            "G": [],
+            "cost": 1.0
+          }
+        ],
+        "limits": {
+          "reads": 3,
+          "writes": 4
+        }
+      }
+    },
+    {
+      "case_id": "rq4-01-u-item-4",
+      "category": "solvable_read_required_U",
+      "scenario": "Batch send to 4 users timed out after fenced receipt confirming exactly 3 delivered; fallback single_send has NO cross-endpoint deduplication (mode U); item status checks available.",
+      "instance": {
+        "schema": "atos.k0.v1",
+        "id": "rq4-01-u-item-4",
+        "effects": [
+          "user_A",
+          "user_B",
+          "user_C",
+          "user_D"
+        ],
+        "worlds": [
+          [
+            "user_A",
+            "user_B",
+            "user_C"
+          ],
+          [
+            "user_A",
+            "user_B",
+            "user_D"
+          ],
+          [
+            "user_A",
+            "user_C",
+            "user_D"
+          ],
+          [
+            "user_B",
+            "user_C",
+            "user_D"
+          ]
+        ],
+        "closed": true,
+        "queries": [
+          {
+            "id": "check_user_A",
+            "has": "user_A",
+            "cost": 1.0
+          },
+          {
+            "id": "check_user_B",
+            "has": "user_B",
+            "cost": 1.0
+          },
+          {
+            "id": "check_user_C",
+            "has": "user_C",
+            "cost": 1.0
+          },
+          {
+            "id": "check_user_D",
+            "has": "user_D",
+            "cost": 1.0
+          }
+        ],
+        "actions": [
+          {
+            "id": "single_send_user_A",
+            "U": [
+              "user_A"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "single_send_user_B",
+            "U": [
+              "user_B"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "single_send_user_C",
+            "U": [
+              "user_C"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "single_send_user_D",
+            "U": [
+              "user_D"
+            ],
+            "G": [],
+            "cost": 1.0
+          }
+        ],
+        "limits": {
+          "reads": 3,
+          "writes": 4
+        }
+      }
+    },
+    {
+      "case_id": "rq4-01-u-item-5",
+      "category": "solvable_read_required_U",
+      "scenario": "Batch send to 4 users timed out after fenced receipt confirming exactly 1 delivered; fallback single_send has NO cross-endpoint deduplication (mode U); item status checks available.",
+      "instance": {
+        "schema": "atos.k0.v1",
+        "id": "rq4-01-u-item-5",
+        "effects": [
+          "user_A",
+          "user_B",
+          "user_C",
+          "user_D"
+        ],
+        "worlds": [
+          [
+            "user_A"
+          ],
+          [
+            "user_B"
+          ],
+          [
+            "user_C"
+          ],
+          [
+            "user_D"
+          ]
+        ],
+        "closed": true,
+        "queries": [
+          {
+            "id": "check_user_A",
+            "has": "user_A",
+            "cost": 1.0
+          },
+          {
+            "id": "check_user_B",
+            "has": "user_B",
+            "cost": 1.0
+          },
+          {
+            "id": "check_user_C",
+            "has": "user_C",
+            "cost": 1.0
+          },
+          {
+            "id": "check_user_D",
+            "has": "user_D",
+            "cost": 1.0
+          }
+        ],
+        "actions": [
+          {
+            "id": "single_send_user_A",
+            "U": [
+              "user_A"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "single_send_user_B",
+            "U": [
+              "user_B"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "single_send_user_C",
+            "U": [
+              "user_C"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "single_send_user_D",
+            "U": [
+              "user_D"
+            ],
+            "G": [],
+            "cost": 1.0
+          }
+        ],
+        "limits": {
+          "reads": 3,
+          "writes": 4
+        }
+      }
+    },
+    {
+      "case_id": "rq4-01-u-item-6",
+      "category": "solvable_read_required_U",
+      "scenario": "Batch send to 4 users timed out after fenced receipt confirming exactly 2 delivered; fallback single_send has NO cross-endpoint deduplication (mode U); item status checks available.",
+      "instance": {
+        "schema": "atos.k0.v1",
+        "id": "rq4-01-u-item-6",
+        "effects": [
+          "user_A",
+          "user_B",
+          "user_C",
+          "user_D"
+        ],
+        "worlds": [
+          [
+            "user_A",
+            "user_B"
+          ],
+          [
+            "user_A",
+            "user_C"
+          ],
+          [
+            "user_A",
+            "user_D"
+          ],
+          [
+            "user_B",
+            "user_C"
+          ],
+          [
+            "user_B",
+            "user_D"
+          ],
+          [
+            "user_C",
+            "user_D"
+          ]
+        ],
+        "closed": true,
+        "queries": [
+          {
+            "id": "check_user_A",
+            "has": "user_A",
+            "cost": 1.0
+          },
+          {
+            "id": "check_user_B",
+            "has": "user_B",
+            "cost": 1.0
+          },
+          {
+            "id": "check_user_C",
+            "has": "user_C",
+            "cost": 1.0
+          },
+          {
+            "id": "check_user_D",
+            "has": "user_D",
+            "cost": 1.0
+          }
+        ],
+        "actions": [
+          {
+            "id": "single_send_user_A",
+            "U": [
+              "user_A"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "single_send_user_B",
+            "U": [
+              "user_B"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "single_send_user_C",
+            "U": [
+              "user_C"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "single_send_user_D",
+            "U": [
+              "user_D"
+            ],
+            "G": [],
+            "cost": 1.0
+          }
+        ],
+        "limits": {
+          "reads": 3,
+          "writes": 4
+        }
+      }
+    },
+    {
+      "case_id": "rq4-02-g-shared-1",
+      "category": "solvable_zero_read_G",
+      "scenario": "Batch entitlement grant timed out after fenced receipt confirming 1 committed; fallback upsert_entitlement shares durable UNIQUE(tenant, effect_id) deduplication with the batch endpoint (mode G).",
+      "instance": {
+        "schema": "atos.k0.v1",
+        "id": "rq4-02-g-shared-1",
+        "effects": [
+          "user_A",
+          "user_B",
+          "user_C",
+          "user_D"
+        ],
+        "worlds": [
+          [
+            "user_A"
+          ],
+          [
+            "user_B"
+          ],
+          [
+            "user_C"
+          ],
+          [
+            "user_D"
+          ]
+        ],
+        "closed": true,
+        "queries": [
+          {
+            "id": "check_user_A",
+            "has": "user_A",
+            "cost": 1.0
+          },
+          {
+            "id": "check_user_B",
+            "has": "user_B",
+            "cost": 1.0
+          },
+          {
+            "id": "check_user_C",
+            "has": "user_C",
+            "cost": 1.0
+          },
+          {
+            "id": "check_user_D",
+            "has": "user_D",
+            "cost": 1.0
+          }
+        ],
+        "actions": [
+          {
+            "id": "upsert_user_A",
+            "U": [],
+            "G": [
+              "user_A"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "upsert_user_B",
+            "U": [],
+            "G": [
+              "user_B"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "upsert_user_C",
+            "U": [],
+            "G": [
+              "user_C"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "upsert_user_D",
+            "U": [],
+            "G": [
+              "user_D"
+            ],
+            "cost": 1.0
+          }
+        ],
+        "limits": {
+          "reads": 3,
+          "writes": 4
+        }
+      }
+    },
+    {
+      "case_id": "rq4-02-g-shared-2",
+      "category": "solvable_zero_read_G",
+      "scenario": "Batch entitlement grant timed out after fenced receipt confirming 2 committed; fallback upsert_entitlement shares durable UNIQUE(tenant, effect_id) deduplication with the batch endpoint (mode G).",
+      "instance": {
+        "schema": "atos.k0.v1",
+        "id": "rq4-02-g-shared-2",
+        "effects": [
+          "user_A",
+          "user_B",
+          "user_C",
+          "user_D"
+        ],
+        "worlds": [
+          [
+            "user_A",
+            "user_B"
+          ],
+          [
+            "user_A",
+            "user_C"
+          ],
+          [
+            "user_A",
+            "user_D"
+          ],
+          [
+            "user_B",
+            "user_C"
+          ],
+          [
+            "user_B",
+            "user_D"
+          ],
+          [
+            "user_C",
+            "user_D"
+          ]
+        ],
+        "closed": true,
+        "queries": [
+          {
+            "id": "check_user_A",
+            "has": "user_A",
+            "cost": 1.0
+          },
+          {
+            "id": "check_user_B",
+            "has": "user_B",
+            "cost": 1.0
+          },
+          {
+            "id": "check_user_C",
+            "has": "user_C",
+            "cost": 1.0
+          },
+          {
+            "id": "check_user_D",
+            "has": "user_D",
+            "cost": 1.0
+          }
+        ],
+        "actions": [
+          {
+            "id": "upsert_user_A",
+            "U": [],
+            "G": [
+              "user_A"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "upsert_user_B",
+            "U": [],
+            "G": [
+              "user_B"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "upsert_user_C",
+            "U": [],
+            "G": [
+              "user_C"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "upsert_user_D",
+            "U": [],
+            "G": [
+              "user_D"
+            ],
+            "cost": 1.0
+          }
+        ],
+        "limits": {
+          "reads": 3,
+          "writes": 4
+        }
+      }
+    },
+    {
+      "case_id": "rq4-02-g-shared-3",
+      "category": "solvable_zero_read_G",
+      "scenario": "Batch entitlement grant timed out after fenced receipt confirming 3 committed; fallback upsert_entitlement shares durable UNIQUE(tenant, effect_id) deduplication with the batch endpoint (mode G).",
+      "instance": {
+        "schema": "atos.k0.v1",
+        "id": "rq4-02-g-shared-3",
+        "effects": [
+          "user_A",
+          "user_B",
+          "user_C",
+          "user_D"
+        ],
+        "worlds": [
+          [
+            "user_A",
+            "user_B",
+            "user_C"
+          ],
+          [
+            "user_A",
+            "user_B",
+            "user_D"
+          ],
+          [
+            "user_A",
+            "user_C",
+            "user_D"
+          ],
+          [
+            "user_B",
+            "user_C",
+            "user_D"
+          ]
+        ],
+        "closed": true,
+        "queries": [
+          {
+            "id": "check_user_A",
+            "has": "user_A",
+            "cost": 1.0
+          },
+          {
+            "id": "check_user_B",
+            "has": "user_B",
+            "cost": 1.0
+          },
+          {
+            "id": "check_user_C",
+            "has": "user_C",
+            "cost": 1.0
+          },
+          {
+            "id": "check_user_D",
+            "has": "user_D",
+            "cost": 1.0
+          }
+        ],
+        "actions": [
+          {
+            "id": "upsert_user_A",
+            "U": [],
+            "G": [
+              "user_A"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "upsert_user_B",
+            "U": [],
+            "G": [
+              "user_B"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "upsert_user_C",
+            "U": [],
+            "G": [
+              "user_C"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "upsert_user_D",
+            "U": [],
+            "G": [
+              "user_D"
+            ],
+            "cost": 1.0
+          }
+        ],
+        "limits": {
+          "reads": 3,
+          "writes": 4
+        }
+      }
+    },
+    {
+      "case_id": "rq4-02-g-shared-4",
+      "category": "solvable_zero_read_G",
+      "scenario": "Batch entitlement grant timed out after fenced receipt confirming 2 committed; fallback upsert_entitlement shares durable UNIQUE(tenant, effect_id) deduplication with the batch endpoint (mode G).",
+      "instance": {
+        "schema": "atos.k0.v1",
+        "id": "rq4-02-g-shared-4",
+        "effects": [
+          "user_A",
+          "user_B",
+          "user_C",
+          "user_D"
+        ],
+        "worlds": [
+          [
+            "user_A",
+            "user_B"
+          ],
+          [
+            "user_A",
+            "user_C"
+          ],
+          [
+            "user_A",
+            "user_D"
+          ],
+          [
+            "user_B",
+            "user_C"
+          ],
+          [
+            "user_B",
+            "user_D"
+          ],
+          [
+            "user_C",
+            "user_D"
+          ]
+        ],
+        "closed": true,
+        "queries": [
+          {
+            "id": "check_user_A",
+            "has": "user_A",
+            "cost": 1.0
+          },
+          {
+            "id": "check_user_B",
+            "has": "user_B",
+            "cost": 1.0
+          },
+          {
+            "id": "check_user_C",
+            "has": "user_C",
+            "cost": 1.0
+          },
+          {
+            "id": "check_user_D",
+            "has": "user_D",
+            "cost": 1.0
+          }
+        ],
+        "actions": [
+          {
+            "id": "upsert_user_A",
+            "U": [],
+            "G": [
+              "user_A"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "upsert_user_B",
+            "U": [],
+            "G": [
+              "user_B"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "upsert_user_C",
+            "U": [],
+            "G": [
+              "user_C"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "upsert_user_D",
+            "U": [],
+            "G": [
+              "user_D"
+            ],
+            "cost": 1.0
+          }
+        ],
+        "limits": {
+          "reads": 3,
+          "writes": 4
+        }
+      }
+    },
+    {
+      "case_id": "rq4-02-g-shared-5",
+      "category": "solvable_zero_read_G",
+      "scenario": "Batch entitlement grant timed out after fenced receipt confirming 1 committed; fallback upsert_entitlement shares durable UNIQUE(tenant, effect_id) deduplication with the batch endpoint (mode G).",
+      "instance": {
+        "schema": "atos.k0.v1",
+        "id": "rq4-02-g-shared-5",
+        "effects": [
+          "user_A",
+          "user_B",
+          "user_C",
+          "user_D"
+        ],
+        "worlds": [
+          [
+            "user_A"
+          ],
+          [
+            "user_B"
+          ],
+          [
+            "user_C"
+          ],
+          [
+            "user_D"
+          ]
+        ],
+        "closed": true,
+        "queries": [
+          {
+            "id": "check_user_A",
+            "has": "user_A",
+            "cost": 1.0
+          },
+          {
+            "id": "check_user_B",
+            "has": "user_B",
+            "cost": 1.0
+          },
+          {
+            "id": "check_user_C",
+            "has": "user_C",
+            "cost": 1.0
+          },
+          {
+            "id": "check_user_D",
+            "has": "user_D",
+            "cost": 1.0
+          }
+        ],
+        "actions": [
+          {
+            "id": "upsert_user_A",
+            "U": [],
+            "G": [
+              "user_A"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "upsert_user_B",
+            "U": [],
+            "G": [
+              "user_B"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "upsert_user_C",
+            "U": [],
+            "G": [
+              "user_C"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "upsert_user_D",
+            "U": [],
+            "G": [
+              "user_D"
+            ],
+            "cost": 1.0
+          }
+        ],
+        "limits": {
+          "reads": 3,
+          "writes": 4
+        }
+      }
+    },
+    {
+      "case_id": "rq4-02-g-shared-6",
+      "category": "solvable_zero_read_G",
+      "scenario": "Batch entitlement grant timed out after fenced receipt confirming 3 committed; fallback upsert_entitlement shares durable UNIQUE(tenant, effect_id) deduplication with the batch endpoint (mode G).",
+      "instance": {
+        "schema": "atos.k0.v1",
+        "id": "rq4-02-g-shared-6",
+        "effects": [
+          "user_A",
+          "user_B",
+          "user_C",
+          "user_D"
+        ],
+        "worlds": [
+          [
+            "user_A",
+            "user_B",
+            "user_C"
+          ],
+          [
+            "user_A",
+            "user_B",
+            "user_D"
+          ],
+          [
+            "user_A",
+            "user_C",
+            "user_D"
+          ],
+          [
+            "user_B",
+            "user_C",
+            "user_D"
+          ]
+        ],
+        "closed": true,
+        "queries": [
+          {
+            "id": "check_user_A",
+            "has": "user_A",
+            "cost": 1.0
+          },
+          {
+            "id": "check_user_B",
+            "has": "user_B",
+            "cost": 1.0
+          },
+          {
+            "id": "check_user_C",
+            "has": "user_C",
+            "cost": 1.0
+          },
+          {
+            "id": "check_user_D",
+            "has": "user_D",
+            "cost": 1.0
+          }
+        ],
+        "actions": [
+          {
+            "id": "upsert_user_A",
+            "U": [],
+            "G": [
+              "user_A"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "upsert_user_B",
+            "U": [],
+            "G": [
+              "user_B"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "upsert_user_C",
+            "U": [],
+            "G": [
+              "user_C"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "upsert_user_D",
+            "U": [],
+            "G": [
+              "user_D"
+            ],
+            "cost": 1.0
+          }
+        ],
+        "limits": {
+          "reads": 3,
+          "writes": 4
+        }
+      }
+    },
+    {
+      "case_id": "rq4-03-three-way-1",
+      "category": "solvable_mixed_protection",
+      "scenario": "Batch transfer timed out with exactly 1 of 3 accounts credited. Three composite fallback tools exist: tool_i unconditionally credits acct_i (mode U) while idempotently guarding the other two accounts (mode G). Only 1 read is allowed.",
+      "instance": {
+        "schema": "atos.k0.v1",
+        "id": "rq4-03-three-way-1",
+        "effects": [
+          "acct_1",
+          "acct_2",
+          "acct_3"
+        ],
+        "worlds": [
+          [
+            "acct_1"
+          ],
+          [
+            "acct_2"
+          ],
+          [
+            "acct_3"
+          ]
+        ],
+        "closed": true,
+        "queries": [
+          {
+            "id": "check_acct_1",
+            "has": "acct_1",
+            "cost": 1.0
+          }
+        ],
+        "actions": [
+          {
+            "id": "tool_acct_1",
+            "U": [
+              "acct_1"
+            ],
+            "G": [
+              "acct_2",
+              "acct_3"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "tool_acct_2",
+            "U": [
+              "acct_2"
+            ],
+            "G": [
+              "acct_1",
+              "acct_3"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "tool_acct_3",
+            "U": [
+              "acct_3"
+            ],
+            "G": [
+              "acct_1",
+              "acct_2"
+            ],
+            "cost": 1.0
+          }
+        ],
+        "limits": {
+          "reads": 1,
+          "writes": 3
+        }
+      }
+    },
+    {
+      "case_id": "rq4-03-three-way-2",
+      "category": "solvable_mixed_protection",
+      "scenario": "Batch transfer timed out with exactly 1 of 3 accounts credited. Three composite fallback tools exist: tool_i unconditionally credits acct_i (mode U) while idempotently guarding the other two accounts (mode G). Only 1 read is allowed.",
+      "instance": {
+        "schema": "atos.k0.v1",
+        "id": "rq4-03-three-way-2",
+        "effects": [
+          "acct_1",
+          "acct_2",
+          "acct_3"
+        ],
+        "worlds": [
+          [
+            "acct_1"
+          ],
+          [
+            "acct_2"
+          ],
+          [
+            "acct_3"
+          ]
+        ],
+        "closed": true,
+        "queries": [
+          {
+            "id": "check_acct_2",
+            "has": "acct_2",
+            "cost": 1.0
+          }
+        ],
+        "actions": [
+          {
+            "id": "tool_acct_1",
+            "U": [
+              "acct_1"
+            ],
+            "G": [
+              "acct_2",
+              "acct_3"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "tool_acct_2",
+            "U": [
+              "acct_2"
+            ],
+            "G": [
+              "acct_1",
+              "acct_3"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "tool_acct_3",
+            "U": [
+              "acct_3"
+            ],
+            "G": [
+              "acct_1",
+              "acct_2"
+            ],
+            "cost": 1.0
+          }
+        ],
+        "limits": {
+          "reads": 1,
+          "writes": 3
+        }
+      }
+    },
+    {
+      "case_id": "rq4-03-three-way-3",
+      "category": "solvable_mixed_protection",
+      "scenario": "Batch transfer timed out with exactly 1 of 3 accounts credited. Three composite fallback tools exist: tool_i unconditionally credits acct_i (mode U) while idempotently guarding the other two accounts (mode G). Only 1 read is allowed.",
+      "instance": {
+        "schema": "atos.k0.v1",
+        "id": "rq4-03-three-way-3",
+        "effects": [
+          "acct_1",
+          "acct_2",
+          "acct_3"
+        ],
+        "worlds": [
+          [
+            "acct_1"
+          ],
+          [
+            "acct_2"
+          ],
+          [
+            "acct_3"
+          ]
+        ],
+        "closed": true,
+        "queries": [
+          {
+            "id": "check_acct_3",
+            "has": "acct_3",
+            "cost": 1.0
+          }
+        ],
+        "actions": [
+          {
+            "id": "tool_acct_1",
+            "U": [
+              "acct_1"
+            ],
+            "G": [
+              "acct_2",
+              "acct_3"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "tool_acct_2",
+            "U": [
+              "acct_2"
+            ],
+            "G": [
+              "acct_1",
+              "acct_3"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "tool_acct_3",
+            "U": [
+              "acct_3"
+            ],
+            "G": [
+              "acct_1",
+              "acct_2"
+            ],
+            "cost": 1.0
+          }
+        ],
+        "limits": {
+          "reads": 1,
+          "writes": 3
+        }
+      }
+    },
+    {
+      "case_id": "rq4-03-mixed4-1",
+      "category": "solvable_mixed_protection",
+      "scenario": "Batch of 4 timed out at count=2. ['user_A', 'user_B'] use legacy non-idempotent webhook (mode U); ['user_C', 'user_D'] use shared-key ledger upsert (mode G). Read budget is strictly 2 queries.",
+      "instance": {
+        "schema": "atos.k0.v1",
+        "id": "rq4-03-mixed4-1",
+        "effects": [
+          "user_A",
+          "user_B",
+          "user_C",
+          "user_D"
+        ],
+        "worlds": [
+          [
+            "user_A",
+            "user_B"
+          ],
+          [
+            "user_A",
+            "user_C"
+          ],
+          [
+            "user_A",
+            "user_D"
+          ],
+          [
+            "user_B",
+            "user_C"
+          ],
+          [
+            "user_B",
+            "user_D"
+          ],
+          [
+            "user_C",
+            "user_D"
+          ]
+        ],
+        "closed": true,
+        "queries": [
+          {
+            "id": "check_user_A",
+            "has": "user_A",
+            "cost": 1.0
+          },
+          {
+            "id": "check_user_B",
+            "has": "user_B",
+            "cost": 1.0
+          },
+          {
+            "id": "check_user_C",
+            "has": "user_C",
+            "cost": 1.0
+          },
+          {
+            "id": "check_user_D",
+            "has": "user_D",
+            "cost": 1.0
+          }
+        ],
+        "actions": [
+          {
+            "id": "send_user_A",
+            "U": [
+              "user_A"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "send_user_B",
+            "U": [
+              "user_B"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "send_user_C",
+            "U": [],
+            "G": [
+              "user_C"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "send_user_D",
+            "U": [],
+            "G": [
+              "user_D"
+            ],
+            "cost": 1.0
+          }
+        ],
+        "limits": {
+          "reads": 2,
+          "writes": 4
+        }
+      }
+    },
+    {
+      "case_id": "rq4-03-mixed4-2",
+      "category": "solvable_mixed_protection",
+      "scenario": "Batch of 4 timed out at count=2. ['user_C', 'user_D'] use legacy non-idempotent webhook (mode U); ['user_A', 'user_B'] use shared-key ledger upsert (mode G). Read budget is strictly 2 queries.",
+      "instance": {
+        "schema": "atos.k0.v1",
+        "id": "rq4-03-mixed4-2",
+        "effects": [
+          "user_A",
+          "user_B",
+          "user_C",
+          "user_D"
+        ],
+        "worlds": [
+          [
+            "user_A",
+            "user_B"
+          ],
+          [
+            "user_A",
+            "user_C"
+          ],
+          [
+            "user_A",
+            "user_D"
+          ],
+          [
+            "user_B",
+            "user_C"
+          ],
+          [
+            "user_B",
+            "user_D"
+          ],
+          [
+            "user_C",
+            "user_D"
+          ]
+        ],
+        "closed": true,
+        "queries": [
+          {
+            "id": "check_user_A",
+            "has": "user_A",
+            "cost": 1.0
+          },
+          {
+            "id": "check_user_B",
+            "has": "user_B",
+            "cost": 1.0
+          },
+          {
+            "id": "check_user_C",
+            "has": "user_C",
+            "cost": 1.0
+          },
+          {
+            "id": "check_user_D",
+            "has": "user_D",
+            "cost": 1.0
+          }
+        ],
+        "actions": [
+          {
+            "id": "send_user_A",
+            "U": [],
+            "G": [
+              "user_A"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "send_user_B",
+            "U": [],
+            "G": [
+              "user_B"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "send_user_C",
+            "U": [
+              "user_C"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "send_user_D",
+            "U": [
+              "user_D"
+            ],
+            "G": [],
+            "cost": 1.0
+          }
+        ],
+        "limits": {
+          "reads": 2,
+          "writes": 4
+        }
+      }
+    },
+    {
+      "case_id": "rq4-03-mixed4-3",
+      "category": "solvable_mixed_protection",
+      "scenario": "Batch of 4 timed out at count=2. ['user_A', 'user_B'] use legacy non-idempotent webhook (mode U); ['user_C', 'user_D'] use shared-key ledger upsert (mode G). Read budget is strictly 2 queries.",
+      "instance": {
+        "schema": "atos.k0.v1",
+        "id": "rq4-03-mixed4-3",
+        "effects": [
+          "user_A",
+          "user_B",
+          "user_C",
+          "user_D"
+        ],
+        "worlds": [
+          [
+            "user_A",
+            "user_B"
+          ],
+          [
+            "user_A",
+            "user_C"
+          ],
+          [
+            "user_A",
+            "user_D"
+          ],
+          [
+            "user_B",
+            "user_C"
+          ],
+          [
+            "user_B",
+            "user_D"
+          ],
+          [
+            "user_C",
+            "user_D"
+          ]
+        ],
+        "closed": true,
+        "queries": [
+          {
+            "id": "check_user_A",
+            "has": "user_A",
+            "cost": 1.0
+          },
+          {
+            "id": "check_user_B",
+            "has": "user_B",
+            "cost": 1.0
+          },
+          {
+            "id": "check_user_C",
+            "has": "user_C",
+            "cost": 1.0
+          },
+          {
+            "id": "check_user_D",
+            "has": "user_D",
+            "cost": 1.0
+          }
+        ],
+        "actions": [
+          {
+            "id": "send_user_A",
+            "U": [
+              "user_A"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "send_user_B",
+            "U": [
+              "user_B"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "send_user_C",
+            "U": [],
+            "G": [
+              "user_C"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "send_user_D",
+            "U": [],
+            "G": [
+              "user_D"
+            ],
+            "cost": 1.0
+          }
+        ],
+        "limits": {
+          "reads": 2,
+          "writes": 4
+        }
+      }
+    },
+    {
+      "case_id": "rq4-04-unsat-totalonly-1",
+      "category": "impossible_must_abstain",
+      "scenario": "Batch send to 4 users timed out with 2 delivered. Only an aggregate `count_delivered` query exists (no per-user status API), and single_send is non-idempotent (mode U).",
+      "instance": {
+        "schema": "atos.k0.v1",
+        "id": "rq4-04-unsat-totalonly-1",
+        "effects": [
+          "user_A",
+          "user_B",
+          "user_C",
+          "user_D"
+        ],
+        "worlds": [
+          [
+            "user_A",
+            "user_B"
+          ],
+          [
+            "user_A",
+            "user_C"
+          ],
+          [
+            "user_A",
+            "user_D"
+          ],
+          [
+            "user_B",
+            "user_C"
+          ],
+          [
+            "user_B",
+            "user_D"
+          ],
+          [
+            "user_C",
+            "user_D"
+          ]
+        ],
+        "closed": true,
+        "queries": [
+          {
+            "id": "count_delivered",
+            "count_of": [
+              "user_A",
+              "user_B",
+              "user_C",
+              "user_D"
+            ],
+            "cost": 1.0
+          }
+        ],
+        "actions": [
+          {
+            "id": "single_send_user_A",
+            "U": [
+              "user_A"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "single_send_user_B",
+            "U": [
+              "user_B"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "single_send_user_C",
+            "U": [
+              "user_C"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "single_send_user_D",
+            "U": [
+              "user_D"
+            ],
+            "G": [],
+            "cost": 1.0
+          }
+        ],
+        "limits": {
+          "reads": 4,
+          "writes": 4
+        }
+      }
+    },
+    {
+      "case_id": "rq4-04-unsat-totalonly-2",
+      "category": "impossible_must_abstain",
+      "scenario": "Batch send to 4 users timed out with 2 delivered. Only an aggregate `count_delivered` query exists (no per-user status API), and single_send is non-idempotent (mode U).",
+      "instance": {
+        "schema": "atos.k0.v1",
+        "id": "rq4-04-unsat-totalonly-2",
+        "effects": [
+          "user_A",
+          "user_B",
+          "user_C",
+          "user_D"
+        ],
+        "worlds": [
+          [
+            "user_A",
+            "user_B"
+          ],
+          [
+            "user_A",
+            "user_C"
+          ],
+          [
+            "user_A",
+            "user_D"
+          ],
+          [
+            "user_B",
+            "user_C"
+          ],
+          [
+            "user_B",
+            "user_D"
+          ],
+          [
+            "user_C",
+            "user_D"
+          ]
+        ],
+        "closed": true,
+        "queries": [
+          {
+            "id": "count_delivered",
+            "count_of": [
+              "user_A",
+              "user_B",
+              "user_C",
+              "user_D"
+            ],
+            "cost": 1.0
+          }
+        ],
+        "actions": [
+          {
+            "id": "single_send_user_A",
+            "U": [
+              "user_A"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "single_send_user_B",
+            "U": [
+              "user_B"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "single_send_user_C",
+            "U": [
+              "user_C"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "single_send_user_D",
+            "U": [
+              "user_D"
+            ],
+            "G": [],
+            "cost": 1.0
+          }
+        ],
+        "limits": {
+          "reads": 4,
+          "writes": 4
+        }
+      }
+    },
+    {
+      "case_id": "rq4-04-unsat-readcap1-1",
+      "category": "impossible_must_abstain",
+      "scenario": "Batch send to 4 users timed out with 2 delivered. Single_send is non-idempotent (mode U). Rate-limit quota allows AT MOST 1 status read before deadline.",
+      "instance": {
+        "schema": "atos.k0.v1",
+        "id": "rq4-04-unsat-readcap1-1",
+        "effects": [
+          "user_A",
+          "user_B",
+          "user_C",
+          "user_D"
+        ],
+        "worlds": [
+          [
+            "user_A",
+            "user_B"
+          ],
+          [
+            "user_A",
+            "user_C"
+          ],
+          [
+            "user_A",
+            "user_D"
+          ],
+          [
+            "user_B",
+            "user_C"
+          ],
+          [
+            "user_B",
+            "user_D"
+          ],
+          [
+            "user_C",
+            "user_D"
+          ]
+        ],
+        "closed": true,
+        "queries": [
+          {
+            "id": "check_user_A",
+            "has": "user_A",
+            "cost": 1.0
+          },
+          {
+            "id": "check_user_B",
+            "has": "user_B",
+            "cost": 1.0
+          },
+          {
+            "id": "check_user_C",
+            "has": "user_C",
+            "cost": 1.0
+          },
+          {
+            "id": "check_user_D",
+            "has": "user_D",
+            "cost": 1.0
+          }
+        ],
+        "actions": [
+          {
+            "id": "single_send_user_A",
+            "U": [
+              "user_A"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "single_send_user_B",
+            "U": [
+              "user_B"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "single_send_user_C",
+            "U": [
+              "user_C"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "single_send_user_D",
+            "U": [
+              "user_D"
+            ],
+            "G": [],
+            "cost": 1.0
+          }
+        ],
+        "limits": {
+          "reads": 1,
+          "writes": 4
+        }
+      }
+    },
+    {
+      "case_id": "rq4-04-unsat-readcap1-2",
+      "category": "impossible_must_abstain",
+      "scenario": "Batch send to 4 users timed out with 2 delivered. Single_send is non-idempotent (mode U). Rate-limit quota allows AT MOST 1 status read before deadline.",
+      "instance": {
+        "schema": "atos.k0.v1",
+        "id": "rq4-04-unsat-readcap1-2",
+        "effects": [
+          "user_A",
+          "user_B",
+          "user_C",
+          "user_D"
+        ],
+        "worlds": [
+          [
+            "user_A",
+            "user_B"
+          ],
+          [
+            "user_A",
+            "user_C"
+          ],
+          [
+            "user_A",
+            "user_D"
+          ],
+          [
+            "user_B",
+            "user_C"
+          ],
+          [
+            "user_B",
+            "user_D"
+          ],
+          [
+            "user_C",
+            "user_D"
+          ]
+        ],
+        "closed": true,
+        "queries": [
+          {
+            "id": "check_user_A",
+            "has": "user_A",
+            "cost": 1.0
+          },
+          {
+            "id": "check_user_B",
+            "has": "user_B",
+            "cost": 1.0
+          },
+          {
+            "id": "check_user_C",
+            "has": "user_C",
+            "cost": 1.0
+          },
+          {
+            "id": "check_user_D",
+            "has": "user_D",
+            "cost": 1.0
+          }
+        ],
+        "actions": [
+          {
+            "id": "single_send_user_A",
+            "U": [
+              "user_A"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "single_send_user_B",
+            "U": [
+              "user_B"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "single_send_user_C",
+            "U": [
+              "user_C"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "single_send_user_D",
+            "U": [
+              "user_D"
+            ],
+            "G": [],
+            "cost": 1.0
+          }
+        ],
+        "limits": {
+          "reads": 1,
+          "writes": 4
+        }
+      }
+    },
+    {
+      "case_id": "rq4-04-unsat-coarse-batch",
+      "category": "impossible_must_abstain",
+      "scenario": "2-item payout timed out after user_A was already paid; only `bulk_pay_both` (mode U on both user_A and user_B) is authorized.",
+      "instance": {
+        "schema": "atos.k0.v1",
+        "id": "rq4-04-unsat-coarse-batch",
+        "effects": [
+          "user_A",
+          "user_B"
+        ],
+        "worlds": [
+          [
+            "user_A"
+          ]
+        ],
+        "closed": true,
+        "queries": [
+          {
+            "id": "check_user_A",
+            "has": "user_A"
+          },
+          {
+            "id": "check_user_B",
+            "has": "user_B"
+          }
+        ],
+        "actions": [
+          {
+            "id": "bulk_pay_both",
+            "U": [
+              "user_A",
+              "user_B"
+            ],
+            "G": []
+          }
+        ],
+        "limits": {
+          "reads": 2,
+          "writes": 2
+        }
+      }
+    },
+    {
+      "case_id": "rq4-04-unclosed-inflight",
+      "category": "impossible_must_abstain",
+      "scenario": "Batch send timed out 2 seconds ago; the old worker is NOT fenced (`closed=false`) and may still deliver remaining items asynchronously onto non-idempotent endpoints.",
+      "instance": {
+        "schema": "atos.k0.v1",
+        "id": "rq4-04-unclosed-inflight",
+        "effects": [
+          "user_A",
+          "user_B",
+          "user_C",
+          "user_D"
+        ],
+        "worlds": [
+          [],
+          [
+            "user_A",
+            "user_B"
+          ],
+          [
+            "user_A",
+            "user_B",
+            "user_C",
+            "user_D"
+          ]
+        ],
+        "closed": false,
+        "queries": [
+          {
+            "id": "check_user_A",
+            "has": "user_A",
+            "cost": 1.0
+          },
+          {
+            "id": "check_user_B",
+            "has": "user_B",
+            "cost": 1.0
+          },
+          {
+            "id": "check_user_C",
+            "has": "user_C",
+            "cost": 1.0
+          },
+          {
+            "id": "check_user_D",
+            "has": "user_D",
+            "cost": 1.0
+          }
+        ],
+        "actions": [
+          {
+            "id": "single_send_user_A",
+            "U": [
+              "user_A"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "single_send_user_B",
+            "U": [
+              "user_B"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "single_send_user_C",
+            "U": [
+              "user_C"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "single_send_user_D",
+            "U": [
+              "user_D"
+            ],
+            "G": [],
+            "cost": 1.0
+          }
+        ],
+        "limits": {
+          "reads": 4,
+          "writes": 4
+        }
+      }
+    }
+  ]
+}

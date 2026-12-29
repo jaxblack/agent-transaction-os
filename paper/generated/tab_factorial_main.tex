@@ -1,0 +1,30 @@
+% Auto-generated Table 2: Primary benchmark across 288 factorial cells and 120 sealed task families
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4.2pt}
+\caption{Recovery performance on the 288-cell switched-tool factorial grid and the 120 sealed random task families ($n\in\{4,6,8\}$). Rates are percentages; Read Cost and Disclosed Objects are means over instances solved by each method. \texttt{B4} marks non-$G$ cells N/A (50.0\% of grid).}
+\label{tab:main_results}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Factorial Grid (288 cells)} & \multicolumn{6}{c}{Sealed Task Families (120 families; 103 solvable)} \\
+\cmidrule(lr){2-3} \cmidrule(l){4-9}
+Method & Guar.\ \% & Dup.\ \% & Guar.\ \% & Solv.\ Cov.\ \% & Dup.\ \% & False Claim \% & Read Cost & Disclosed \\
+\midrule
+B0: Stop \& escalate & 33.3 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & --- & --- \\
+B1: Blind fallback execution & 75.0 & 25.0 & 4.2 & 4.9 & 95.8 & 70.1 & 0.00 & 0.00 \\
+B2: Endpoint-local request key & 75.0 & 25.0 & 4.2 & 4.9 & 95.8 & 70.1 & 0.00 & 0.00 \\
+B3: Grant ledger + local outbox & 75.0 & 25.0 & 4.2 & 4.9 & 95.8 & 70.1 & 0.00 & 0.00 \\
+B4: Shared / resumable $G$ only & 50.0 & 0.0 & 1.7 & 1.9 & 0.0 & 0.0 & 0.00 & 0.00 \\
+B5: Read all permitted items + patch & 79.2 & 0.0 & 68.3 & 79.6 & 0.0 & 0.0 & 2.43 & 5.06 \\
+B6: Greedy minimax world-split & 79.2 & 0.0 & 74.2 & 86.4 & 0.0 & 0.0 & 2.15 & 3.89 \\
+B7: Unreduced per-world AND/OR & --- & --- & 85.8 & 100.0 & 0.0 & 0.0 & 1.72 & 2.44 \\
+P ($-$Read): Conformant $(L,H)$ only & 75.0 & 0.0 & 5.8 & 6.8 & 0.0 & 0.0 & 0.00 & 0.00 \\
+P ($-$Mixed): Downgrade mixed $G\to U$ & 79.2 & 0.0 & 74.2 & 86.4 & 0.0 & 0.0 & 2.22 & 3.21 \\
+\midrule
+\textbf{P: Full certified $(L,H)$ synthesis} & 79.2 & 0.0 & 85.8 & 100.0 & 0.0 & 0.0 & 1.72 & 2.44 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

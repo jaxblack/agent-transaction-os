@@ -1,0 +1,82 @@
+\section{Recoverability Characterization and Policy Synthesis}
+\label{sec:characterization}
+
+We now characterize when a belief set $B \subseteq 2^E$ admits a fixed recovery plan without further reads, why pairwise world compatibility fails to guarantee global recoverability, and how to synthesize minimum-cost conditional read strategies with machine-checkable certificates. Complete proofs appear in Appendix~\ref{app:proofs}.
+
+\subsection{Exact Projection Criterion and \texorpdfstring{$(L, H)$}{(L, H)} State Reduction}
+\label{sec:lh_reduction}
+
+For any nonempty belief set $B \subseteq 2^E$, define its \emph{definite core} and \emph{possible hull}:
+\begin{equation}
+\label{eq:lh_def}
+L(B) = \bigcap_{w \in B} w, \qquad H(B) = \bigcup_{w \in B} w.
+\end{equation}
+Effects in $L(B)$ have already taken effect in every compatible world; effects outside $H(B)$ have taken effect in none; effects in $H(B) \setminus L(B)$ are genuinely uncertain. Given a write sequence $\pi = (a_1, \dots, a_m)$ with Permitted actions and $\mathsf{extra}(a_t) = \emptyset$, define the \emph{projection} $\mathsf{proj}_e(\pi) \in \{U, G\}^*$ on effect $e \in E$ as the subsequence of modes for those steps $a_t$ in which $e \in U(a_t)$ or $e \in G(a_t)$.
+
+\begin{theorem}[Fixed-plan projection characterization]
+\label{thm:projection}
+Let $B \subseteq 2^E$ be nonempty, and let $\pi = (a_1, \dots, a_m)$ satisfy budget and permission constraints with $\mathsf{extra}(a_t) = \emptyset$. Then $\pi$ is valid for $B$ (Definition~\ref{def:safety}) if and only if for every $e \in E$, $\mathsf{proj}_e(\pi)$ satisfies exactly one of the following three conditions:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item $\mathsf{proj}_e(\pi) = \varepsilon$ (empty) and $e \in L(B)$;
+\item $\mathsf{proj}_e(\pi) \in G^+$ (one or more guarded steps, and zero $U$ steps); or
+\item $\mathsf{proj}_e(\pi) \in U G^*$ (starts with a single $U$ followed by zero or more $G$ steps) and $e \notin H(B)$.
+\end{enumerate}
+\end{theorem}
+
+\emph{Proof sketch.} Because Equation~\eqref{eq:transition} updates each coordinate $e \in E$ independently, validity factorizes across $e \in E$. Any step in $\mathsf{proj}_e(\pi)$ leaves $c_e \ge 1$ in every world, so a subsequent $U$ necessarily produces $c_e \ge 2$; likewise an initial $U$ produces $c_e^{(1)}(w) = 2$ whenever $e \in w$ (i.e., $e \in H(B)$). Conversely, if $\mathsf{proj}_e(\pi)$ is empty then terminal completion holds across all $w \in B$ iff $e \in \bigcap_{w\in B} w = L(B)$, while $G^+$ maps $\{0,1\} \to 1$ and $U G^*$ maps $0 \to 1 \to 1$ without exceeding $1$. Full details are in Appendix~\ref{app:proof_thm1}. \qed
+
+\begin{corollary}[Lossless $(L, H)$ collapse for conformant write synthesis]
+\label{cor:lh_search}
+Fixed write-plan validity and minimum write cost over $B$ depend on $B$ exclusively through $(L(B), H(B))$. Starting from $(L_0, H_0) = (L(B), H(B))$, an action $a$ is admissible at state $(L_t, H_t)$ iff $U(a) \cap H_t = \emptyset$, and transitions deterministically to
+\begin{equation}
+\label{eq:lh_step}
+L_{t+1} = L_t \cup U(a) \cup G(a), \qquad H_{t+1} = H_t \cup U(a) \cup G(a),
+\end{equation}
+with goal condition $L_m = E$. Under positive action costs, pruning transitions with $(U(a) \cup G(a)) \setminus L_t = \emptyset$ preserves exact optimality, bounding write depth by $|E| - |L_0| \le |E|$, the global $(L, H)$ state lattice ($L \subseteq H \subseteq E$) by $3^{|E|}$, and reachable states from a fixed $(L_0, H_0)$ by $2^{|E \setminus L_0|}$.
+\end{corollary}
+
+Corollary~\ref{cor:lh_search} separates where world correlations matter from where they do not. During \emph{observation branching}, full cross-world correlations in $B$ must be retained: if $|E|=4$ and a fenced receipt proves $|w^*|=2$ ($\binom{4}{2}=6$ worlds), observing $e_1, e_2 \in w^*$ collapses the branch to the singleton $\{\{e_1,e_2\}\}$ and thereby reveals $e_3, e_4 \notin w^*$ without querying them. Once a leaf belief $B_{\text{leaf}}$ is reached, however, tracking all $|B_{\text{leaf}}|$ count vectors during multi-step write search is redundant: $(L(B_{\text{leaf}}), H(B_{\text{leaf}}))$ is exact.
+
+\subsection{Why Pairwise World Compatibility Fails: Minimal Conflict Sets}
+\label{sec:conflicts}
+
+One might hope to check recoverability by testing pairs of worlds $(w_1, w_2) \in B \times B$, as suffices when candidate decisions partition state space into disjoint equivalence classes~\citep{golovin2010ec2}. Under mixed $(U, G)$ contracts, valid regions overlap and violate the Helly-2 property.
+
+\begin{proposition}[Three-world non-Helly counterexample, \texttt{T04}]
+\label{prop:three_way}
+Let $E = \{a, b, c\}$, $B = \{\{a\}, \{b\}, \{c\}\}$, and $\mathcal{A} = \{t_a, t_b, t_c\}$ where $U(t_i) = \{i\}$ and $G(t_i) = E \setminus \{i\}$ for each $i \in E$. Every two-world subset $B' \subsetneq B$ admits a zero-read valid plan (namely $[t_k]$ for the unique $k \notin \bigcup_{w\in B'} w$), yet $B$ itself admits no valid fixed write plan of any length. Querying $\mathsf{has}(a)$ once resolves $B$: branch $\mathsf{true}$ ($B'=\{\{a\}\}$) executes $[t_b]$, and branch $\mathsf{false}$ ($B''=\{\{b\},\{c\}\}$) executes $[t_a]$.
+\end{proposition}
+
+Motivated by Proposition~\ref{prop:three_way} and first-principles diagnosis~\citep{reiter1987diagnosis}, we define a \emph{minimal conflict set} (for fixed write limits $(W_{\max}, C_W)$ and permissions $\Pi$) as a nonempty subset $C \subseteq B$ that admits no valid fixed write plan while every nonempty proper subset $C' \subsetneq C$ does.
+
+\begin{theorem}[Conflict-free leaf characterization]
+\label{thm:conflict}
+Suppose write budgets $(W_{\max}, C_W)$ and write permissions are fixed across leaves. For any finite nonempty belief set $B$, a deterministic read tree yields a valid recovery policy if and only if no reachable leaf belief $B_{\text{leaf}}$ contains any minimal conflict set of $B$. Moreover, whenever $B$ has no valid fixed write plan, at least one inclusion-minimal conflict set $C \subseteq B$ can be extracted in at most $|B| + 1$ calls to the $(L, H)$ write solver via greedy deletion shrinking.
+\end{theorem}
+
+\subsection{Minimum Worst-Case Observation Synthesis and Privilege Footprint}
+\label{sec:read_synthesis}
+
+Let $\mathcal{Q}$ be the permitted query catalog, where each $q \in \mathcal{Q}$ deterministically maps a world $w \subseteq E$ to an observation string $q(w)$, incurs positive cost $\mathsf{cost}(q) > 0$, requires permission $\mathsf{perm}(q)$, and discloses inspected target identities $\mathsf{exposes}(q) \subseteq E$. For remaining read-step budget $d \ge 0$ (and optional read-cost cap $c_{\text{rem}}$), define the minimum worst-case read cost $F(B, d)$ recursively:
+\begin{equation}
+\label{eq:bellman}
+F(B, d) = \begin{cases}
+0, & \text{if } (L(B), H(B)) \text{ is write-feasible},\\
++\infty, & \text{else if } d = 0 \text{ or } \mathcal{Q}_{\text{inf}}(B) = \emptyset,\\
+\displaystyle\min_{q \in \mathcal{Q}_{\text{inf}}(B)} \Bigl(\mathsf{cost}(q) + \max_{v \in q(B)} F(B_{q,v},\; d - 1)\Bigr), & \text{otherwise},
+\end{cases}
+\end{equation}
+where $B_{q,v} = \{w \in B : q(w) = v\}$, $\mathcal{Q}_{\text{inf}}(B) = \{q \in \mathcal{Q} : |q(B)| \ge 2\}$ restricts branching to informative queries that split $B$ into at least two nonempty subsets, and $q(B) = \{q(w) : w \in B\}$. Ties in $F(B, d)$ are broken deterministically by worst-case leaf write cost and then lexicographically by query/action identifiers.
+
+\begin{theorem}[Bounded soundness, completeness, and canonical regimes]
+\label{thm:synthesis}
+By induction on $d$, $F(B, d) < +\infty$ if and only if there exists a conditional recovery tree of depth at most $d$ whose every realized branch terminates at a valid write plan for all $w \in B$, and Equation~\eqref{eq:bellman} achieves the exact minimum worst-case read cost. In particular, one unified algorithm reproduces three distinct regimes (\texttt{T01}--\texttt{T04}):
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \textbf{Pure-$U$ single-item regime:} If every action has $G(a) = \emptyset$ and $|U(a)| = 1$, any valid policy must partition $B$ down to singleton leaves ($|B_{\text{leaf}}| = 1$), requiring worst-case read depth at least $\lceil \log_2 |B| \rceil$ under boolean queries and $F(B, d) \ge c_{\min}\lceil \log_2 |B| \rceil$ where $c_{\min} = \min_{q \in \mathcal{Q}} \mathsf{cost}(q)$ (e.g., $3$ unit-cost reads for $\binom{4}{2}=6$ worlds, \texttt{T01}).
+\item \textbf{Shared per-item $G$ regime:} If each $e \in E \setminus L(B)$ is covered by a permitted action with $\mathsf{extra}(a)=\emptyset$, $U(a)=\emptyset$, and $G(a)=\{e\}$ within $(W_{\max}, C_W)$, then $F(B, 0) = 0$ regardless of $|B|$ (\texttt{T03}).
+\item \textbf{Mixed $(U, G)$ regime:} Valid leaves may retain $|B_{\text{leaf}}| > 1$ whenever $H(B_{\text{leaf}}) \setminus L(B_{\text{leaf}})$ is covered by $G$-protected components, strictly reducing required reads below state identification.
+\end{enumerate}
+\end{theorem}
+
+\paragraph{Operational calls vs.\ privacy exposure.}
+A single full-snapshot query ($\mathsf{snapshot\_of}(E)$) resolves $\binom{4}{2}=6$ worlds in $1$ RPC call while disclosing all $4$ recipient records, whereas boolean item checks ($\mathsf{has}(e)$) require $3$ worst-case RPC calls while disclosing at most $3$ records. $\sys$ therefore reports worst-case query calls, read cost, and disclosed-object count $|\bigcup_{q \in \text{branch}} \mathsf{exposes}(q)|$ separately, and enumerates inclusion-minimal feasible permission subsets $\Pi' \subseteq \Pi_{\text{allow}}$.

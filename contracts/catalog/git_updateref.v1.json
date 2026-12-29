@@ -1,0 +1,50 @@
+{
+  "schema": "atos.contract.v1",
+  "contract_id": "git-updateref-v1",
+  "version": "1.0.0",
+  "source_url": "https://git-scm.com/docs/git-update-ref",
+  "engine_version": "Git 2.x native binary (`git update-ref`)",
+  "is_self_built_wrapper": false,
+  "observation_point": "Git reference target OID plus `.git/logs/refs/...` reflog append count",
+  "closure_mechanism": "process_drained",
+  "read_consistency": "strong_snapshot",
+  "key_scope": "state_only_not_side_effect",
+  "retention_sec": null,
+  "side_effects": ["ref_pointer_state", "reflog_entry_append"],
+  "operations": [
+    {
+      "op_id": "update_ref_stdin_atomic",
+      "granularity": "batch_atomic",
+      "protection_on_primary": "G",
+      "protection_after_switch": "G",
+      "extra_unprotected_effects": []
+    },
+    {
+      "op_id": "update_ref_cas_zero_oid",
+      "granularity": "single",
+      "protection_on_primary": "G",
+      "protection_after_switch": "G",
+      "extra_unprotected_effects": []
+    },
+    {
+      "op_id": "update_ref_same_blob_oid",
+      "granularity": "single",
+      "protection_on_primary": "G",
+      "protection_after_switch": "G",
+      "extra_unprotected_effects": []
+    },
+    {
+      "op_id": "commit_tree_plus_unconditional_update_ref",
+      "granularity": "single",
+      "protection_on_primary": "U",
+      "protection_after_switch": "U",
+      "extra_unprotected_effects": ["reflog_entry_append"]
+    }
+  ],
+  "queries": [
+    { "query_id": "show_ref_single", "kind": "has" },
+    { "query_id": "for_each_ref_count", "kind": "count_total" },
+    { "query_id": "for_each_ref_all", "kind": "snapshot_all" }
+  ],
+  "notes": "Independently maintained external open-source C tool (`git 2.56.1`). Live probing falsified the naive assumption that `git update-ref -m` always appends reflog entries: when targeting an identical content-addressed `blob_oid`, Git suppresses no-op reflog writes (`G`). When switching to a `commit-tree` tool whose per-attempt envelope mints a distinct OID without `<zero-oid>` CAS, retries overwrite the ref and append duplicate reflog lines (`U`), whereas `<zero-oid>` CAS preserves `G`."
+}

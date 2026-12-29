@@ -1,0 +1,25 @@
+% Auto-generated Table 4: Real LLM recovery proposals via GitHub Copilot
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4.2pt}
+\caption{Real frontier LLM recovery proposals across 24 public post-timeout instances (18 solvable = $75.0\%$, 6 impossible/unclosed = $25.0\%$; hidden worlds withheld). Raw MCP Schema presents documented API/queue/Redis contracts directly; Explicit K0 Spec supplies normalized $(U,G)$ sets and candidate worlds $B$. Rates are percentages.}
+\label{tab:rq4_models}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Prompt Condition / Model & Bad JSON & Abstain \% & Unprot.\ GC \% & Unprot.\ Dup.\ \% & Adm.-Only GC \% & Adm.\ + K0 GC \% \\
+\midrule
+Raw MCP schema --- \texttt{gpt-5.3-codex} ($N=48$) & 2.1 & 39.6 & 58.3 & 0.0 & 52.1 & 75.0 \\
+Raw MCP schema --- \texttt{grok-4.7} ($N=48$) & 8.3 & 37.5 & 54.2 & 0.0 & 50.0 & 75.0 \\
+Raw MCP schema --- Combined ($N=96$) & 5.2 & 38.5 & 56.2 & 0.0 & 51.0 & 75.0 \\
+\midrule
+Explicit K0 spec --- \texttt{gpt-5.3-codex} ($N=48$) & 2.1 & 25.0 & 72.9 & 0.0 & 66.7 & 75.0 \\
+Explicit K0 spec --- \texttt{grok-4.7} ($N=48$) & 0.0 & 25.0 & 75.0 & 0.0 & 72.9 & 75.0 \\
+Explicit K0 spec --- Combined ($N=96$) & 1.0 & 25.0 & 74.0 & 0.0 & 69.8 & 75.0 \\
+\midrule
+Closed-loop +1 verifier feedback ($N=48$) & 0.0 & 25.0 & 75.0 & 0.0 & 75.0 & 75.0 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

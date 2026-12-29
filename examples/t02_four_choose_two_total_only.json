@@ -1,0 +1,24 @@
+{
+  "schema": "atos.k0.v1",
+  "id": "t02-four-choose-two-total-only",
+  "effects": ["A", "B", "C", "D"],
+  "worlds": [
+    ["A", "B"],
+    ["A", "C"],
+    ["A", "D"],
+    ["B", "C"],
+    ["B", "D"],
+    ["C", "D"]
+  ],
+  "closed": true,
+  "queries": [
+    {"id": "q_total", "count_of": ["A", "B", "C", "D"], "cost": 1}
+  ],
+  "actions": [
+    {"id": "send_A", "U": ["A"], "G": []},
+    {"id": "send_B", "U": ["B"], "G": []},
+    {"id": "send_C", "U": ["C"], "G": []},
+    {"id": "send_D", "U": ["D"], "G": []}
+  ],
+  "limits": {"reads": 4, "writes": 4}
+}

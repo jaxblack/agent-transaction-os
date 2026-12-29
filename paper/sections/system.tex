@@ -1,0 +1,40 @@
+\section{Runtime Architecture, Certificates, and Contract Auditing}
+\label{sec:system}
+
+Mathematical recoverability holds only if the surrounding runtime enforces closure, single-writer fencing, crash-safe journaling, and independent certificate verification. Figure-level module isolation in our implementation enforces strict non-import boundaries: the certificate verifier (\texttt{verifier/}) is prohibited by AST static tests from importing the solver (\texttt{kernel/}), runtime (\texttt{runtime/}), or service fixtures (\texttt{fixtures/}).
+
+\subsection{Durable WAL State Machine and Crash Boundaries}
+\label{sec:runtime_wal}
+
+The runtime persists eight relational tables in SQLite write-ahead logging (WAL) mode: \texttt{intents}, \texttt{effects}, \texttt{attempts}, \texttt{attempt\_effects}, \texttt{evidence}, \texttt{decisions}, \texttt{journal}, and \texttt{outbox}. Active intents are guarded by a partial unique index on \texttt{(tenant, intent\_id)} and advance through eight states:
+\begin{equation*}
+\begin{aligned}
+\texttt{REGISTERED} \to \texttt{READY} \to \texttt{IN\_DOUBT} \to \texttt{RECONCILING}
+&\to \texttt{PLANNING} \to \texttt{OBSERVING} \\
+&\to \texttt{READY} \to \texttt{COMPLETED},
+\end{aligned}
+\end{equation*}
+with transitions from any non-terminal state to \texttt{BLOCKED} whenever closure proof, authorization, snapshot stability, or certificate verification fails.
+
+Before any external write RPC is transmitted, a single local \texttt{BEGIN IMMEDIATE} compare-and-swap (CAS) transaction verifies \texttt{(version, epoch)}, inserts the \texttt{attempts} and \texttt{outbox(PREPARED)} records, appends \texttt{PREPARED\_DISPATCH} to \texttt{journal}, and transitions the intent to \texttt{IN\_DOUBT}. Socket send completion is never recorded as external commit; only a parsed acknowledgment opens a second local transaction to mark \texttt{SETTLED\_ACK}. If the runtime process crashes after \texttt{PREPARED}---either before bytes leave the host or after the service commits and drops the reply---restart recovery (\texttt{recover\_after\_crash}) freezes all \texttt{PREPARED} outbox entries as \texttt{IN\_DOUBT\_FROZEN}, increments \texttt{epoch}, and enters \texttt{RECONCILING} without ever auto-replaying the outbox (\texttt{T10}).
+
+\subsection{Certificates and Zero-Shared-Code Verification}
+\label{sec:certificates}
+
+Every call to $\sys$ emits a schema-validated JSON certificate (\texttt{atos.certificate.v1}) cryptographically bound to the canonical SHA-256 digest of the public instance, contract version, snapshot identifier, grant identifier, resource budgets, fencing epoch, and expiration timestamp:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+\item \textbf{Positive certificates (\texttt{EXECUTE} and \texttt{READ}).} \texttt{EXECUTE} carries a flat action list; \texttt{READ} carries a finite conditional tree whose internal nodes name a query $q$ and map \emph{every} realized observation value $v \in q(B_{\text{node}})$ to a child subtree. The independent verifier replays every world $w \in B$ through explicit integer counters $c \in \mathbb{N}^E$, checking $c_e^{(t)}(w) \le 1$ at every step, $c_e^{(m)}(w) = 1$ at termination, zero $\mathsf{extra}(a)$, and branch exhaustiveness (\texttt{T09}).
+\item \textbf{Bounded impossibility certificates (\texttt{UNSAT\_BOUNDED}).} Rather than asking callers to trust solver completeness, an \texttt{UNSAT\_BOUNDED} certificate attaches a Dual AND/OR \emph{refutation DAG}. Each belief node $u$ provides: (i)~a \emph{write-refutation DAG} starting with an explicit $\mathsf{missing\_witness} = (w, e)$ proving the empty plan fails, followed for every permitted action $a$ by a locally checkable refutation---an explicit $\mathsf{duplicate}$ witness $(w, e)$ with $e \in U(a)$ and $c_e(w) \ge 1$, an $\mathsf{extra\_effects}$ violation, a verified per-world $\mathsf{no\_op}$ (sound by shortest-plan induction), or a strictly progressing transition to a child write-refutation node at $W_{\text{rem}}-1$; and (ii)~for \emph{every} permitted informative query $q$, a failed observation value $v^* \in q(B_u)$ pointing to a child refutation node at $d_{\text{rem}}-1$.
+\item \textbf{Explicit uncertainty (\texttt{UNKNOWN}).} Unclosed prior attempts, unmodeled side effects, snapshot drift, and solver timeouts or node-budget exhaustion (\texttt{T13}) emit \texttt{UNKNOWN} with an auditable reason string, never conflating resource limits with mathematical impossibility.
+\end{itemize}
+
+\subsection{Audited Adapter Contracts and Black-Box Probes}
+\label{sec:adapters}
+
+To ground $(U, G)$ classifications in executable mechanisms rather than prompt annotations, we audit four contract families (summarized in Table~\ref{tab:adapters}) and challenge each with standalone black-box fault probes before running recovery experiments:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \textbf{Process-isolated SQLite 3.49 entitlement service:} compares a shared domain constraint \texttt{UNIQUE(tenant, effect\_id)} across \texttt{/v1/batch} and \texttt{/v1/single} ($G$, positive control), an HTTP endpoint-scoped \texttt{UNIQUE(endpoint, req\_key)} modeled on IETF \texttt{Idempotency-Key}~\citep{ietf2024idempotency} and Resend's batch header~\citep{resend2025batch} ($U$ upon batch-to-single decomposition), an all-or-nothing single-transaction batch (negative control where partial worlds never occur), and a defective two-transaction guard that commits the ledger row before the deduplication key (\texttt{T12}).
+\item \textbf{Redis set membership vs.\ notification stream (\texttt{fakeredis}):} contrasts pure \texttt{SADD}~\citep{redis2026sadd} ($G$ on set state) against a composite fallback that pairs \texttt{SADD} with \texttt{RPUSH} to an outbound notification list ($U$ on notification multiplicity despite clean set cardinality).
+\item \textbf{Queue- and window-scoped messaging simulation:} models Amazon SQS FIFO's per-queue 300-second \texttt{MessageDeduplicationId}~\citep{awssqs2026batch}, where decomposing \texttt{SendMessageBatch} to \texttt{SendMessage} on the \emph{same} queue within 300\,s preserves $G$, whereas rerouting to a fallback queue or retrying after window expiry degrades to $U$. We label this strictly as a local contract simulation, not a live cloud measurement.
+\item \textbf{External open-source binary (\texttt{git update-ref}):} probes native Git on a local repository. Notably, our black-box probe \emph{falsified} an initial hypothesis that unguarded \texttt{git update-ref -m} always duplicates reflog audit entries: when given an identical content-addressed blob OID, Git's \texttt{files-backend} short-circuits no-op updates ($G$ on both ref state and reflog). Duplication ($U$) arises only when the fallback wraps payloads in fresh \texttt{commit-tree} objects (distinct OIDs per attempt) without a zero-OID compare-and-swap guard (\texttt{0\^{}40}).
+\end{enumerate}

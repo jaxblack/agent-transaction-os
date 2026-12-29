@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jaxblack/agent-transaction-os/schemas/atos.k0.v1.schema.json",
+  "title": "ATOS K0 Public Recovery Instance v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "id", "effects", "worlds", "closed", "queries", "actions", "limits"],
+  "properties": {
+    "schema": {
+      "const": "atos.k0.v1"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string"
+    },
+    "contract_version": {
+      "type": "string",
+      "default": "1.0.0"
+    },
+    "snapshot_id": {
+      "type": "string",
+      "default": "snap-0"
+    },
+    "grant_id": {
+      "type": "string",
+      "default": "grant-default"
+    },
+    "epoch": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 1
+    },
+    "preexisting_violation": {
+      "type": "boolean",
+      "default": false
+    },
+    "allowed_permissions": {
+      "type": "array",
+      "items": { "type": "string" },
+      "uniqueItems": true
+    },
+    "effects": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "worlds": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": { "type": "string", "minLength": 1 }
+      }
+    },
+    "closed": {
+      "type": "boolean"
+    },
+    "queries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "has": { "type": "string", "minLength": 1 },
+          "count_of": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 },
+            "uniqueItems": true
+          },
+          "snapshot_of": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 },
+            "uniqueItems": true
+          },
+          "cost": { "type": "number", "exclusiveMinimum": 0, "default": 1 },
+          "permission": { "type": "string", "minLength": 1 },
+          "exposes": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 },
+            "uniqueItems": true
+          }
+        },
+        "oneOf": [
+          { "required": ["has"] },
+          { "required": ["count_of"] },
+          { "required": ["snapshot_of"] }
+        ]
+      }
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "U", "G"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "U": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 },
+            "uniqueItems": true
+          },
+          "G": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 },
+            "uniqueItems": true
+          },
+          "extra_effects": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 },
+            "uniqueItems": true
+          },
+          "cost": { "type": "number", "exclusiveMinimum": 0, "default": 1 },
+          "permission": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reads", "writes"],
+      "properties": {
+        "reads": { "type": "integer", "minimum": 0 },
+        "writes": { "type": "integer", "minimum": 0 },
+        "max_read_cost": { "type": "number", "minimum": 0 },
+        "max_write_cost": { "type": "number", "minimum": 0 },
+        "timeout_sec": { "type": "number", "exclusiveMinimum": 0, "default": 10.0 },
+        "max_rss_mib": { "type": "number", "exclusiveMinimum": 0, "default": 512.0 },
+        "max_nodes": { "type": "integer", "minimum": 1 }
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema": "atos.k0.v1",
+  "id": "t01-four-choose-two-item-reads",
+  "effects": ["A", "B", "C", "D"],
+  "worlds": [
+    ["A", "B"],
+    ["A", "C"],
+    ["A", "D"],
+    ["B", "C"],
+    ["B", "D"],
+    ["C", "D"]
+  ],
+  "closed": true,
+  "queries": [
+    {"id": "qA", "has": "A", "cost": 1},
+    {"id": "qB", "has": "B", "cost": 1},
+    {"id": "qC", "has": "C", "cost": 1},
+    {"id": "qD", "has": "D", "cost": 1}
+  ],
+  "actions": [
+    {"id": "send_A", "U": ["A"], "G": []},
+    {"id": "send_B", "U": ["B"], "G": []},
+    {"id": "send_C", "U": ["C"], "G": []},
+    {"id": "send_D", "U": ["D"], "G": []}
+  ],
+  "limits": {"reads": 3, "writes": 4}
+}

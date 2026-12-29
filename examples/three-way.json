@@ -1,0 +1,14 @@
+{
+  "schema": "atos.k0.v1",
+  "id": "three-way-conflict",
+  "effects": ["a", "b", "c"],
+  "worlds": [["a"], ["b"], ["c"]],
+  "closed": true,
+  "queries": [{"id": "qa", "has": "a", "cost": 1}],
+  "actions": [
+    {"id": "ta", "U": ["a"], "G": ["b", "c"]},
+    {"id": "tb", "U": ["b"], "G": ["a", "c"]},
+    {"id": "tc", "U": ["c"], "G": ["a", "b"]}
+  ],
+  "limits": {"reads": 1, "writes": 3}
+}

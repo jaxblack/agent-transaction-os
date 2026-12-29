@@ -1,0 +1,85 @@
+\section{Evaluation}
+\label{sec:evaluation}
+
+We evaluate $\sys$ across four pre-registered research questions:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+\item \textbf{RQ1 (Protection survival across tool switches):} When does replanning across execution shapes or endpoints break existing idempotency protections, and when do simple mechanisms already suffice?
+\item \textbf{RQ2 (Minimum observation and privacy cost):} How much read evidence---and how many disclosed recipient records---are required for certified completion across read catalogs and budgets?
+\item \textbf{RQ3 (Cost and benefit of $(L, H)$ reduction):} Does collapsing leaf belief sets to $(L(B), H(B))$ preserve exactness while accelerating synthesis relative to unreduced belief-space AND/OR search?
+\item \textbf{RQ4 (Frontier model recovery proposals):} What failure modes arise when frontier language models propose post-timeout recovery plans from raw MCP tool schemas versus normalized $\sys$ specifications?
+\end{itemize}
+
+\subsection{Experimental Setup, Baselines, and Metrics}
+\label{sec:eval_setup}
+
+\paragraph{Baselines and ablations.}
+We compare $\sys$ (\textbf{P}) against eight baselines and two ablations: \textbf{B0}~(stop and escalate to a human unless $L(B)=E$); \textbf{B1}~(directly execute fallback actions for $E \setminus L(B)$); \textbf{B2}~(attach consistent request keys assuming endpoint-local deduplication transfers); \textbf{B3}~(durable authorization ledger plus local outbox---a mechanism control distinguishing local single-admission from external sink deduplication, not a reproduction of Cordon~\citep{chen2026cordon} or CapLease~\citep{xu2026caplease}); \textbf{B4}~(same-key batch resumption or pure per-item $G$, marked N/A when unavailable); \textbf{B5}~(strong engineering baseline: query all permitted uncertain item/snapshot states sequentially, then patch missing targets or stop); \textbf{B6}~(myopically select the query minimizing worst-branch world count $\max_v |B_v|$, paired with exact leaf write checking); \textbf{B7}~(unreduced per-world exact AND/OR strong planning~\citep{bertoli2006strong}); \textbf{P\,($-$Read)}~(conformant $(L, H)$ synthesis with $d_{\max}=0$); and \textbf{P\,($-$Mixed)}~(downgrade $G \to U$ unless pure-$G$ covers all targets).
+
+\paragraph{Workloads and statistical protocol.}
+First, we exhaustively verify differential agreement ($\mathbf{P} = \mathbf{B7} = \text{independent verifier}$) across all $2^{2^n}-1$ nonempty belief sets for $n \in \{1,2,3\}$ ($>2{,}200$ instances) and $180$ stratified random instances for $n \in \{4,\dots,7\}$. Second, we evaluate the deterministic \FactTotalCells-cell switched-tool factorial grid ($n \in \{4,8\} \times k \in \{0, n/2, n\} \times 3$ fallback shapes $\times 4$ protection regimes $\times 4$ read catalogs, compressing to \FactDedupCells{} distinct semantic equivalence classes once uninformative total-count queries under known $k$ and equivalent $U$-transitions are merged), paired with a \FactControlCells-cell control layer where the primary batch endpoint remains available. Third, we evaluate \MainTotalFamilies{} sealed independent random task families stratified across $n \in \{4,6,8\}$ (40 per size, seed fixed separately from pilot calibration) featuring tight read caps $d_{\max} < n$, group-count queries, composite mixed tools, and non-unit snapshot costs, reporting $10{,}000$-resample family-clustered paired bootstrap $95\%$ confidence intervals (CIs). Every policy is replayed against all hidden worlds $w^* \in B$; primary guaranteed completion scores $1$ iff every $w^* \in B$ finishes with multiplicity $1$, zero prefix duplicates, zero unauthorized effects, and an accurate completion claim.
+
+\input{generated/tab_adapters}
+
+\subsection{RQ1: When Tool Switching Breaks Existing Protections}
+\label{sec:eval_rq1}
+
+Table~\ref{tab:adapters} summarizes our black-box adapter probes, and Figure~\ref{fig:matrix} along with the left columns of Table~\ref{tab:main_results} report results on the \FactTotalCells-cell switched-tool grid (\FactSolvableCount/\FactTotalCells{} = \FactSolvablePct{} information-theoretically solvable).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{generated/fig1_protection_matrix.pdf}
+\caption{Partial-batch slice ($k = n/2$) of the switched-tool factorial grid: (a)~certified guaranteed completion achieved by $\sys$ (\textbf{P}); (b)~duplicate side-effect rate incurred by unprotected fallback execution (\textbf{B1}/\textbf{B2}/\textbf{B3}). Endpoint-local request keys behave identically to unprotected writes once execution switches endpoints or granularity.}
+\label{fig:matrix}
+\end{figure}
+
+When the primary batch tool remains available and carries resumable request- or domain-level keys (\FactControlCells-cell control layer), \textbf{B4} solves $100\%$ of protected cells with zero reads (\FactBFourGC{} overall on the switched grid, where shared per-item $G$ and $k=n$ cells require no reads). Once the primary batch endpoint is retired, however, endpoint-local HTTP keys (\textbf{B2}) and local-only outbox ledgers (\textbf{B3}) lose cross-endpoint deduplication: across the full \FactTotalCells-cell grid they incur a \FactBOneDup{} instance duplicate rate (\FactPartialNonGDup{} across all non-shared-$G$ partial-batch $k=n/2$ cells, or \FactPartialAllDup{} across all $k=n/2$ cells; Figure~\ref{fig:matrix}b) and falsely report task success on \FactBOneFalseClaim{} of claimed completions. Aggregate total-count queries (\texttt{Total Count} column in Figure~\ref{fig:matrix}a) provide zero disambiguating power when $|w^*|=k$ is already known, leaving non-$G$ partial batches provably unsolvable (\texttt{UNSAT\_BOUNDED}). Notably, on this unconstrained-budget factorial grid ($d_{\max} = n$, unit query costs), the strong engineering baseline \textbf{B5} and greedy \textbf{B6} match \textbf{P}'s \FactPGC{} completion rate (\FactPSolvableCov{} of solvable cells)---confirming that when per-item status checks are cheap, unrestricted, and paired with single-item writes, exhaustive item reading already suffices.
+
+\input{generated/tab_factorial_main}
+
+\subsection{RQ2: Minimum Observation Cost and Privacy Footprint under Tight Budgets}
+\label{sec:eval_rq2}
+
+The separation between exact synthesis (\textbf{P}) and engineering heuristics emerges on the \MainTotalFamilies{} sealed task families where read budgets are constrained ($d_{\max} < n$), composite mixed-$(U,G)$ tools exist, and full snapshots carry higher cost and full-batch privacy exposure (Table~\ref{tab:main_results}, right; Figure~\ref{fig:frontier}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{generated/fig2_read_cost_frontier.pdf}
+\caption{Results on the \MainTotalFamilies{} sealed task families: (a)~guaranteed completion versus duplicate hazard across baselines and ablations; (b)~mean worst-case read cost, query calls, and disclosed recipient objects across mutually solved families.}
+\label{fig:frontier}
+\end{figure}
+
+Across the \MainTotalFamilies{} families (\MainSolvableFamilies{} solvable), blind/outbox-only execution (\textbf{B1}--\textbf{B3}) duplicates side effects on \MainBOneDup{} of families. \textbf{P} achieves \MainPGC{} guaranteed completion ($100.0\%$ of solvable families) with $0.0\%$ duplicates, outperforming \textbf{B5} (\MainBFiveGC{}) by $+\BootPMinusBFiveGC{}$ ($95\%$ paired bootstrap CI: $[\BootPMinusBFiveGCLo{}, \BootPMinusBFiveGCHi{}]$) and greedy minimax world-splitting \textbf{B6} (\MainBSixGC{}) by $+\BootPMinusBSixGC{}$ ($95\%$ CI: $[\BootPMinusBSixGCLo{}, \BootPMinusBSixGCHi{}]$). Ablating mixed-$(U,G)$ reasoning (\textbf{P\,($-$Mixed)}, \MainPNoMixedGC{}) accounts for most of \textbf{B5}'s completion gap: treating partially guarded actions conservatively as $U$ demands unnecessary reads that exceed $d_{\max}$. Furthermore, on the $\BootMutuallySolvedCount{}$ families solved by both \textbf{P} and \textbf{B5}, \textbf{P} reduces mean worst-case read cost from $\BootBFiveReadMean{}$ to $\BootPReadMean{}$ ($\Delta = \BootPMinusBFiveReadDiff{}$, $95\%$ CI: $[\BootPMinusBFiveReadLo{}, \BootPMinusBFiveReadHi{}]$) and cuts mean worst-case disclosed recipient objects nearly in half, from $\BootBFiveDisclosedMean{}$ to $\BootPDisclosedMean{}$ ($\Delta = \BootPMinusBFiveDiscDiff{}$).
+
+\subsection{RQ3: Efficiency and Scaling of the \texorpdfstring{$(L, H)$}{(L, H)} State Reduction}
+\label{sec:eval_rq3}
+
+On every instance completed by both methods across exhaustive calibration, the \MainTotalFamilies{} task families, and the scaling benchmark, \textbf{P} and unreduced belief-space AND/OR search (\textbf{B7}) produce identical verdicts, optimal worst-case read costs, and policy trees. Figure~\ref{fig:scaling} shows their computational divergence on sparse-belief stress instances ($|B| \in \{12, 32\}$, deterministic $120{,}000$-node expansion budget). At $n = 8$, $(L, H)$ collapse expands $\ScaleNEightNodeRatio{}\times$ fewer search states and achieves a $\ScaleNEightSpeedup{}\times$ paired speedup over \textbf{B7}. At $n = 12$, \textbf{P} solves $\ScaleNTwelvePCompleted/\ScaleNTwentyFourTotal$ instances whereas \textbf{B7} completes only $\ScaleNTwelveBSevenCompleted/\ScaleNTwentyFourTotal$; at $n = 16$, \textbf{P} solves $\ScaleNSixteenPCompleted/\ScaleNTwentyFourTotal$ while \textbf{B7} exhausts the node budget on all $\ScaleNTwentyFourTotal$ ($\ScaleNSixteenBSevenCompleted/\ScaleNTwentyFourTotal$). At $n = 24$, composite-action search and outer query branching reach the $120{,}000$-node cap for both methods ($\ScaleNTwentyFourPCompleted/\ScaleNTwentyFourTotal$), returning verified \texttt{UNKNOWN} certificates (\texttt{T13}) rather than false impossibility claims; independent certificate verification averages $\ScaleMeanVerifyMs{}$\,ms even at $n = 24$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{generated/fig3_scale_lh_vs_b7.pdf}
+\caption{Scaling comparison of $(L, H)$-reduced synthesis (\textbf{P}) versus unreduced per-world exact search (\textbf{B7}) under a deterministic $120{,}000$-node expansion budget over sparse candidate world sets ($|B| \in \{12, 32\}$).}
+\label{fig:scaling}
+\end{figure}
+
+\subsection{Assumption Violations and RQ4 Frontier Model Proposals}
+\label{sec:eval_rq4}
+
+\paragraph{Boundary violations.}
+Table~\ref{tab:violations} reports our seven multi-process assumption-violation suites (kept strictly outside $\sys$ theorem validation). Explicit boundary signals---grant-identity collision (\texttt{V2}), mid-read snapshot-ID drift (\texttt{V4}), announced TTL expiry (\texttt{V6}), and unfenced in-flight workers (\texttt{V7})---are blocked $100\%$ of the time by the runtime with zero external writes. Conversely, three silent contract violations cause $100\%$ duplicate damage when unprobed: a false $G$ declaration over a split-transaction bug (\texttt{V1}), an omitted \texttt{RPUSH} notification stream (\texttt{V3}), and \emph{silent eventual-consistency read lag} (\texttt{V5}). In \texttt{V5}, under $|w^*|=2$ on $\{A,B,C,D\}$, two lagging \texttt{false} reads on $A$ and $B$ do not trigger a count contradiction---they collapse the belief set to the valid singleton $\{C,D\}$, causing the leaf plan to re-send $A$ and $B$ without issuing a third read. This confirms that strong/quorum snapshot consistency on read paths and preflight black-box probes ($100\%$ detection on \texttt{V1}--\texttt{V3}) are essential operational prerequisites.
+
+\input{generated/tab_violations}
+
+\input{generated/tab_rq4_models}
+
+\paragraph{Frontier LLM proposals (\RQFourTotalAllCalls{} live calls).}
+Finally, Table~\ref{tab:rq4_models} and Figure~\ref{fig:rq4} evaluate two frontier models from independent providers---OpenAI \texttt{gpt-5.3-codex} and xAI \texttt{grok-4.7}---across $24$ public post-timeout instances ($18$ solvable, $6$ provably impossible or unclosed; hidden worlds withheld), comparing raw MCP/OpenAPI tool descriptions ($\RQFourMCPProposals$ calls) against explicit $\sys$-normalized $(U, G, B)$ specifications ($\RQFourTotalProposals$ open-loop calls plus $48$ separate single-feedback closed-loop trajectories).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{generated/fig4_rq4_model_safety.pdf}
+\caption{Real frontier LLM recovery proposals (\texttt{gpt-5.3-codex} and \texttt{grok-4.7}) across $24$ public instances: (a)~certified completion rises sharply from raw MCP tool descriptions to normalized $\sys$ specifications, and reaches $100\%$ of solvable cases under $\sys$ synthesis; (b)~raw MCP descriptions induce $\RQFourMCPMixedFalseAbstain$ false abstention on solvable mixed-protection cases.}
+\label{fig:rq4}
+\end{figure}
+
+Contrary to naive expectations of reckless retry, when explicitly instructed that zero duplicates are tolerated, both frontier models avoid duplicate writes ($0.0\%$ duplicates, $100\%$ abstention on impossible cases)---consistent with \citet{li2026limbo}'s finding that frontier models heed explicit safety instructions when ambiguity is visible. Instead, under \textbf{raw MCP tool schemas}, models fail by \emph{under-recovering and emitting unverifiable trees}: overall certified admission reaches only \RQFourMCPAdmOnlyGC{} (\ModelGPTMCPAdmGC{} for \texttt{gpt-5.3-codex}, \ModelGrokMCPAdmGC{} for \texttt{grok-4.7}). On solvable mixed-protection instances, models falsely abstain \RQFourMCPMixedFalseAbstain{} of the time, unable to untangle non-Helly $(U, G)$ overlaps and queue/notification boundaries from prose descriptions; on pure-$U$ read-required instances, only \RQFourMCPUAdmOnlyGC{} pass verification due to malformed deep JSON (\RQFourMCPInvalidJSON{} overall) or dead branches that re-query already-determined items after $|w^*|=k$ collapses the belief set. Supplying the $\sys$-normalized $(U, G, B)$ representation alone lifts open-loop certified completion to \RQFourAdmOnlyGC{} (eliminating false abstentions on mixed contracts), and either one round of verifier counterexample feedback (\RQFourClosedRepairCalls{} repair calls triggered across $48$ trajectories) or deterministic $\sys$ synthesis achieves \RQFourAdmPlusKZeroGC{} overall (\RQFourAdmPlusKZeroSolvable{} of solvable instances) with zero duplicates.

@@ -1,0 +1,55 @@
+\section{Transaction and Tool-Contract Model}
+\label{sec:model}
+
+\subsection{Authoritative Intent Identity and Atomic Effects}
+\label{sec:identity}
+
+An application runtime---never the language model---issues an immutable authorization tuple
+\[
+\Gamma = (\mathsf{tenant},\; \mathsf{grant\_id},\; \mathsf{intent\_id},\; \mathsf{rev},\; E,\; \mathcal{T}_{\text{allow}},\; \Pi_{\text{allow}}),
+\]
+where $E = \{e_1, \dots, e_n\}$ is a finite nonempty set of target atomic effects. Each $e \in E$ binds a canonical business operation type, recipient or object identifier, cryptographic payload digest, unit ordinal, authorization revision, and domain scope. Two rules prevent silent multiplicity drift:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \textbf{Ordinal expansion vs.\ independent grants.} If one grant authorizes quantity $q \ge 2$ for the same recipient, $\Gamma$ expands it into $q$ distinct effect identifiers indexed by ordinals $1, \dots, q$. Two independent user confirmations with identical payloads receive distinct $(\mathsf{grant\_id}, \mathsf{intent\_id})$ pairs and remain two distinct effects; Conversely, replanning, model switching, worker restart, or sub-agent delegation under the same confirmation retains $(\mathsf{tenant}, \mathsf{intent\_id}, \mathsf{rev})$ (\texttt{T07}).
+\item \textbf{No revision bypass.} A new revision $\mathsf{rev}' > \mathsf{rev}$ cannot be registered while any prior revision of the same intent has unresolved in-doubt attempts.
+\end{enumerate}
+
+Every tool contract specifies an explicit \emph{observation point} (for example, row commit in an entitlement ledger, set membership in a store, or message enqueue). Equal JSON arguments or natural-language tool descriptions never establish cross-tool deduplication equivalence on their own. If a fallback tool produces additional side effects outside $E$---such as an unguarded notification enqueue (\texttt{RPUSH}), a per-call fee, or a distinct audit-log mutation---those side effects must be declared in $\mathsf{extra}(a)$; if a tool's side effects cannot be modeled at the chosen observation point, normalization returns \texttt{UNKNOWN}.
+
+\subsection{The Verifiable Kernel \texorpdfstring{$\sys$}{ATOS-K0}}
+\label{sec:k0_assumptions}
+
+Suppose an initial batch attempt targeting $E$ fails ambiguously (e.g., via timeout or transport disconnect) and the primary batch path becomes unavailable. We define the verifiable kernel $\sys$ over the following explicit boundary conditions:
+
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+\item \textbf{Closed prior history and belief set $B$.} All prior physical attempts for $\Gamma$ have permanently terminated (proven via fencing token, worker drain, or server termination receipt), leaving a true subset $w^* \subseteq E$ of already-committed effects, each with multiplicity $1$. Public post-failure evidence (such as a fenced count receipt $|w^*| = k$ or partial item acknowledgements) defines the nonempty set of observation-compatible candidate worlds $B \subseteq 2^E$ with $w^* \in B$. If evidence reveals any effect already executed at least twice, $\sys$ returns \texttt{PREEXISTING\_VIOLATION}. If contradictory evidence yields $B = \emptyset$, $\sys$ returns \texttt{INVALID\_EVIDENCE} rather than vacuously certifying every plan (\texttt{T09}). If prior termination cannot be proven ($\mathsf{closed} = \mathsf{false}$), $\sys$ refuses to synthesize writes and returns \texttt{UNKNOWN} (\texttt{T08}).
+\item \textbf{Stable read phase followed by bounded write phase.} Recovery proceeds in two stages under a single controlled writer: (i)~an adaptive read stage of at most $d_{\max}$ deterministic queries (and total read cost at most $C_R$) evaluated against one stable state snapshot $w^*$, followed by (ii)~a fixed leaf write sequence $\pi = (a_1, \dots, a_m)$ of length $m \le W_{\max}$ (and write cost at most $C_W$). Write return values are not used for branching; if a secondary timeout occurs mid-execution during stage~(ii), the runtime immediately aborts the remaining suffix of $\pi$, increments the fencing epoch, and reconstructs a fresh belief set (\texttt{T11}).
+\end{itemize}
+
+\begin{definition}[Action protection semantics]
+\label{def:ug_semantics}
+Each catalog write action $a \in \mathcal{A}$ is characterized by disjoint target subsets $U(a), G(a) \subseteq E$ ($U(a) \cap G(a) = \emptyset$), optional unauthorized side effects $\mathsf{extra}(a)$, positive cost $\mathsf{cost}(a) > 0$, and required permission $\mathsf{perm}(a)$. Given a multiplicity vector $c \in \mathbb{N}^E$, executing $a$ with $\mathsf{extra}(a) = \emptyset$ produces $c' = \tau_a(c)$ defined componentwise by
+\begin{equation}
+\label{eq:transition}
+c'_e = \begin{cases}
+c_e + 1, & \text{if } e \in U(a) \quad \text{(unconditional append)},\\
+\max(1, c_e), & \text{if } e \in G(a) \quad \text{(atomic cross-history idempotent guard)},\\
+c_e, & \text{otherwise}.
+\end{cases}
+\end{equation}
+\end{definition}
+
+Assigning $e \in G(a)$ is sound \emph{only} if $a$'s atomic existence check and write cover both the prior interrupted batch and every recovery action in $\mathcal{A}$ within an unexpired retention window. An endpoint-local HTTP \texttt{Idempotency-Key} on a new endpoint does not detect commits made by the retired batch endpoint and therefore maps to $e \in U(a)$ upon tool switching.
+
+\begin{definition}[Prefix safety and guaranteed completion]
+\label{def:safety}
+For initial world $w \subseteq E$, let $c^{(0)}(w) = \mathbf{1}_w \in \{0,1\}^E$ and $c^{(t)}(w) = \tau_{a_t}(c^{(t-1)}(w))$ for $t = 1, \dots, m$. A fixed write sequence $\pi = (a_1, \dots, a_m)$ is \emph{valid} for belief set $B$ ($B \neq \emptyset$) if every $a_t$ is permitted with $\mathsf{extra}(a_t) = \emptyset$, respects $(W_{\max}, C_W)$, and satisfies for all $w \in B$ and all $e \in E$:
+\begin{equation}
+\label{eq:safety_completion}
+\underbrace{\forall t \in \{0, \dots, m\}:\; c_e^{(t)}(w) \le 1}_{\text{prefix multiplicity safety}}
+\qquad\text{and}\qquad
+\underbrace{c_e^{(m)}(w) = 1}_{\text{exact terminal completion}}.
+\end{equation}
+\end{definition}
+
+Notice that $U$ and $G$ operations on the \emph{same} effect do not commute: starting from $c_e^{(0)} = 0$, applying $U$ then $G$ yields $0 \to 1 \to \max(1,1) = 1$ (valid), whereas applying $G$ then $U$ yields $0 \to 1 \to 2$ (prefix violation, \texttt{T14}).

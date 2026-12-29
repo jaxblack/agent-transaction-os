@@ -1,0 +1,13 @@
+{
+  "schema": "atos.k0.v1",
+  "id": "t14-order-sensitivity",
+  "effects": ["a", "b"],
+  "worlds": [[]],
+  "closed": true,
+  "queries": [],
+  "actions": [
+    {"id": "act_G_a", "U": [], "G": ["a"]},
+    {"id": "act_U_ab", "U": ["a", "b"], "G": []}
+  ],
+  "limits": {"reads": 0, "writes": 2}
+}

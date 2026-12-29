@@ -1,0 +1,6 @@
+jsonschema>=4.20.0
+numpy>=2.0.0
+scipy>=1.13.0
+matplotlib>=3.9.0
+fakeredis>=2.23.0
+pytest>=8.0.0

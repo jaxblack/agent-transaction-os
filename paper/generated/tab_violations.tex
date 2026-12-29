@@ -1,0 +1,22 @@
+% Auto-generated Table 3: Assumption-violation fault injection results
+\begin{table}[t]
+\centering
+\small
+\caption{Assumption-violation stress suite (kept strictly outside K0 theorem validation). Preflight Probe \% reports black-box contract audit detection; Runtime Blocked \% and Unprobed Damage \% measure runtime behavior when the violated assumption is injected directly.}
+\label{tab:violations}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Injected Contract / Boundary Violation & Trials & Preflight Probe \% & Runtime Blocked \% & Unprobed Damage \% \\
+\midrule
+False shared-G declaration (split-tx bug) & 10 & 100 & 0 & 100 \\
+Wrong identity merge across distinct grants & 10 & 100 & 100 & 0 \\
+Omitted notification side effect (SADD + RPUSH) & 10 & 100 & 0 & 100 \\
+Snapshot drift during OBSERVING & 10 & 0 & 100 & 0 \\
+Silent replica read lag (false on committed items) & 10 & 0 & 0 & 100 \\
+Deduplication window expiry / premature key eviction ($>300$\,s) & 10 & 100 & 100 & 100 \\
+Unfenced old worker late commit (Proposition 1 regime) & 10 & 100 & 100 & 100 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

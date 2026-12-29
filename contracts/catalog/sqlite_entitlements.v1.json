@@ -1,0 +1,43 @@
+{
+  "schema": "atos.contract.v1",
+  "contract_id": "sqlite-entitlements-v1",
+  "version": "1.0.0",
+  "source_url": "https://www.sqlite.org/lang_upsert.html",
+  "engine_version": "SQLite 3.49.1 (Python stdlib sqlite3)",
+  "is_self_built_wrapper": true,
+  "observation_point": "Row committed to `entitlement_ledger` SQLite WAL table",
+  "closure_mechanism": "fenced_receipt",
+  "read_consistency": "strong_snapshot",
+  "key_scope": "shared_domain_effect",
+  "retention_sec": null,
+  "side_effects": ["entitlement_ledger_insert"],
+  "operations": [
+    {
+      "op_id": "batch_grant_per_item_tx",
+      "granularity": "batch_non_atomic",
+      "protection_on_primary": "G",
+      "protection_after_switch": "G",
+      "extra_unprotected_effects": []
+    },
+    {
+      "op_id": "single_grant_shared_key",
+      "granularity": "single",
+      "protection_on_primary": "G",
+      "protection_after_switch": "G",
+      "extra_unprotected_effects": []
+    },
+    {
+      "op_id": "single_grant_endpoint_key",
+      "granularity": "single",
+      "protection_on_primary": "G",
+      "protection_after_switch": "U",
+      "extra_unprotected_effects": []
+    }
+  ],
+  "queries": [
+    { "query_id": "has_recipient", "kind": "has" },
+    { "query_id": "count_granted", "kind": "count_total" },
+    { "query_id": "list_granted", "kind": "snapshot_all" }
+  ],
+  "notes": "Models four concrete SQL schemas executed in separate OS processes: (1) shared UNIQUE(tenant, effect_id) across batch and single endpoints (G); (2) endpoint-scoped HTTP Idempotency-Key UNIQUE(endpoint, request_key) per IETF draft-ietf-httpapi-idempotency-key-header-09 / Resend batch pattern (U upon batch->single switch); (3) defective split-transaction key registration where crash between ledger commit and key commit breaks claimed G (T12); (4) single-transaction BEGIN IMMEDIATE batch (all-or-nothing negative control)."
+}

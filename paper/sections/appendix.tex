@@ -1,0 +1,80 @@
+\section{Complete Mathematical Proofs}
+\label{app:proofs}
+
+\subsection{Proof of Theorem~\ref{thm:projection} (Fixed-Plan Projection Characterization)}
+\label{app:proof_thm1}
+
+\begin{proof}
+Let $B \subseteq 2^E$ be nonempty, and let $\pi = (a_1, \dots, a_m)$ consist of permitted actions with $\mathsf{extra}(a_t) = \emptyset$ within $(W_{\max}, C_W)$. Because the transition function $\tau_{a_t}$ in Equation~\eqref{eq:transition} updates each coordinate $e \in E$ solely as a function of $c_e^{(t-1)}$ and the membership of $e$ in the disjoint sets $U(a_t)$ and $G(a_t)$, the condition that $\forall w \in B, \forall t \le m: c_e^{(t)}(w) \le 1$ and $c_e^{(m)}(w) = 1$ holds across all $e \in E$ if and only if it holds independently for each fixed $e \in E$.
+
+Fix an arbitrary $e \in E$, and let $\sigma = \mathsf{proj}_e(\pi) = (\sigma_1, \dots, \sigma_r) \in \{U, G\}^r$ be the subsequence of steps touching $e$, occurring at indices $1 \le t_1 < t_2 < \dots < t_r \le m$. At all other steps, $c_e$ remains unchanged.
+
+\textbf{($\Rightarrow$ Necessity.)} Assume $\pi$ is valid for $B$.
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+\item \emph{Case 1: $r = 0$ ($\sigma = \varepsilon$).} Then $c_e^{(m)}(w) = c_e^{(0)}(w)$ for every $w \in B$. Terminal completion requires $c_e^{(0)}(w) = 1$ for all $w \in B$, i.e., $e \in w$ for all $w \in B$, hence $e \in \bigcap_{w \in B} w = L(B)$.
+\item \emph{Case 2: $r \ge 1$ and $\sigma$ contains no $U$.} Then $\sigma \in G^+$, satisfying Condition~2 immediately.
+\item \emph{Case 3: $r \ge 1$ and $\sigma$ contains at least one $U$.} Let $j \in \{1, \dots, r\}$ be the first position in $\sigma$ with $\sigma_j = U$. Suppose for contradiction that $j > 1$. Since $B \neq \emptyset$, pick any $w_0 \in B$. After step $t_1$ ($\sigma_1 = G$), $c_e^{(t_1)}(w_0) = \max(1, c_e^{(0)}(w_0)) \ge 1$. Because both $U$ and $G$ are non-decreasing on $\mathbb{N}$, $c_e^{(t_j - 1)}(w_0) \ge 1$, so $\sigma_j = U$ yields $c_e^{(t_j)}(w_0) = c_e^{(t_j - 1)}(w_0) + 1 \ge 2$, contradicting prefix safety. Hence $j = 1$ ($\sigma_1 = U$). Next, if $e \in H(B) = \bigcup_{w \in B} w$, there exists $w_1 \in B$ with $e \in w_1$, so $c_e^{(0)}(w_1) = 1$ and $c_e^{(t_1)}(w_1) = 1 + 1 = 2$, again contradicting prefix safety; thus $e \notin H(B)$. Finally, after $t_1$, $c_e^{(t_1)}(w) = 0 + 1 = 1$ for all $w \in B$. By the same monotonicity argument, no later symbol $\sigma_k$ ($k > 1$) can equal $U$ without raising $c_e^{(t_k)}(w) \ge 2$. Therefore $\sigma_k = G$ for all $k > 1$, so $\sigma \in U G^*$ and $e \notin H(B)$, establishing Condition~3.
+\end{itemize}
+
+\textbf{($\Leftarrow$ Sufficiency.)} Conversely, suppose $\sigma = \mathsf{proj}_e(\pi)$ satisfies one of Conditions 1--3, and let $w \in B$ be arbitrary (so $c_e^{(0)}(w) \in \{0, 1\}$):
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+\item Under Condition~1 ($\sigma = \varepsilon, e \in L(B)$), $e \in w$, so $c_e^{(t)}(w) = 1$ for all $t \in \{0, \dots, m\}$.
+\item Under Condition~2 ($\sigma \in G^+$), $c_e^{(t)}(w) \in \{0, 1\}$ before $t_1$, and $c_e^{(t)}(w) = \max(1, c_e^{(0)}(w)) = 1$ for all $t \ge t_1$ (since $r \ge 1$, $t_1 \le m$).
+\item Under Condition~3 ($\sigma \in U G^*, e \notin H(B)$), $e \notin w$, so $c_e^{(0)}(w) = 0$. At $t_1$, $\sigma_1 = U$ sets $c_e^{(t_1)}(w) = 1$, and every subsequent $G$ preserves $\max(1, 1) = 1$.
+\end{itemize}
+In all three cases, $\forall t: c_e^{(t)}(w) \le 1$ and $c_e^{(m)}(w) = 1$. Taking the conjunction over $e \in E$ completes the proof.
+\end{proof}
+
+\subsection{Proof of Corollary~\ref{cor:lh_search} (\texorpdfstring{$(L, H)$}{(L, H)} State Collapse and Complexity Bounds)}
+\label{app:proof_cor1}
+
+\begin{proof}
+Conditions 1--3 of Theorem~\ref{thm:projection} reference $B$ solely through membership in $L(B)$ and $H(B)$, so any two nonempty belief sets $B_1, B_2$ with $(L(B_1), H(B_1)) = (L(B_2), H(B_2))$ admit the exact same valid write plans with identical costs.
+
+For step-by-step forward search, let $B_t = \{\tau_{a_t}(\cdots \tau_{a_1}(\mathbf{1}_w)\cdots) : w \in B\}$ after an admissible prefix $(a_1, \dots, a_t)$ whose counts remain in $\{0, 1\}^E$. By induction on $t$ with $S_t = \bigcup_{k=1}^t (U(a_k) \cup G(a_k))$:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+\item At $t = 0$, $S_0 = \emptyset$ gives $L_0 = L(B)$ and $H_0 = H(B)$.
+\item Suppose $L_t = L_0 \cup S_t$ and $H_t = H_0 \cup S_t$. Applying $a_{t+1}$ preserves $\{0,1\}^E$ across all worlds iff no world has $c_e^{(t)}(w) = 1$ for any $e \in U(a_{t+1})$, which is equivalent to $U(a_{t+1}) \cap H_t = \emptyset$. When $U(a_{t+1}) \cap H_t = \emptyset$, every $e \in U(a_{t+1})$ transitions $0 \to 1$ in all worlds and every $e \in G(a_{t+1})$ transitions $\{0,1\} \to 1$ in all worlds, leaving all other coordinates unchanged. Hence $L_{t+1} = L_t \cup U(a_{t+1}) \cup G(a_{t+1}) = L_0 \cup S_{t+1}$ and $H_{t+1} = H_t \cup U(a_{t+1}) \cup G(a_{t+1}) = H_0 \cup S_{t+1}$.
+\end{itemize}
+Terminal completion ($\forall w \in B, \forall e \in E: c_e^{(m)}(w) = 1$) holds iff $L_m = E$. Furthermore, because $L_t \subseteq H_t$ always holds, $(U(a) \cup G(a)) \setminus L_t = \emptyset$ implies $U(a) \cup G(a) \subseteq L_t \subseteq H_t$, so $(L_{t+1}, H_{t+1}) = (L_t, H_t)$ while step count increases by $1$ and cost increases by $\mathsf{cost}(a) > 0$; deleting $a$ from any valid plan preserves validity and strictly lowers cost and length. Thus every kept step strictly enlarges $L_t$, bounding plan length by $|E \setminus L_0| \le |E|$. Globally, each $e \in E$ satisfies $(e \in L, e \in H) \in \{(0,0), (0,1), (1,1)\}$, giving $3^{|E|}$ pairs; from a fixed $(L_0, H_0)$, both $L_t$ and $H_t$ are determined by $S_t \setminus L_0 \subseteq E \setminus L_0$, giving at most $2^{|E \setminus L_0|}$ reachable states.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:three_way} and Theorem~\ref{thm:conflict}}
+\label{app:proof_conflict}
+
+\begin{proof}[Proof of Proposition~\ref{prop:three_way}]
+For $B = \{\{a\}, \{b\}, \{c\}\}$, we have $L(B) = \emptyset$ and $H(B) = \{a, b, c\} = E$. Every action $t_i \in \{t_a, t_b, t_c\}$ has $U(t_i) = \{i\} \subseteq H(B)$, so $U(t_i) \cap H(B) = \{i\} \neq \emptyset$ violates admissibility at step $1$; meanwhile the empty plan $\varepsilon$ leaves $L_0 = \emptyset \neq E$. Thus no valid fixed write plan exists for $B$. For any two-world subset $\{ \{i\}, \{j\} \}$ ($i \neq j$), let $k$ be the unique element of $E \setminus \{i, j\}$; then $H_0 = \{i, j\}$, $U(t_k) = \{k\} \cap H_0 = \emptyset$, and $L_1 = \emptyset \cup \{k\} \cup \{i, j\} = E$, so $[t_k]$ is a valid 1-step plan. Finally, querying $\mathsf{has}(a)$ yields $B_{\mathsf{true}} = \{\{a\}\}$ (solved by $[t_b]$ since $b \notin \{a\}$) and $B_{\mathsf{false}} = \{\{b\}, \{c\}\}$ (solved by $[t_a]$ since $a \notin \{b, c\}$).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:conflict}]
+Fixed-plan infeasibility is upward-closed: if $C \subseteq B_{\text{leaf}}$ has no valid write plan, then no plan can be valid simultaneously on all worlds of $B_{\text{leaf}} \supseteq C$ (necessity). Conversely, if a reachable leaf $B_{\text{leaf}}$ is infeasible, finite deletion of worlds from $B_{\text{leaf}}$ (stopping if $|C_{\text{cur}}| = 1$) that preserves infeasibility terminates at a nonempty subset $C \subseteq B_{\text{leaf}} \subseteq B$ whose every nonempty proper subset is feasible---a minimal conflict set of $B$ (sufficiency). Moreover, because upward closure ensures that if $|C_{\text{cur}}| > 1$ and $C_{\text{cur}} \setminus \{w\}$ is infeasible then $C_{\text{cur}} \setminus \{w\}$ still contains at least one minimal conflict set, confirming initial infeasibility of $B$ ($1$ call) and iterating once over the elements of $B$ while $|C_{\text{cur}}| > 1$ performs at most $|B| + 1$ calls to the $(L, H)$ write solver and returns an inclusion-minimal conflict set.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:synthesis} (Bounded Conditional Synthesis and Canonical Regimes)}
+\label{app:proof_thm3}
+
+\begin{proof}
+We proceed by induction on the read-step bound $d \ge 0$.
+For $d = 0$, no queries may be executed, so a policy tree of depth $0$ is a single leaf plan $\pi$; by Corollary~\ref{cor:lh_search}, such a $\pi$ exists iff $(L(B), H(B))$ admits a valid write plan, in which case worst-case read cost is $0$, and $+\infty$ otherwise.
+Assume the claim holds for $d - 1 \ge 0$. For budget $d$, if $(L(B), H(B))$ already admits a valid write plan, a depth-$0$ leaf achieves read cost $0$, which is optimal since query costs are strictly positive. Otherwise any valid tree of depth $\le d$ must root at some permitted query $q$. If $|q(B)| = 1$, the single child has the identical belief set $B$ with strictly smaller budget $d - 1$, which cannot improve on rooting directly at that child's optimal subtree; hence restricting to informative queries $\mathcal{Q}_{\text{inf}}(B)$ is lossless. For any $q \in \mathcal{Q}_{\text{inf}}(B)$, every branch $v \in q(B)$ is nonempty (realizable by some $w \in B$) and must be solved within depth $d - 1$, incurring worst-case read cost $\mathsf{cost}(q) + \max_{v \in q(B)} F(\{w \in B : q(w) = v\}, d - 1)$ by the inductive hypothesis. Minimizing over $q \in \mathcal{Q}_{\text{inf}}(B)$ establishes bounded soundness, completeness, and minimax optimality.
+
+For the three regimes: (1)~When $G(a) = \emptyset$ for all $a \in \mathcal{A}$, Theorem~\ref{thm:projection} permits only Conditions~1 ($e \in L(B_{\text{leaf}})$) and~3 ($e \notin H(B_{\text{leaf}})$), forcing $H(B_{\text{leaf}}) \setminus L(B_{\text{leaf}}) = \emptyset$, i.e., $|B_{\text{leaf}}| = 1$; since binary queries split $B$ into at most $2^k$ leaves at depth $k$, worst-case depth satisfies $k \ge \lceil \log_2 |B| \rceil$ and cost satisfies $F(B, d) \ge c_{\min} \lceil \log_2 |B| \rceil$. (2)~When permitted $G$-actions with $\mathsf{extra}(a)=\emptyset$ cover $E \setminus L(B)$ within $(W_{\max}, C_W)$, Condition~2 applies to every $e \notin L(B)$, giving $F(B, 0) = 0$. (3)~When $E = E_U \sqcup E_G$ with single-item $U$ on $E_U$ and single-item $G$ on $E_G$, leaf feasibility holds iff $(H(B_{\text{leaf}}) \setminus L(B_{\text{leaf}})) \cap E_U = \emptyset$, allowing multiple worlds differing only on $E_G$ to share one leaf.
+\end{proof}
+
+\section{Reproduction Commands and Artifact Inventory}
+\label{app:reproduce}
+
+All software, schemas, manifests, captured model responses, and plotting scripts live in the standalone repository (\CodeURL). From a clean checkout with Python 3.12+:
+
+\begin{verbatim}
+python -m venv .venv
+.venv/Scripts/python -m pip install -r requirements.txt
+python -m atos check --instance examples/three-way.json --out run/
+python -m atos verify --instance examples/three-way.json --certificate run/cert.json
+python -m atos test --suite acceptance --offline
+python -m atos bench --manifest all --offline --out results/
+python -m atos reproduce --from results/ --out paper/generated/
+python paper/make_arxiv.py
+\end{verbatim}
+
+The file \texttt{paper/claims.csv} maps every theorem, table, figure, and quantitative claim in the manuscript to its exact proof label, \texttt{pytest} test identifier, or JSON field and SHA-256 digest in \texttt{results/}.

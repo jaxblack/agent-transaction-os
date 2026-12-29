@@ -1,0 +1,54 @@
+\documentclass[10pt]{article}
+\usepackage[preprint]{tmlr}
+% Switch to \usepackage{tmlr} for double-blind submission.
+
+\input{math_commands.tex}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+\input{generated/numbers.tex}
+
+\title{What Must an Agent Know Before Switching Tools?\\ Certified Recovery after Partial Batch Execution}
+
+\author{\name Jiapeng Li \email jiapengli@microsoft.com \\
+      \addr Microsoft}
+
+\newcommand{\sys}{\textsc{Atos-K0}}
+\newcommand{\CodeURL}{\url{https://github.com/jaxblack/agent-transaction-os}}
+\newcommand{\CodeCite}{~\citep{atos2026code}}
+\def\month{12}
+\def\year{2026}
+\def\openreview{\url{https://openreview.net/forum?id=XXXX}}
+
+\begin{document}
+\maketitle
+
+\input{sections/abstract.tex}
+\input{sections/intro.tex}
+\input{sections/related.tex}
+\input{sections/model.tex}
+\input{sections/characterization.tex}
+\input{sections/system.tex}
+\input{sections/evaluation.tex}
+\input{sections/limitations.tex}
+
+\bibliography{references}
+\bibliographystyle{tmlr}
+
+\appendix
+\input{sections/appendix.tex}
+
+\end{document}

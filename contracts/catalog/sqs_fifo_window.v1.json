@@ -1,0 +1,35 @@
+{
+  "schema": "atos.contract.v1",
+  "contract_id": "sqs-fifo-window-v1",
+  "version": "1.0.0",
+  "source_url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_SendMessageBatchRequestEntry.html",
+  "engine_version": "Contract simulator modeled on AWS SQS FIFO 300s per-queue MessageDeduplicationId",
+  "is_self_built_wrapper": true,
+  "observation_point": "Queue enqueue ledger (`queue_name`, `seq`, `effect_id`)",
+  "closure_mechanism": "fenced_receipt",
+  "read_consistency": "strong_snapshot",
+  "key_scope": "queue_window",
+  "retention_sec": 300,
+  "side_effects": ["queue_message_enqueued"],
+  "operations": [
+    {
+      "op_id": "send_message_same_fifo_queue_in_window",
+      "granularity": "single",
+      "protection_on_primary": "G",
+      "protection_after_switch": "G",
+      "extra_unprotected_effects": []
+    },
+    {
+      "op_id": "send_message_fallback_queue_or_expired_window",
+      "granularity": "single",
+      "protection_on_primary": "G",
+      "protection_after_switch": "U",
+      "extra_unprotected_effects": []
+    }
+  ],
+  "queries": [
+    { "query_id": "has_enqueued", "kind": "has" },
+    { "query_id": "queue_depth", "kind": "count_total" }
+  ],
+  "notes": "Strictly labeled as a local contract simulation of documented AWS SQS FIFO queue-scoped 5-minute deduplication; makes no claim about live AWS infrastructure or downstream consumer idempotency."
+}

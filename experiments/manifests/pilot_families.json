@@ -1,0 +1,7458 @@
+{
+  "manifest_id": "sealed_main_families_120",
+  "seed": 20261201,
+  "total_families": 36,
+  "families": [
+    {
+      "family_id": "fam-n4-000",
+      "n": 4,
+      "belief_style": "cardinality_slice",
+      "protected_fraction": 0.0,
+      "world_count": 4,
+      "read_cap": 1,
+      "instance": {
+        "schema": "atos.k0.v1",
+        "id": "fam-n4-000",
+        "effects": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "worlds": [
+          [
+            "E2"
+          ],
+          [
+            "E1"
+          ],
+          [
+            "E3"
+          ],
+          [
+            "E4"
+          ]
+        ],
+        "closed": true,
+        "queries": [
+          {
+            "id": "q_has_E1",
+            "has": "E1",
+            "cost": 1.0,
+            "exposes": [
+              "E1"
+            ]
+          },
+          {
+            "id": "q_has_E2",
+            "has": "E2",
+            "cost": 1.0,
+            "exposes": [
+              "E2"
+            ]
+          },
+          {
+            "id": "q_has_E3",
+            "has": "E3",
+            "cost": 1.0,
+            "exposes": [
+              "E3"
+            ]
+          },
+          {
+            "id": "q_has_E4",
+            "has": "E4",
+            "cost": 1.0,
+            "exposes": [
+              "E4"
+            ]
+          },
+          {
+            "id": "q_grp_left",
+            "count_of": [
+              "E1",
+              "E2"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          },
+          {
+            "id": "q_grp_right",
+            "count_of": [
+              "E3",
+              "E4"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          }
+        ],
+        "actions": [
+          {
+            "id": "act_u_E1",
+            "U": [
+              "E1"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E2",
+            "U": [
+              "E2"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E3",
+            "U": [
+              "E3"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E4",
+            "U": [
+              "E4"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_comp_0",
+            "U": [
+              "E3"
+            ],
+            "G": [
+              "E1"
+            ],
+            "cost": 1.0
+          }
+        ],
+        "limits": {
+          "reads": 1,
+          "writes": 4
+        }
+      }
+    },
+    {
+      "family_id": "fam-n4-001",
+      "n": 4,
+      "belief_style": "sparse_subset",
+      "protected_fraction": 0.5,
+      "world_count": 13,
+      "read_cap": 1,
+      "instance": {
+        "schema": "atos.k0.v1",
+        "id": "fam-n4-001",
+        "effects": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "worlds": [
+          [
+            "E1",
+            "E2"
+          ],
+          [
+            "E3"
+          ],
+          [
+            "E3",
+            "E4"
+          ],
+          [
+            "E2"
+          ],
+          [
+            "E4"
+          ],
+          [
+            "E1",
+            "E4"
+          ],
+          [
+            "E1",
+            "E2",
+            "E4"
+          ],
+          [
+            "E1",
+            "E3"
+          ],
+          [
+            "E2",
+            "E3",
+            "E4"
+          ],
+          [
+            "E1",
+            "E2",
+            "E3",
+            "E4"
+          ],
+          [
+            "E2",
+            "E3"
+          ],
+          [
+            "E1",
+            "E2",
+            "E3"
+          ],
+          []
+        ],
+        "closed": true,
+        "queries": [
+          {
+            "id": "q_has_E1",
+            "has": "E1",
+            "cost": 1.0,
+            "exposes": [
+              "E1"
+            ]
+          },
+          {
+            "id": "q_has_E2",
+            "has": "E2",
+            "cost": 1.0,
+            "exposes": [
+              "E2"
+            ]
+          },
+          {
+            "id": "q_has_E3",
+            "has": "E3",
+            "cost": 1.0,
+            "exposes": [
+              "E3"
+            ]
+          },
+          {
+            "id": "q_has_E4",
+            "has": "E4",
+            "cost": 1.0,
+            "exposes": [
+              "E4"
+            ]
+          },
+          {
+            "id": "q_grp_left",
+            "count_of": [
+              "E1",
+              "E2"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          },
+          {
+            "id": "q_grp_right",
+            "count_of": [
+              "E3",
+              "E4"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          }
+        ],
+        "actions": [
+          {
+            "id": "act_g_E1",
+            "U": [],
+            "G": [
+              "E1"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E2",
+            "U": [
+              "E2"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E3",
+            "U": [
+              "E3"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E4",
+            "U": [],
+            "G": [
+              "E4"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_comp_0",
+            "U": [
+              "E2"
+            ],
+            "G": [
+              "E4",
+              "E1"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_comp_1",
+            "U": [
+              "E3"
+            ],
+            "G": [
+              "E1",
+              "E2"
+            ],
+            "cost": 1.0
+          }
+        ],
+        "limits": {
+          "reads": 1,
+          "writes": 4
+        }
+      }
+    },
+    {
+      "family_id": "fam-n4-002",
+      "n": 4,
+      "belief_style": "sparse_subset",
+      "protected_fraction": 0.75,
+      "world_count": 9,
+      "read_cap": 3,
+      "instance": {
+        "schema": "atos.k0.v1",
+        "id": "fam-n4-002",
+        "effects": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "worlds": [
+          [
+            "E2",
+            "E4"
+          ],
+          [
+            "E1",
+            "E2",
+            "E3",
+            "E4"
+          ],
+          [
+            "E2",
+            "E3",
+            "E4"
+          ],
+          [
+            "E2",
+            "E3"
+          ],
+          [
+            "E2"
+          ],
+          [
+            "E1",
+            "E2"
+          ],
+          [
+            "E4"
+          ],
+          [
+            "E1",
+            "E2",
+            "E4"
+          ],
+          [
+            "E3"
+          ]
+        ],
+        "closed": true,
+        "queries": [
+          {
+            "id": "q_has_E1",
+            "has": "E1",
+            "cost": 1.0,
+            "exposes": [
+              "E1"
+            ]
+          },
+          {
+            "id": "q_has_E2",
+            "has": "E2",
+            "cost": 1.0,
+            "exposes": [
+              "E2"
+            ]
+          },
+          {
+            "id": "q_has_E3",
+            "has": "E3",
+            "cost": 1.0,
+            "exposes": [
+              "E3"
+            ]
+          },
+          {
+            "id": "q_has_E4",
+            "has": "E4",
+            "cost": 1.0,
+            "exposes": [
+              "E4"
+            ]
+          },
+          {
+            "id": "q_grp_left",
+            "count_of": [
+              "E1",
+              "E2"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          },
+          {
+            "id": "q_grp_right",
+            "count_of": [
+              "E3",
+              "E4"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          }
+        ],
+        "actions": [
+          {
+            "id": "act_g_E1",
+            "U": [],
+            "G": [
+              "E1"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E2",
+            "U": [
+              "E2"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E3",
+            "U": [],
+            "G": [
+              "E3"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E4",
+            "U": [],
+            "G": [
+              "E4"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_comp_0",
+            "U": [
+              "E1"
+            ],
+            "G": [
+              "E4",
+              "E2"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_comp_1",
+            "U": [
+              "E1"
+            ],
+            "G": [
+              "E3"
+            ],
+            "cost": 1.0
+          }
+        ],
+        "limits": {
+          "reads": 3,
+          "writes": 4
+        }
+      }
+    },
+    {
+      "family_id": "fam-n4-003",
+      "n": 4,
+      "belief_style": "sparse_subset",
+      "protected_fraction": 0.75,
+      "world_count": 12,
+      "read_cap": 3,
+      "instance": {
+        "schema": "atos.k0.v1",
+        "id": "fam-n4-003",
+        "effects": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "worlds": [
+          [
+            "E2",
+            "E4"
+          ],
+          [
+            "E4"
+          ],
+          [
+            "E1",
+            "E2"
+          ],
+          [
+            "E1",
+            "E3"
+          ],
+          [
+            "E1"
+          ],
+          [
+            "E3",
+            "E4"
+          ],
+          [
+            "E1",
+            "E2",
+            "E3"
+          ],
+          [
+            "E1",
+            "E2",
+            "E4"
+          ],
+          [
+            "E1",
+            "E4"
+          ],
+          [
+            "E2",
+            "E3",
+            "E4"
+          ],
+          [
+            "E2"
+          ],
+          [
+            "E3"
+          ]
+        ],
+        "closed": true,
+        "queries": [
+          {
+            "id": "q_has_E1",
+            "has": "E1",
+            "cost": 1.0,
+            "exposes": [
+              "E1"
+            ]
+          },
+          {
+            "id": "q_has_E2",
+            "has": "E2",
+            "cost": 1.0,
+            "exposes": [
+              "E2"
+            ]
+          },
+          {
+            "id": "q_has_E3",
+            "has": "E3",
+            "cost": 1.0,
+            "exposes": [
+              "E3"
+            ]
+          },
+          {
+            "id": "q_has_E4",
+            "has": "E4",
+            "cost": 1.0,
+            "exposes": [
+              "E4"
+            ]
+          },
+          {
+            "id": "q_grp_left",
+            "count_of": [
+              "E1",
+              "E2"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          },
+          {
+            "id": "q_grp_right",
+            "count_of": [
+              "E3",
+              "E4"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          },
+          {
+            "id": "q_snap_all",
+            "snapshot_of": [
+              "E1",
+              "E2",
+              "E3",
+              "E4"
+            ],
+            "cost": 1.5,
+            "exposes": [
+              "E1",
+              "E2",
+              "E3",
+              "E4"
+            ]
+          }
+        ],
+        "actions": [
+          {
+            "id": "act_u_E1",
+            "U": [
+              "E1"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E2",
+            "U": [],
+            "G": [
+              "E2"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E3",
+            "U": [],
+            "G": [
+              "E3"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E4",
+            "U": [],
+            "G": [
+              "E4"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_comp_0",
+            "U": [
+              "E1"
+            ],
+            "G": [
+              "E4",
+              "E3"
+            ],
+            "cost": 1.0
+          }
+        ],
+        "limits": {
+          "reads": 3,
+          "writes": 4
+        }
+      }
+    },
+    {
+      "family_id": "fam-n4-004",
+      "n": 4,
+      "belief_style": "cardinality_slice",
+      "protected_fraction": 0.75,
+      "world_count": 5,
+      "read_cap": 2,
+      "instance": {
+        "schema": "atos.k0.v1",
+        "id": "fam-n4-004",
+        "effects": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "worlds": [
+          [
+            "E3",
+            "E4"
+          ],
+          [
+            "E2",
+            "E4"
+          ],
+          [
+            "E1",
+            "E2"
+          ],
+          [
+            "E1",
+            "E3"
+          ],
+          [
+            "E1",
+            "E4"
+          ]
+        ],
+        "closed": true,
+        "queries": [
+          {
+            "id": "q_has_E1",
+            "has": "E1",
+            "cost": 1.0,
+            "exposes": [
+              "E1"
+            ]
+          },
+          {
+            "id": "q_has_E2",
+            "has": "E2",
+            "cost": 1.0,
+            "exposes": [
+              "E2"
+            ]
+          },
+          {
+            "id": "q_has_E3",
+            "has": "E3",
+            "cost": 1.0,
+            "exposes": [
+              "E3"
+            ]
+          },
+          {
+            "id": "q_has_E4",
+            "has": "E4",
+            "cost": 1.0,
+            "exposes": [
+              "E4"
+            ]
+          },
+          {
+            "id": "q_grp_left",
+            "count_of": [
+              "E1",
+              "E2"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          },
+          {
+            "id": "q_grp_right",
+            "count_of": [
+              "E3",
+              "E4"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          },
+          {
+            "id": "q_snap_all",
+            "snapshot_of": [
+              "E1",
+              "E2",
+              "E3",
+              "E4"
+            ],
+            "cost": 3.5,
+            "exposes": [
+              "E1",
+              "E2",
+              "E3",
+              "E4"
+            ]
+          }
+        ],
+        "actions": [
+          {
+            "id": "act_g_E1",
+            "U": [],
+            "G": [
+              "E1"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E2",
+            "U": [],
+            "G": [
+              "E2"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E3",
+            "U": [
+              "E3"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E4",
+            "U": [],
+            "G": [
+              "E4"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_comp_0",
+            "U": [
+              "E1"
+            ],
+            "G": [
+              "E4"
+            ],
+            "cost": 1.0
+          }
+        ],
+        "limits": {
+          "reads": 2,
+          "writes": 4
+        }
+      }
+    },
+    {
+      "family_id": "fam-n4-005",
+      "n": 4,
+      "belief_style": "uncertain_window",
+      "protected_fraction": 0.25,
+      "world_count": 8,
+      "read_cap": 2,
+      "instance": {
+        "schema": "atos.k0.v1",
+        "id": "fam-n4-005",
+        "effects": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "worlds": [
+          [
+            "E1",
+            "E2",
+            "E3"
+          ],
+          [
+            "E3"
+          ],
+          [
+            "E2",
+            "E3"
+          ],
+          [
+            "E1",
+            "E2"
+          ],
+          [],
+          [
+            "E1"
+          ],
+          [
+            "E1",
+            "E3"
+          ],
+          [
+            "E2"
+          ]
+        ],
+        "closed": true,
+        "queries": [
+          {
+            "id": "q_has_E1",
+            "has": "E1",
+            "cost": 1.0,
+            "exposes": [
+              "E1"
+            ]
+          },
+          {
+            "id": "q_has_E2",
+            "has": "E2",
+            "cost": 1.0,
+            "exposes": [
+              "E2"
+            ]
+          },
+          {
+            "id": "q_has_E3",
+            "has": "E3",
+            "cost": 1.0,
+            "exposes": [
+              "E3"
+            ]
+          },
+          {
+            "id": "q_has_E4",
+            "has": "E4",
+            "cost": 1.0,
+            "exposes": [
+              "E4"
+            ]
+          },
+          {
+            "id": "q_grp_left",
+            "count_of": [
+              "E1",
+              "E2"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          },
+          {
+            "id": "q_grp_right",
+            "count_of": [
+              "E3",
+              "E4"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          },
+          {
+            "id": "q_snap_all",
+            "snapshot_of": [
+              "E1",
+              "E2",
+              "E3",
+              "E4"
+            ],
+            "cost": 1.5,
+            "exposes": [
+              "E1",
+              "E2",
+              "E3",
+              "E4"
+            ]
+          }
+        ],
+        "actions": [
+          {
+            "id": "act_u_E1",
+            "U": [
+              "E1"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E2",
+            "U": [],
+            "G": [
+              "E2"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E3",
+            "U": [
+              "E3"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E4",
+            "U": [
+              "E4"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_comp_0",
+            "U": [
+              "E3"
+            ],
+            "G": [
+              "E1",
+              "E2",
+              "E4"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_comp_1",
+            "U": [
+              "E3"
+            ],
+            "G": [
+              "E1",
+              "E4"
+            ],
+            "cost": 1.0
+          }
+        ],
+        "limits": {
+          "reads": 2,
+          "writes": 4
+        }
+      }
+    },
+    {
+      "family_id": "fam-n4-006",
+      "n": 4,
+      "belief_style": "cardinality_slice",
+      "protected_fraction": 0.5,
+      "world_count": 4,
+      "read_cap": 3,
+      "instance": {
+        "schema": "atos.k0.v1",
+        "id": "fam-n4-006",
+        "effects": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "worlds": [
+          [
+            "E1",
+            "E3",
+            "E4"
+          ],
+          [
+            "E1",
+            "E2",
+            "E4"
+          ],
+          [
+            "E2",
+            "E3",
+            "E4"
+          ],
+          [
+            "E1",
+            "E2",
+            "E3"
+          ]
+        ],
+        "closed": true,
+        "queries": [
+          {
+            "id": "q_has_E1",
+            "has": "E1",
+            "cost": 1.0,
+            "exposes": [
+              "E1"
+            ]
+          },
+          {
+            "id": "q_has_E2",
+            "has": "E2",
+            "cost": 1.0,
+            "exposes": [
+              "E2"
+            ]
+          },
+          {
+            "id": "q_has_E3",
+            "has": "E3",
+            "cost": 1.0,
+            "exposes": [
+              "E3"
+            ]
+          },
+          {
+            "id": "q_has_E4",
+            "has": "E4",
+            "cost": 1.0,
+            "exposes": [
+              "E4"
+            ]
+          },
+          {
+            "id": "q_grp_left",
+            "count_of": [
+              "E1",
+              "E2"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          },
+          {
+            "id": "q_grp_right",
+            "count_of": [
+              "E3",
+              "E4"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          },
+          {
+            "id": "q_snap_all",
+            "snapshot_of": [
+              "E1",
+              "E2",
+              "E3",
+              "E4"
+            ],
+            "cost": 2.5,
+            "exposes": [
+              "E1",
+              "E2",
+              "E3",
+              "E4"
+            ]
+          }
+        ],
+        "actions": [
+          {
+            "id": "act_u_E1",
+            "U": [
+              "E1"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E2",
+            "U": [],
+            "G": [
+              "E2"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E3",
+            "U": [],
+            "G": [
+              "E3"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E4",
+            "U": [
+              "E4"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_comp_0",
+            "U": [
+              "E2"
+            ],
+            "G": [
+              "E3"
+            ],
+            "cost": 1.0
+          }
+        ],
+        "limits": {
+          "reads": 3,
+          "writes": 4
+        }
+      }
+    },
+    {
+      "family_id": "fam-n4-007",
+      "n": 4,
+      "belief_style": "uncertain_window",
+      "protected_fraction": 0.75,
+      "world_count": 7,
+      "read_cap": 3,
+      "instance": {
+        "schema": "atos.k0.v1",
+        "id": "fam-n4-007",
+        "effects": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "worlds": [
+          [
+            "E1",
+            "E3",
+            "E4"
+          ],
+          [
+            "E1",
+            "E4"
+          ],
+          [
+            "E1",
+            "E3"
+          ],
+          [
+            "E1",
+            "E2",
+            "E3"
+          ],
+          [
+            "E1",
+            "E2",
+            "E3",
+            "E4"
+          ],
+          [
+            "E1",
+            "E2",
+            "E4"
+          ],
+          [
+            "E1",
+            "E2"
+          ]
+        ],
+        "closed": true,
+        "queries": [
+          {
+            "id": "q_has_E1",
+            "has": "E1",
+            "cost": 1.0,
+            "exposes": [
+              "E1"
+            ]
+          },
+          {
+            "id": "q_has_E2",
+            "has": "E2",
+            "cost": 1.0,
+            "exposes": [
+              "E2"
+            ]
+          },
+          {
+            "id": "q_has_E3",
+            "has": "E3",
+            "cost": 1.0,
+            "exposes": [
+              "E3"
+            ]
+          },
+          {
+            "id": "q_has_E4",
+            "has": "E4",
+            "cost": 1.0,
+            "exposes": [
+              "E4"
+            ]
+          },
+          {
+            "id": "q_grp_left",
+            "count_of": [
+              "E1",
+              "E2"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          },
+          {
+            "id": "q_grp_right",
+            "count_of": [
+              "E3",
+              "E4"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          },
+          {
+            "id": "q_snap_all",
+            "snapshot_of": [
+              "E1",
+              "E2",
+              "E3",
+              "E4"
+            ],
+            "cost": 2.5,
+            "exposes": [
+              "E1",
+              "E2",
+              "E3",
+              "E4"
+            ]
+          }
+        ],
+        "actions": [
+          {
+            "id": "act_g_E1",
+            "U": [],
+            "G": [
+              "E1"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E2",
+            "U": [
+              "E2"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E3",
+            "U": [],
+            "G": [
+              "E3"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E4",
+            "U": [],
+            "G": [
+              "E4"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_comp_0",
+            "U": [
+              "E1"
+            ],
+            "G": [
+              "E3"
+            ],
+            "cost": 1.0
+          }
+        ],
+        "limits": {
+          "reads": 3,
+          "writes": 4
+        }
+      }
+    },
+    {
+      "family_id": "fam-n4-008",
+      "n": 4,
+      "belief_style": "sparse_subset",
+      "protected_fraction": 0.75,
+      "world_count": 7,
+      "read_cap": 2,
+      "instance": {
+        "schema": "atos.k0.v1",
+        "id": "fam-n4-008",
+        "effects": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "worlds": [
+          [
+            "E1",
+            "E2"
+          ],
+          [
+            "E4"
+          ],
+          [
+            "E2"
+          ],
+          [
+            "E2",
+            "E3",
+            "E4"
+          ],
+          [
+            "E2",
+            "E3"
+          ],
+          [
+            "E1",
+            "E2",
+            "E3"
+          ],
+          [
+            "E1",
+            "E3"
+          ]
+        ],
+        "closed": true,
+        "queries": [
+          {
+            "id": "q_has_E1",
+            "has": "E1",
+            "cost": 1.0,
+            "exposes": [
+              "E1"
+            ]
+          },
+          {
+            "id": "q_has_E2",
+            "has": "E2",
+            "cost": 1.0,
+            "exposes": [
+              "E2"
+            ]
+          },
+          {
+            "id": "q_has_E3",
+            "has": "E3",
+            "cost": 1.0,
+            "exposes": [
+              "E3"
+            ]
+          },
+          {
+            "id": "q_has_E4",
+            "has": "E4",
+            "cost": 1.0,
+            "exposes": [
+              "E4"
+            ]
+          },
+          {
+            "id": "q_grp_left",
+            "count_of": [
+              "E1",
+              "E2"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          },
+          {
+            "id": "q_grp_right",
+            "count_of": [
+              "E3",
+              "E4"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          }
+        ],
+        "actions": [
+          {
+            "id": "act_g_E1",
+            "U": [],
+            "G": [
+              "E1"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E2",
+            "U": [],
+            "G": [
+              "E2"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E3",
+            "U": [
+              "E3"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E4",
+            "U": [],
+            "G": [
+              "E4"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_comp_0",
+            "U": [
+              "E1"
+            ],
+            "G": [
+              "E4"
+            ],
+            "cost": 1.0
+          }
+        ],
+        "limits": {
+          "reads": 2,
+          "writes": 4
+        }
+      }
+    },
+    {
+      "family_id": "fam-n4-009",
+      "n": 4,
+      "belief_style": "uncertain_window",
+      "protected_fraction": 0.25,
+      "world_count": 4,
+      "read_cap": 1,
+      "instance": {
+        "schema": "atos.k0.v1",
+        "id": "fam-n4-009",
+        "effects": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "worlds": [
+          [
+            "E1",
+            "E2",
+            "E3",
+            "E4"
+          ],
+          [
+            "E1",
+            "E2",
+            "E4"
+          ],
+          [
+            "E1",
+            "E2"
+          ],
+          [
+            "E1",
+            "E2",
+            "E3"
+          ]
+        ],
+        "closed": true,
+        "queries": [
+          {
+            "id": "q_has_E1",
+            "has": "E1",
+            "cost": 1.0,
+            "exposes": [
+              "E1"
+            ]
+          },
+          {
+            "id": "q_has_E2",
+            "has": "E2",
+            "cost": 1.0,
+            "exposes": [
+              "E2"
+            ]
+          },
+          {
+            "id": "q_has_E3",
+            "has": "E3",
+            "cost": 1.0,
+            "exposes": [
+              "E3"
+            ]
+          },
+          {
+            "id": "q_has_E4",
+            "has": "E4",
+            "cost": 1.0,
+            "exposes": [
+              "E4"
+            ]
+          },
+          {
+            "id": "q_grp_left",
+            "count_of": [
+              "E1",
+              "E2"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          },
+          {
+            "id": "q_grp_right",
+            "count_of": [
+              "E3",
+              "E4"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          },
+          {
+            "id": "q_snap_all",
+            "snapshot_of": [
+              "E1",
+              "E2",
+              "E3",
+              "E4"
+            ],
+            "cost": 1.5,
+            "exposes": [
+              "E1",
+              "E2",
+              "E3",
+              "E4"
+            ]
+          }
+        ],
+        "actions": [
+          {
+            "id": "act_u_E1",
+            "U": [
+              "E1"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E2",
+            "U": [
+              "E2"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E3",
+            "U": [],
+            "G": [
+              "E3"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E4",
+            "U": [
+              "E4"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_comp_0",
+            "U": [
+              "E3"
+            ],
+            "G": [
+              "E4",
+              "E1"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_comp_1",
+            "U": [
+              "E3"
+            ],
+            "G": [
+              "E4"
+            ],
+            "cost": 1.0
+          }
+        ],
+        "limits": {
+          "reads": 1,
+          "writes": 4
+        }
+      }
+    },
+    {
+      "family_id": "fam-n4-010",
+      "n": 4,
+      "belief_style": "cardinality_slice",
+      "protected_fraction": 0.0,
+      "world_count": 6,
+      "read_cap": 1,
+      "instance": {
+        "schema": "atos.k0.v1",
+        "id": "fam-n4-010",
+        "effects": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "worlds": [
+          [
+            "E1",
+            "E2"
+          ],
+          [
+            "E1",
+            "E3"
+          ],
+          [
+            "E1",
+            "E4"
+          ],
+          [
+            "E2",
+            "E4"
+          ],
+          [
+            "E3",
+            "E4"
+          ],
+          [
+            "E2",
+            "E3"
+          ]
+        ],
+        "closed": true,
+        "queries": [
+          {
+            "id": "q_has_E1",
+            "has": "E1",
+            "cost": 1.0,
+            "exposes": [
+              "E1"
+            ]
+          },
+          {
+            "id": "q_has_E2",
+            "has": "E2",
+            "cost": 1.0,
+            "exposes": [
+              "E2"
+            ]
+          },
+          {
+            "id": "q_has_E3",
+            "has": "E3",
+            "cost": 1.0,
+            "exposes": [
+              "E3"
+            ]
+          },
+          {
+            "id": "q_has_E4",
+            "has": "E4",
+            "cost": 1.0,
+            "exposes": [
+              "E4"
+            ]
+          },
+          {
+            "id": "q_grp_left",
+            "count_of": [
+              "E1",
+              "E2"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          },
+          {
+            "id": "q_grp_right",
+            "count_of": [
+              "E3",
+              "E4"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          },
+          {
+            "id": "q_snap_all",
+            "snapshot_of": [
+              "E1",
+              "E2",
+              "E3",
+              "E4"
+            ],
+            "cost": 1.5,
+            "exposes": [
+              "E1",
+              "E2",
+              "E3",
+              "E4"
+            ]
+          }
+        ],
+        "actions": [
+          {
+            "id": "act_u_E1",
+            "U": [
+              "E1"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E2",
+            "U": [
+              "E2"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E3",
+            "U": [
+              "E3"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E4",
+            "U": [
+              "E4"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_comp_0",
+            "U": [
+              "E3"
+            ],
+            "G": [
+              "E1",
+              "E2",
+              "E4"
+            ],
+            "cost": 1.0
+          }
+        ],
+        "limits": {
+          "reads": 1,
+          "writes": 4
+        }
+      }
+    },
+    {
+      "family_id": "fam-n4-011",
+      "n": 4,
+      "belief_style": "cardinality_slice",
+      "protected_fraction": 0.25,
+      "world_count": 4,
+      "read_cap": 1,
+      "instance": {
+        "schema": "atos.k0.v1",
+        "id": "fam-n4-011",
+        "effects": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "worlds": [
+          [
+            "E3"
+          ],
+          [
+            "E1"
+          ],
+          [
+            "E4"
+          ],
+          [
+            "E2"
+          ]
+        ],
+        "closed": true,
+        "queries": [
+          {
+            "id": "q_has_E1",
+            "has": "E1",
+            "cost": 1.0,
+            "exposes": [
+              "E1"
+            ]
+          },
+          {
+            "id": "q_has_E2",
+            "has": "E2",
+            "cost": 1.0,
+            "exposes": [
+              "E2"
+            ]
+          },
+          {
+            "id": "q_has_E3",
+            "has": "E3",
+            "cost": 1.0,
+            "exposes": [
+              "E3"
+            ]
+          },
+          {
+            "id": "q_has_E4",
+            "has": "E4",
+            "cost": 1.0,
+            "exposes": [
+              "E4"
+            ]
+          },
+          {
+            "id": "q_grp_left",
+            "count_of": [
+              "E1",
+              "E2"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          },
+          {
+            "id": "q_grp_right",
+            "count_of": [
+              "E3",
+              "E4"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          }
+        ],
+        "actions": [
+          {
+            "id": "act_u_E1",
+            "U": [
+              "E1"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E2",
+            "U": [
+              "E2"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E3",
+            "U": [],
+            "G": [
+              "E3"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E4",
+            "U": [
+              "E4"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_comp_0",
+            "U": [
+              "E1"
+            ],
+            "G": [
+              "E2",
+              "E3",
+              "E4"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_comp_1",
+            "U": [
+              "E3"
+            ],
+            "G": [
+              "E2"
+            ],
+            "cost": 1.0
+          }
+        ],
+        "limits": {
+          "reads": 1,
+          "writes": 4
+        }
+      }
+    },
+    {
+      "family_id": "fam-n6-000",
+      "n": 6,
+      "belief_style": "sparse_subset",
+      "protected_fraction": 0.25,
+      "world_count": 6,
+      "read_cap": 4,
+      "instance": {
+        "schema": "atos.k0.v1",
+        "id": "fam-n6-000",
+        "effects": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "worlds": [
+          [
+            "E2",
+            "E6"
+          ],
+          [
+            "E4"
+          ],
+          [
+            "E1",
+            "E2",
+            "E4",
+            "E6"
+          ],
+          [
+            "E1",
+            "E3"
+          ],
+          [
+            "E3",
+            "E4"
+          ],
+          [
+            "E2",
+            "E3",
+            "E4"
+          ]
+        ],
+        "closed": true,
+        "queries": [
+          {
+            "id": "q_has_E1",
+            "has": "E1",
+            "cost": 1.0,
+            "exposes": [
+              "E1"
+            ]
+          },
+          {
+            "id": "q_has_E2",
+            "has": "E2",
+            "cost": 1.0,
+            "exposes": [
+              "E2"
+            ]
+          },
+          {
+            "id": "q_has_E3",
+            "has": "E3",
+            "cost": 1.0,
+            "exposes": [
+              "E3"
+            ]
+          },
+          {
+            "id": "q_has_E4",
+            "has": "E4",
+            "cost": 1.0,
+            "exposes": [
+              "E4"
+            ]
+          },
+          {
+            "id": "q_has_E5",
+            "has": "E5",
+            "cost": 1.0,
+            "exposes": [
+              "E5"
+            ]
+          },
+          {
+            "id": "q_has_E6",
+            "has": "E6",
+            "cost": 1.0,
+            "exposes": [
+              "E6"
+            ]
+          },
+          {
+            "id": "q_grp_left",
+            "count_of": [
+              "E1",
+              "E2",
+              "E3"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          },
+          {
+            "id": "q_grp_right",
+            "count_of": [
+              "E4",
+              "E5",
+              "E6"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          }
+        ],
+        "actions": [
+          {
+            "id": "act_u_E1",
+            "U": [
+              "E1"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E2",
+            "U": [
+              "E2"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E3",
+            "U": [
+              "E3"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E4",
+            "U": [
+              "E4"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E5",
+            "U": [],
+            "G": [
+              "E5"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E6",
+            "U": [],
+            "G": [
+              "E6"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_comp_0",
+            "U": [
+              "E3"
+            ],
+            "G": [
+              "E1",
+              "E4"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_comp_1",
+            "U": [
+              "E6"
+            ],
+            "G": [
+              "E4",
+              "E3",
+              "E5"
+            ],
+            "cost": 1.0
+          }
+        ],
+        "limits": {
+          "reads": 4,
+          "writes": 6
+        }
+      }
+    },
+    {
+      "family_id": "fam-n6-001",
+      "n": 6,
+      "belief_style": "uncertain_window",
+      "protected_fraction": 0.25,
+      "world_count": 4,
+      "read_cap": 2,
+      "instance": {
+        "schema": "atos.k0.v1",
+        "id": "fam-n6-001",
+        "effects": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "worlds": [
+          [
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "E5"
+          ],
+          [
+            "E1",
+            "E2",
+            "E3",
+            "E4"
+          ],
+          [
+            "E1",
+            "E2",
+            "E3",
+            "E5"
+          ],
+          [
+            "E1",
+            "E2",
+            "E3"
+          ]
+        ],
+        "closed": true,
+        "queries": [
+          {
+            "id": "q_has_E1",
+            "has": "E1",
+            "cost": 1.0,
+            "exposes": [
+              "E1"
+            ]
+          },
+          {
+            "id": "q_has_E2",
+            "has": "E2",
+            "cost": 1.0,
+            "exposes": [
+              "E2"
+            ]
+          },
+          {
+            "id": "q_has_E3",
+            "has": "E3",
+            "cost": 1.0,
+            "exposes": [
+              "E3"
+            ]
+          },
+          {
+            "id": "q_has_E4",
+            "has": "E4",
+            "cost": 1.0,
+            "exposes": [
+              "E4"
+            ]
+          },
+          {
+            "id": "q_has_E5",
+            "has": "E5",
+            "cost": 1.0,
+            "exposes": [
+              "E5"
+            ]
+          },
+          {
+            "id": "q_has_E6",
+            "has": "E6",
+            "cost": 1.0,
+            "exposes": [
+              "E6"
+            ]
+          },
+          {
+            "id": "q_grp_left",
+            "count_of": [
+              "E1",
+              "E2",
+              "E3"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          },
+          {
+            "id": "q_grp_right",
+            "count_of": [
+              "E4",
+              "E5",
+              "E6"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          }
+        ],
+        "actions": [
+          {
+            "id": "act_g_E1",
+            "U": [],
+            "G": [
+              "E1"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E2",
+            "U": [
+              "E2"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E3",
+            "U": [
+              "E3"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E4",
+            "U": [
+              "E4"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E5",
+            "U": [
+              "E5"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E6",
+            "U": [],
+            "G": [
+              "E6"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_comp_0",
+            "U": [
+              "E5"
+            ],
+            "G": [
+              "E3"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_comp_1",
+            "U": [
+              "E6"
+            ],
+            "G": [
+              "E3"
+            ],
+            "cost": 1.0
+          }
+        ],
+        "limits": {
+          "reads": 2,
+          "writes": 6
+        }
+      }
+    },
+    {
+      "family_id": "fam-n6-002",
+      "n": 6,
+      "belief_style": "sparse_subset",
+      "protected_fraction": 0.5,
+      "world_count": 11,
+      "read_cap": 2,
+      "instance": {
+        "schema": "atos.k0.v1",
+        "id": "fam-n6-002",
+        "effects": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "worlds": [
+          [
+            "E2",
+            "E4",
+            "E6"
+          ],
+          [
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "E6"
+          ],
+          [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          [
+            "E1",
+            "E2",
+            "E3"
+          ],
+          [
+            "E1",
+            "E4",
+            "E5"
+          ],
+          [
+            "E2",
+            "E3",
+            "E4",
+            "E5"
+          ],
+          [
+            "E1",
+            "E2",
+            "E4"
+          ],
+          [
+            "E3",
+            "E4",
+            "E5",
+            "E6"
+          ],
+          [
+            "E3",
+            "E4"
+          ],
+          [
+            "E2",
+            "E3",
+            "E4",
+            "E5",
+            "E6"
+          ],
+          [
+            "E1"
+          ]
+        ],
+        "closed": true,
+        "queries": [
+          {
+            "id": "q_has_E1",
+            "has": "E1",
+            "cost": 1.0,
+            "exposes": [
+              "E1"
+            ]
+          },
+          {
+            "id": "q_has_E2",
+            "has": "E2",
+            "cost": 1.0,
+            "exposes": [
+              "E2"
+            ]
+          },
+          {
+            "id": "q_has_E3",
+            "has": "E3",
+            "cost": 1.0,
+            "exposes": [
+              "E3"
+            ]
+          },
+          {
+            "id": "q_has_E4",
+            "has": "E4",
+            "cost": 1.0,
+            "exposes": [
+              "E4"
+            ]
+          },
+          {
+            "id": "q_has_E5",
+            "has": "E5",
+            "cost": 1.0,
+            "exposes": [
+              "E5"
+            ]
+          },
+          {
+            "id": "q_has_E6",
+            "has": "E6",
+            "cost": 1.0,
+            "exposes": [
+              "E6"
+            ]
+          },
+          {
+            "id": "q_grp_left",
+            "count_of": [
+              "E1",
+              "E2",
+              "E3"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          },
+          {
+            "id": "q_grp_right",
+            "count_of": [
+              "E4",
+              "E5",
+              "E6"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          }
+        ],
+        "actions": [
+          {
+            "id": "act_g_E1",
+            "U": [],
+            "G": [
+              "E1"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E2",
+            "U": [
+              "E2"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E3",
+            "U": [],
+            "G": [
+              "E3"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E4",
+            "U": [
+              "E4"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E5",
+            "U": [
+              "E5"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E6",
+            "U": [],
+            "G": [
+              "E6"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_comp_0",
+            "U": [
+              "E4"
+            ],
+            "G": [
+              "E6",
+              "E2",
+              "E3"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_comp_1",
+            "U": [
+              "E5"
+            ],
+            "G": [
+              "E2",
+              "E6",
+              "E1"
+            ],
+            "cost": 1.0
+          }
+        ],
+        "limits": {
+          "reads": 2,
+          "writes": 6
+        }
+      }
+    },
+    {
+      "family_id": "fam-n6-003",
+      "n": 6,
+      "belief_style": "uncertain_window",
+      "protected_fraction": 0.0,
+      "world_count": 6,
+      "read_cap": 2,
+      "instance": {
+        "schema": "atos.k0.v1",
+        "id": "fam-n6-003",
+        "effects": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "worlds": [
+          [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          [
+            "E1",
+            "E2",
+            "E3",
+            "E5",
+            "E6"
+          ],
+          [
+            "E1",
+            "E2",
+            "E3",
+            "E6"
+          ],
+          [
+            "E1",
+            "E2",
+            "E4",
+            "E6"
+          ],
+          [
+            "E1",
+            "E2",
+            "E4"
+          ],
+          [
+            "E1",
+            "E2",
+            "E3",
+            "E5"
+          ]
+        ],
+        "closed": true,
+        "queries": [
+          {
+            "id": "q_has_E1",
+            "has": "E1",
+            "cost": 1.0,
+            "exposes": [
+              "E1"
+            ]
+          },
+          {
+            "id": "q_has_E2",
+            "has": "E2",
+            "cost": 1.0,
+            "exposes": [
+              "E2"
+            ]
+          },
+          {
+            "id": "q_has_E3",
+            "has": "E3",
+            "cost": 1.0,
+            "exposes": [
+              "E3"
+            ]
+          },
+          {
+            "id": "q_has_E4",
+            "has": "E4",
+            "cost": 1.0,
+            "exposes": [
+              "E4"
+            ]
+          },
+          {
+            "id": "q_has_E5",
+            "has": "E5",
+            "cost": 1.0,
+            "exposes": [
+              "E5"
+            ]
+          },
+          {
+            "id": "q_has_E6",
+            "has": "E6",
+            "cost": 1.0,
+            "exposes": [
+              "E6"
+            ]
+          },
+          {
+            "id": "q_grp_left",
+            "count_of": [
+              "E1",
+              "E2",
+              "E3"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          },
+          {
+            "id": "q_grp_right",
+            "count_of": [
+              "E4",
+              "E5",
+              "E6"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          }
+        ],
+        "actions": [
+          {
+            "id": "act_u_E1",
+            "U": [
+              "E1"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E2",
+            "U": [
+              "E2"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E3",
+            "U": [
+              "E3"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E4",
+            "U": [
+              "E4"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E5",
+            "U": [
+              "E5"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E6",
+            "U": [
+              "E6"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_comp_0",
+            "U": [
+              "E6"
+            ],
+            "G": [
+              "E5",
+              "E1",
+              "E3"
+            ],
+            "cost": 1.0
+          }
+        ],
+        "limits": {
+          "reads": 2,
+          "writes": 6
+        }
+      }
+    },
+    {
+      "family_id": "fam-n6-004",
+      "n": 6,
+      "belief_style": "cardinality_slice",
+      "protected_fraction": 0.0,
+      "world_count": 11,
+      "read_cap": 2,
+      "instance": {
+        "schema": "atos.k0.v1",
+        "id": "fam-n6-004",
+        "effects": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "worlds": [
+          [
+            "E2",
+            "E5"
+          ],
+          [
+            "E4",
+            "E6"
+          ],
+          [
+            "E4",
+            "E5"
+          ],
+          [
+            "E3",
+            "E5"
+          ],
+          [
+            "E1",
+            "E5"
+          ],
+          [
+            "E2",
+            "E4"
+          ],
+          [
+            "E1",
+            "E6"
+          ],
+          [
+            "E5",
+            "E6"
+          ],
+          [
+            "E1",
+            "E3"
+          ],
+          [
+            "E3",
+            "E6"
+          ],
+          [
+            "E3",
+            "E4"
+          ]
+        ],
+        "closed": true,
+        "queries": [
+          {
+            "id": "q_has_E1",
+            "has": "E1",
+            "cost": 1.0,
+            "exposes": [
+              "E1"
+            ]
+          },
+          {
+            "id": "q_has_E2",
+            "has": "E2",
+            "cost": 1.0,
+            "exposes": [
+              "E2"
+            ]
+          },
+          {
+            "id": "q_has_E3",
+            "has": "E3",
+            "cost": 1.0,
+            "exposes": [
+              "E3"
+            ]
+          },
+          {
+            "id": "q_has_E4",
+            "has": "E4",
+            "cost": 1.0,
+            "exposes": [
+              "E4"
+            ]
+          },
+          {
+            "id": "q_has_E5",
+            "has": "E5",
+            "cost": 1.0,
+            "exposes": [
+              "E5"
+            ]
+          },
+          {
+            "id": "q_has_E6",
+            "has": "E6",
+            "cost": 1.0,
+            "exposes": [
+              "E6"
+            ]
+          },
+          {
+            "id": "q_grp_left",
+            "count_of": [
+              "E1",
+              "E2",
+              "E3"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          },
+          {
+            "id": "q_grp_right",
+            "count_of": [
+              "E4",
+              "E5",
+              "E6"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          }
+        ],
+        "actions": [
+          {
+            "id": "act_u_E1",
+            "U": [
+              "E1"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E2",
+            "U": [
+              "E2"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E3",
+            "U": [
+              "E3"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E4",
+            "U": [
+              "E4"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E5",
+            "U": [
+              "E5"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E6",
+            "U": [
+              "E6"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_comp_0",
+            "U": [
+              "E1"
+            ],
+            "G": [
+              "E3",
+              "E6",
+              "E2"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_comp_1",
+            "U": [
+              "E2"
+            ],
+            "G": [
+              "E3"
+            ],
+            "cost": 1.0
+          }
+        ],
+        "limits": {
+          "reads": 2,
+          "writes": 6
+        }
+      }
+    },
+    {
+      "family_id": "fam-n6-005",
+      "n": 6,
+      "belief_style": "uncertain_window",
+      "protected_fraction": 0.75,
+      "world_count": 11,
+      "read_cap": 1,
+      "instance": {
+        "schema": "atos.k0.v1",
+        "id": "fam-n6-005",
+        "effects": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "worlds": [
+          [
+            "E1",
+            "E2",
+            "E4"
+          ],
+          [
+            "E2"
+          ],
+          [
+            "E3",
+            "E4"
+          ],
+          [
+            "E2",
+            "E3"
+          ],
+          [
+            "E1",
+            "E2",
+            "E3"
+          ],
+          [
+            "E1"
+          ],
+          [],
+          [
+            "E4"
+          ],
+          [
+            "E2",
+            "E4"
+          ],
+          [
+            "E1",
+            "E2",
+            "E3",
+            "E4"
+          ],
+          [
+            "E3"
+          ]
+        ],
+        "closed": true,
+        "queries": [
+          {
+            "id": "q_has_E1",
+            "has": "E1",
+            "cost": 1.0,
+            "exposes": [
+              "E1"
+            ]
+          },
+          {
+            "id": "q_has_E2",
+            "has": "E2",
+            "cost": 1.0,
+            "exposes": [
+              "E2"
+            ]
+          },
+          {
+            "id": "q_has_E3",
+            "has": "E3",
+            "cost": 1.0,
+            "exposes": [
+              "E3"
+            ]
+          },
+          {
+            "id": "q_has_E4",
+            "has": "E4",
+            "cost": 1.0,
+            "exposes": [
+              "E4"
+            ]
+          },
+          {
+            "id": "q_has_E5",
+            "has": "E5",
+            "cost": 1.0,
+            "exposes": [
+              "E5"
+            ]
+          },
+          {
+            "id": "q_has_E6",
+            "has": "E6",
+            "cost": 1.0,
+            "exposes": [
+              "E6"
+            ]
+          },
+          {
+            "id": "q_grp_left",
+            "count_of": [
+              "E1",
+              "E2",
+              "E3"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          },
+          {
+            "id": "q_grp_right",
+            "count_of": [
+              "E4",
+              "E5",
+              "E6"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          }
+        ],
+        "actions": [
+          {
+            "id": "act_g_E1",
+            "U": [],
+            "G": [
+              "E1"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E2",
+            "U": [
+              "E2"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E3",
+            "U": [],
+            "G": [
+              "E3"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E4",
+            "U": [
+              "E4"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E5",
+            "U": [],
+            "G": [
+              "E5"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E6",
+            "U": [],
+            "G": [
+              "E6"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_comp_0",
+            "U": [
+              "E5"
+            ],
+            "G": [
+              "E6",
+              "E1"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_comp_1",
+            "U": [
+              "E6"
+            ],
+            "G": [
+              "E2",
+              "E5"
+            ],
+            "cost": 1.0
+          }
+        ],
+        "limits": {
+          "reads": 1,
+          "writes": 6
+        }
+      }
+    },
+    {
+      "family_id": "fam-n6-006",
+      "n": 6,
+      "belief_style": "cardinality_slice",
+      "protected_fraction": 0.25,
+      "world_count": 6,
+      "read_cap": 1,
+      "instance": {
+        "schema": "atos.k0.v1",
+        "id": "fam-n6-006",
+        "effects": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "worlds": [
+          [
+            "E1",
+            "E2",
+            "E3",
+            "E5",
+            "E6"
+          ],
+          [
+            "E2",
+            "E3",
+            "E4",
+            "E5",
+            "E6"
+          ],
+          [
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "E5"
+          ],
+          [
+            "E1",
+            "E2",
+            "E4",
+            "E5",
+            "E6"
+          ],
+          [
+            "E1",
+            "E3",
+            "E4",
+            "E5",
+            "E6"
+          ],
+          [
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "E6"
+          ]
+        ],
+        "closed": true,
+        "queries": [
+          {
+            "id": "q_has_E1",
+            "has": "E1",
+            "cost": 1.0,
+            "exposes": [
+              "E1"
+            ]
+          },
+          {
+            "id": "q_has_E2",
+            "has": "E2",
+            "cost": 1.0,
+            "exposes": [
+              "E2"
+            ]
+          },
+          {
+            "id": "q_has_E3",
+            "has": "E3",
+            "cost": 1.0,
+            "exposes": [
+              "E3"
+            ]
+          },
+          {
+            "id": "q_has_E4",
+            "has": "E4",
+            "cost": 1.0,
+            "exposes": [
+              "E4"
+            ]
+          },
+          {
+            "id": "q_has_E5",
+            "has": "E5",
+            "cost": 1.0,
+            "exposes": [
+              "E5"
+            ]
+          },
+          {
+            "id": "q_has_E6",
+            "has": "E6",
+            "cost": 1.0,
+            "exposes": [
+              "E6"
+            ]
+          },
+          {
+            "id": "q_grp_left",
+            "count_of": [
+              "E1",
+              "E2",
+              "E3"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          },
+          {
+            "id": "q_grp_right",
+            "count_of": [
+              "E4",
+              "E5",
+              "E6"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          }
+        ],
+        "actions": [
+          {
+            "id": "act_u_E1",
+            "U": [
+              "E1"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E2",
+            "U": [],
+            "G": [
+              "E2"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E3",
+            "U": [
+              "E3"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E4",
+            "U": [],
+            "G": [
+              "E4"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E5",
+            "U": [
+              "E5"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E6",
+            "U": [
+              "E6"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_comp_0",
+            "U": [
+              "E6"
+            ],
+            "G": [
+              "E3",
+              "E1"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_comp_1",
+            "U": [
+              "E2"
+            ],
+            "G": [
+              "E6",
+              "E1"
+            ],
+            "cost": 1.0
+          }
+        ],
+        "limits": {
+          "reads": 1,
+          "writes": 6
+        }
+      }
+    },
+    {
+      "family_id": "fam-n6-007",
+      "n": 6,
+      "belief_style": "sparse_subset",
+      "protected_fraction": 0.5,
+      "world_count": 6,
+      "read_cap": 2,
+      "instance": {
+        "schema": "atos.k0.v1",
+        "id": "fam-n6-007",
+        "effects": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "worlds": [
+          [
+            "E5"
+          ],
+          [
+            "E1",
+            "E2",
+            "E3",
+            "E4"
+          ],
+          [
+            "E3"
+          ],
+          [
+            "E3",
+            "E4",
+            "E5",
+            "E6"
+          ],
+          [
+            "E2",
+            "E4",
+            "E5"
+          ],
+          [
+            "E1",
+            "E4",
+            "E5"
+          ]
+        ],
+        "closed": true,
+        "queries": [
+          {
+            "id": "q_has_E1",
+            "has": "E1",
+            "cost": 1.0,
+            "exposes": [
+              "E1"
+            ]
+          },
+          {
+            "id": "q_has_E2",
+            "has": "E2",
+            "cost": 1.0,
+            "exposes": [
+              "E2"
+            ]
+          },
+          {
+            "id": "q_has_E3",
+            "has": "E3",
+            "cost": 1.0,
+            "exposes": [
+              "E3"
+            ]
+          },
+          {
+            "id": "q_has_E4",
+            "has": "E4",
+            "cost": 1.0,
+            "exposes": [
+              "E4"
+            ]
+          },
+          {
+            "id": "q_has_E5",
+            "has": "E5",
+            "cost": 1.0,
+            "exposes": [
+              "E5"
+            ]
+          },
+          {
+            "id": "q_has_E6",
+            "has": "E6",
+            "cost": 1.0,
+            "exposes": [
+              "E6"
+            ]
+          },
+          {
+            "id": "q_grp_left",
+            "count_of": [
+              "E1",
+              "E2",
+              "E3"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          },
+          {
+            "id": "q_grp_right",
+            "count_of": [
+              "E4",
+              "E5",
+              "E6"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          }
+        ],
+        "actions": [
+          {
+            "id": "act_g_E1",
+            "U": [],
+            "G": [
+              "E1"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E2",
+            "U": [
+              "E2"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E3",
+            "U": [
+              "E3"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E4",
+            "U": [],
+            "G": [
+              "E4"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E5",
+            "U": [
+              "E5"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E6",
+            "U": [],
+            "G": [
+              "E6"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_comp_0",
+            "U": [
+              "E4"
+            ],
+            "G": [
+              "E5",
+              "E6",
+              "E2"
+            ],
+            "cost": 1.0
+          }
+        ],
+        "limits": {
+          "reads": 2,
+          "writes": 6
+        }
+      }
+    },
+    {
+      "family_id": "fam-n6-008",
+      "n": 6,
+      "belief_style": "sparse_subset",
+      "protected_fraction": 0.75,
+      "world_count": 5,
+      "read_cap": 4,
+      "instance": {
+        "schema": "atos.k0.v1",
+        "id": "fam-n6-008",
+        "effects": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "worlds": [
+          [
+            "E1",
+            "E5",
+            "E6"
+          ],
+          [
+            "E1",
+            "E2",
+            "E3",
+            "E4"
+          ],
+          [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          [
+            "E3",
+            "E6"
+          ],
+          [
+            "E6"
+          ]
+        ],
+        "closed": true,
+        "queries": [
+          {
+            "id": "q_has_E1",
+            "has": "E1",
+            "cost": 1.0,
+            "exposes": [
+              "E1"
+            ]
+          },
+          {
+            "id": "q_has_E2",
+            "has": "E2",
+            "cost": 1.0,
+            "exposes": [
+              "E2"
+            ]
+          },
+          {
+            "id": "q_has_E3",
+            "has": "E3",
+            "cost": 1.0,
+            "exposes": [
+              "E3"
+            ]
+          },
+          {
+            "id": "q_has_E4",
+            "has": "E4",
+            "cost": 1.0,
+            "exposes": [
+              "E4"
+            ]
+          },
+          {
+            "id": "q_has_E5",
+            "has": "E5",
+            "cost": 1.0,
+            "exposes": [
+              "E5"
+            ]
+          },
+          {
+            "id": "q_has_E6",
+            "has": "E6",
+            "cost": 1.0,
+            "exposes": [
+              "E6"
+            ]
+          },
+          {
+            "id": "q_grp_left",
+            "count_of": [
+              "E1",
+              "E2",
+              "E3"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          },
+          {
+            "id": "q_grp_right",
+            "count_of": [
+              "E4",
+              "E5",
+              "E6"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          }
+        ],
+        "actions": [
+          {
+            "id": "act_g_E1",
+            "U": [],
+            "G": [
+              "E1"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E2",
+            "U": [],
+            "G": [
+              "E2"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E3",
+            "U": [
+              "E3"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E4",
+            "U": [],
+            "G": [
+              "E4"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E5",
+            "U": [
+              "E5"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E6",
+            "U": [],
+            "G": [
+              "E6"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_comp_0",
+            "U": [
+              "E3"
+            ],
+            "G": [
+              "E2",
+              "E5",
+              "E6"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_comp_1",
+            "U": [
+              "E6"
+            ],
+            "G": [
+              "E5",
+              "E1"
+            ],
+            "cost": 1.0
+          }
+        ],
+        "limits": {
+          "reads": 4,
+          "writes": 6
+        }
+      }
+    },
+    {
+      "family_id": "fam-n6-009",
+      "n": 6,
+      "belief_style": "uncertain_window",
+      "protected_fraction": 0.0,
+      "world_count": 10,
+      "read_cap": 3,
+      "instance": {
+        "schema": "atos.k0.v1",
+        "id": "fam-n6-009",
+        "effects": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "worlds": [
+          [
+            "E1",
+            "E2",
+            "E5"
+          ],
+          [
+            "E1",
+            "E2",
+            "E4"
+          ],
+          [
+            "E1",
+            "E2"
+          ],
+          [
+            "E1",
+            "E2",
+            "E3",
+            "E4"
+          ],
+          [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          [
+            "E1",
+            "E2",
+            "E3",
+            "E5"
+          ],
+          [
+            "E1",
+            "E2",
+            "E3"
+          ],
+          [
+            "E1",
+            "E3",
+            "E4",
+            "E5"
+          ],
+          [
+            "E1",
+            "E3",
+            "E5"
+          ],
+          [
+            "E1"
+          ]
+        ],
+        "closed": true,
+        "queries": [
+          {
+            "id": "q_has_E1",
+            "has": "E1",
+            "cost": 1.0,
+            "exposes": [
+              "E1"
+            ]
+          },
+          {
+            "id": "q_has_E2",
+            "has": "E2",
+            "cost": 1.0,
+            "exposes": [
+              "E2"
+            ]
+          },
+          {
+            "id": "q_has_E3",
+            "has": "E3",
+            "cost": 1.0,
+            "exposes": [
+              "E3"
+            ]
+          },
+          {
+            "id": "q_has_E4",
+            "has": "E4",
+            "cost": 1.0,
+            "exposes": [
+              "E4"
+            ]
+          },
+          {
+            "id": "q_has_E5",
+            "has": "E5",
+            "cost": 1.0,
+            "exposes": [
+              "E5"
+            ]
+          },
+          {
+            "id": "q_has_E6",
+            "has": "E6",
+            "cost": 1.0,
+            "exposes": [
+              "E6"
+            ]
+          },
+          {
+            "id": "q_grp_left",
+            "count_of": [
+              "E1",
+              "E2",
+              "E3"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          },
+          {
+            "id": "q_grp_right",
+            "count_of": [
+              "E4",
+              "E5",
+              "E6"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          }
+        ],
+        "actions": [
+          {
+            "id": "act_u_E1",
+            "U": [
+              "E1"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E2",
+            "U": [
+              "E2"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E3",
+            "U": [
+              "E3"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E4",
+            "U": [
+              "E4"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E5",
+            "U": [
+              "E5"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E6",
+            "U": [
+              "E6"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_comp_0",
+            "U": [
+              "E6"
+            ],
+            "G": [
+              "E5",
+              "E4"
+            ],
+            "cost": 1.0
+          }
+        ],
+        "limits": {
+          "reads": 3,
+          "writes": 6
+        }
+      }
+    },
+    {
+      "family_id": "fam-n6-010",
+      "n": 6,
+      "belief_style": "cardinality_slice",
+      "protected_fraction": 0.75,
+      "world_count": 15,
+      "read_cap": 1,
+      "instance": {
+        "schema": "atos.k0.v1",
+        "id": "fam-n6-010",
+        "effects": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "worlds": [
+          [
+            "E3",
+            "E4",
+            "E5",
+            "E6"
+          ],
+          [
+            "E2",
+            "E3",
+            "E4",
+            "E5"
+          ],
+          [
+            "E1",
+            "E3",
+            "E4",
+            "E6"
+          ],
+          [
+            "E1",
+            "E3",
+            "E5",
+            "E6"
+          ],
+          [
+            "E2",
+            "E3",
+            "E5",
+            "E6"
+          ],
+          [
+            "E1",
+            "E2",
+            "E3",
+            "E6"
+          ],
+          [
+            "E2",
+            "E4",
+            "E5",
+            "E6"
+          ],
+          [
+            "E1",
+            "E2",
+            "E5",
+            "E6"
+          ],
+          [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          [
+            "E2",
+            "E3",
+            "E4",
+            "E6"
+          ],
+          [
+            "E1",
+            "E3",
+            "E4",
+            "E5"
+          ],
+          [
+            "E1",
+            "E2",
+            "E4",
+            "E6"
+          ],
+          [
+            "E1",
+            "E2",
+            "E3",
+            "E5"
+          ],
+          [
+            "E1",
+            "E2",
+            "E3",
+            "E4"
+          ],
+          [
+            "E1",
+            "E4",
+            "E5",
+            "E6"
+          ]
+        ],
+        "closed": true,
+        "queries": [
+          {
+            "id": "q_has_E1",
+            "has": "E1",
+            "cost": 1.0,
+            "exposes": [
+              "E1"
+            ]
+          },
+          {
+            "id": "q_has_E2",
+            "has": "E2",
+            "cost": 1.0,
+            "exposes": [
+              "E2"
+            ]
+          },
+          {
+            "id": "q_has_E3",
+            "has": "E3",
+            "cost": 1.0,
+            "exposes": [
+              "E3"
+            ]
+          },
+          {
+            "id": "q_has_E4",
+            "has": "E4",
+            "cost": 1.0,
+            "exposes": [
+              "E4"
+            ]
+          },
+          {
+            "id": "q_has_E5",
+            "has": "E5",
+            "cost": 1.0,
+            "exposes": [
+              "E5"
+            ]
+          },
+          {
+            "id": "q_has_E6",
+            "has": "E6",
+            "cost": 1.0,
+            "exposes": [
+              "E6"
+            ]
+          },
+          {
+            "id": "q_grp_left",
+            "count_of": [
+              "E1",
+              "E2",
+              "E3"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          },
+          {
+            "id": "q_grp_right",
+            "count_of": [
+              "E4",
+              "E5",
+              "E6"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          }
+        ],
+        "actions": [
+          {
+            "id": "act_g_E1",
+            "U": [],
+            "G": [
+              "E1"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E2",
+            "U": [],
+            "G": [
+              "E2"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E3",
+            "U": [],
+            "G": [
+              "E3"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E4",
+            "U": [
+              "E4"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E5",
+            "U": [],
+            "G": [
+              "E5"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E6",
+            "U": [
+              "E6"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_comp_0",
+            "U": [
+              "E1"
+            ],
+            "G": [
+              "E6",
+              "E4"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_comp_1",
+            "U": [
+              "E2"
+            ],
+            "G": [
+              "E1",
+              "E3"
+            ],
+            "cost": 1.0
+          }
+        ],
+        "limits": {
+          "reads": 1,
+          "writes": 6
+        }
+      }
+    },
+    {
+      "family_id": "fam-n6-011",
+      "n": 6,
+      "belief_style": "sparse_subset",
+      "protected_fraction": 0.75,
+      "world_count": 6,
+      "read_cap": 4,
+      "instance": {
+        "schema": "atos.k0.v1",
+        "id": "fam-n6-011",
+        "effects": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "worlds": [
+          [
+            "E1",
+            "E4"
+          ],
+          [
+            "E1",
+            "E2",
+            "E6"
+          ],
+          [
+            "E2",
+            "E3",
+            "E5"
+          ],
+          [
+            "E1",
+            "E2",
+            "E4",
+            "E6"
+          ],
+          [
+            "E2",
+            "E4",
+            "E6"
+          ],
+          [
+            "E1",
+            "E4",
+            "E5",
+            "E6"
+          ]
+        ],
+        "closed": true,
+        "queries": [
+          {
+            "id": "q_has_E1",
+            "has": "E1",
+            "cost": 1.0,
+            "exposes": [
+              "E1"
+            ]
+          },
+          {
+            "id": "q_has_E2",
+            "has": "E2",
+            "cost": 1.0,
+            "exposes": [
+              "E2"
+            ]
+          },
+          {
+            "id": "q_has_E3",
+            "has": "E3",
+            "cost": 1.0,
+            "exposes": [
+              "E3"
+            ]
+          },
+          {
+            "id": "q_has_E4",
+            "has": "E4",
+            "cost": 1.0,
+            "exposes": [
+              "E4"
+            ]
+          },
+          {
+            "id": "q_has_E5",
+            "has": "E5",
+            "cost": 1.0,
+            "exposes": [
+              "E5"
+            ]
+          },
+          {
+            "id": "q_has_E6",
+            "has": "E6",
+            "cost": 1.0,
+            "exposes": [
+              "E6"
+            ]
+          },
+          {
+            "id": "q_grp_left",
+            "count_of": [
+              "E1",
+              "E2",
+              "E3"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          },
+          {
+            "id": "q_grp_right",
+            "count_of": [
+              "E4",
+              "E5",
+              "E6"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          }
+        ],
+        "actions": [
+          {
+            "id": "act_u_E1",
+            "U": [
+              "E1"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E2",
+            "U": [],
+            "G": [
+              "E2"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E3",
+            "U": [],
+            "G": [
+              "E3"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E4",
+            "U": [],
+            "G": [
+              "E4"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E5",
+            "U": [
+              "E5"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E6",
+            "U": [],
+            "G": [
+              "E6"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_comp_0",
+            "U": [
+              "E6"
+            ],
+            "G": [
+              "E5",
+              "E2"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_comp_1",
+            "U": [
+              "E6"
+            ],
+            "G": [
+              "E4",
+              "E3",
+              "E5"
+            ],
+            "cost": 1.0
+          }
+        ],
+        "limits": {
+          "reads": 4,
+          "writes": 6
+        }
+      }
+    },
+    {
+      "family_id": "fam-n8-000",
+      "n": 8,
+      "belief_style": "cardinality_slice",
+      "protected_fraction": 0.75,
+      "world_count": 8,
+      "read_cap": 3,
+      "instance": {
+        "schema": "atos.k0.v1",
+        "id": "fam-n8-000",
+        "effects": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "E7",
+          "E8"
+        ],
+        "worlds": [
+          [
+            "E2"
+          ],
+          [
+            "E8"
+          ],
+          [
+            "E6"
+          ],
+          [
+            "E7"
+          ],
+          [
+            "E5"
+          ],
+          [
+            "E3"
+          ],
+          [
+            "E4"
+          ],
+          [
+            "E1"
+          ]
+        ],
+        "closed": true,
+        "queries": [
+          {
+            "id": "q_has_E1",
+            "has": "E1",
+            "cost": 1.0,
+            "exposes": [
+              "E1"
+            ]
+          },
+          {
+            "id": "q_has_E2",
+            "has": "E2",
+            "cost": 1.0,
+            "exposes": [
+              "E2"
+            ]
+          },
+          {
+            "id": "q_has_E3",
+            "has": "E3",
+            "cost": 1.0,
+            "exposes": [
+              "E3"
+            ]
+          },
+          {
+            "id": "q_has_E4",
+            "has": "E4",
+            "cost": 1.0,
+            "exposes": [
+              "E4"
+            ]
+          },
+          {
+            "id": "q_has_E5",
+            "has": "E5",
+            "cost": 1.0,
+            "exposes": [
+              "E5"
+            ]
+          },
+          {
+            "id": "q_has_E6",
+            "has": "E6",
+            "cost": 1.0,
+            "exposes": [
+              "E6"
+            ]
+          },
+          {
+            "id": "q_has_E7",
+            "has": "E7",
+            "cost": 1.0,
+            "exposes": [
+              "E7"
+            ]
+          },
+          {
+            "id": "q_has_E8",
+            "has": "E8",
+            "cost": 1.0,
+            "exposes": [
+              "E8"
+            ]
+          },
+          {
+            "id": "q_grp_left",
+            "count_of": [
+              "E1",
+              "E2",
+              "E3",
+              "E4"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          },
+          {
+            "id": "q_grp_right",
+            "count_of": [
+              "E5",
+              "E6",
+              "E7",
+              "E8"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          },
+          {
+            "id": "q_snap_all",
+            "snapshot_of": [
+              "E1",
+              "E2",
+              "E3",
+              "E4",
+              "E5",
+              "E6",
+              "E7",
+              "E8"
+            ],
+            "cost": 3.5,
+            "exposes": [
+              "E1",
+              "E2",
+              "E3",
+              "E4",
+              "E5",
+              "E6",
+              "E7",
+              "E8"
+            ]
+          }
+        ],
+        "actions": [
+          {
+            "id": "act_g_E1",
+            "U": [],
+            "G": [
+              "E1"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E2",
+            "U": [
+              "E2"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E3",
+            "U": [],
+            "G": [
+              "E3"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E4",
+            "U": [],
+            "G": [
+              "E4"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E5",
+            "U": [],
+            "G": [
+              "E5"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E6",
+            "U": [],
+            "G": [
+              "E6"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E7",
+            "U": [
+              "E7"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E8",
+            "U": [],
+            "G": [
+              "E8"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_comp_0",
+            "U": [
+              "E1"
+            ],
+            "G": [
+              "E6"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_comp_1",
+            "U": [
+              "E3"
+            ],
+            "G": [
+              "E6"
+            ],
+            "cost": 1.0
+          }
+        ],
+        "limits": {
+          "reads": 3,
+          "writes": 8
+        }
+      }
+    },
+    {
+      "family_id": "fam-n8-001",
+      "n": 8,
+      "belief_style": "cardinality_slice",
+      "protected_fraction": 0.5,
+      "world_count": 18,
+      "read_cap": 1,
+      "instance": {
+        "schema": "atos.k0.v1",
+        "id": "fam-n8-001",
+        "effects": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "E7",
+          "E8"
+        ],
+        "worlds": [
+          [
+            "E1",
+            "E4",
+            "E6",
+            "E8"
+          ],
+          [
+            "E4",
+            "E6",
+            "E7",
+            "E8"
+          ],
+          [
+            "E2",
+            "E3",
+            "E5",
+            "E8"
+          ],
+          [
+            "E1",
+            "E2",
+            "E6",
+            "E8"
+          ],
+          [
+            "E3",
+            "E4",
+            "E5",
+            "E8"
+          ],
+          [
+            "E2",
+            "E4",
+            "E5",
+            "E7"
+          ],
+          [
+            "E1",
+            "E2",
+            "E3",
+            "E6"
+          ],
+          [
+            "E1",
+            "E2",
+            "E5",
+            "E8"
+          ],
+          [
+            "E2",
+            "E3",
+            "E4",
+            "E5"
+          ],
+          [
+            "E3",
+            "E5",
+            "E7",
+            "E8"
+          ],
+          [
+            "E1",
+            "E3",
+            "E7",
+            "E8"
+          ],
+          [
+            "E2",
+            "E3",
+            "E4",
+            "E7"
+          ],
+          [
+            "E1",
+            "E4",
+            "E5",
+            "E7"
+          ],
+          [
+            "E1",
+            "E5",
+            "E7",
+            "E8"
+          ],
+          [
+            "E1",
+            "E2",
+            "E3",
+            "E4"
+          ],
+          [
+            "E2",
+            "E4",
+            "E7",
+            "E8"
+          ],
+          [
+            "E1",
+            "E2",
+            "E5",
+            "E7"
+          ],
+          [
+            "E1",
+            "E3",
+            "E4",
+            "E6"
+          ]
+        ],
+        "closed": true,
+        "queries": [
+          {
+            "id": "q_has_E1",
+            "has": "E1",
+            "cost": 1.0,
+            "exposes": [
+              "E1"
+            ]
+          },
+          {
+            "id": "q_has_E2",
+            "has": "E2",
+            "cost": 1.0,
+            "exposes": [
+              "E2"
+            ]
+          },
+          {
+            "id": "q_has_E3",
+            "has": "E3",
+            "cost": 1.0,
+            "exposes": [
+              "E3"
+            ]
+          },
+          {
+            "id": "q_has_E4",
+            "has": "E4",
+            "cost": 1.0,
+            "exposes": [
+              "E4"
+            ]
+          },
+          {
+            "id": "q_has_E5",
+            "has": "E5",
+            "cost": 1.0,
+            "exposes": [
+              "E5"
+            ]
+          },
+          {
+            "id": "q_has_E6",
+            "has": "E6",
+            "cost": 1.0,
+            "exposes": [
+              "E6"
+            ]
+          },
+          {
+            "id": "q_has_E7",
+            "has": "E7",
+            "cost": 1.0,
+            "exposes": [
+              "E7"
+            ]
+          },
+          {
+            "id": "q_has_E8",
+            "has": "E8",
+            "cost": 1.0,
+            "exposes": [
+              "E8"
+            ]
+          },
+          {
+            "id": "q_grp_left",
+            "count_of": [
+              "E1",
+              "E2",
+              "E3",
+              "E4"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          },
+          {
+            "id": "q_grp_right",
+            "count_of": [
+              "E5",
+              "E6",
+              "E7",
+              "E8"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          },
+          {
+            "id": "q_snap_all",
+            "snapshot_of": [
+              "E1",
+              "E2",
+              "E3",
+              "E4",
+              "E5",
+              "E6",
+              "E7",
+              "E8"
+            ],
+            "cost": 3.5,
+            "exposes": [
+              "E1",
+              "E2",
+              "E3",
+              "E4",
+              "E5",
+              "E6",
+              "E7",
+              "E8"
+            ]
+          }
+        ],
+        "actions": [
+          {
+            "id": "act_u_E1",
+            "U": [
+              "E1"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E2",
+            "U": [],
+            "G": [
+              "E2"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E3",
+            "U": [
+              "E3"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E4",
+            "U": [],
+            "G": [
+              "E4"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E5",
+            "U": [
+              "E5"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E6",
+            "U": [
+              "E6"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E7",
+            "U": [],
+            "G": [
+              "E7"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E8",
+            "U": [],
+            "G": [
+              "E8"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_comp_0",
+            "U": [
+              "E2"
+            ],
+            "G": [
+              "E3"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_comp_1",
+            "U": [
+              "E1"
+            ],
+            "G": [
+              "E5"
+            ],
+            "cost": 1.0
+          }
+        ],
+        "limits": {
+          "reads": 1,
+          "writes": 8
+        }
+      }
+    },
+    {
+      "family_id": "fam-n8-002",
+      "n": 8,
+      "belief_style": "sparse_subset",
+      "protected_fraction": 0.25,
+      "world_count": 9,
+      "read_cap": 2,
+      "instance": {
+        "schema": "atos.k0.v1",
+        "id": "fam-n8-002",
+        "effects": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "E7",
+          "E8"
+        ],
+        "worlds": [
+          [
+            "E2",
+            "E3",
+            "E4",
+            "E5",
+            "E6",
+            "E8"
+          ],
+          [
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "E5",
+            "E6",
+            "E7",
+            "E8"
+          ],
+          [
+            "E1",
+            "E3",
+            "E4",
+            "E6",
+            "E8"
+          ],
+          [
+            "E4",
+            "E5",
+            "E7",
+            "E8"
+          ],
+          [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          [
+            "E4",
+            "E5",
+            "E8"
+          ],
+          [
+            "E2",
+            "E4",
+            "E5",
+            "E7"
+          ],
+          [
+            "E3",
+            "E4",
+            "E5",
+            "E8"
+          ],
+          [
+            "E3",
+            "E4",
+            "E6",
+            "E8"
+          ]
+        ],
+        "closed": true,
+        "queries": [
+          {
+            "id": "q_has_E1",
+            "has": "E1",
+            "cost": 1.0,
+            "exposes": [
+              "E1"
+            ]
+          },
+          {
+            "id": "q_has_E2",
+            "has": "E2",
+            "cost": 1.0,
+            "exposes": [
+              "E2"
+            ]
+          },
+          {
+            "id": "q_has_E3",
+            "has": "E3",
+            "cost": 1.0,
+            "exposes": [
+              "E3"
+            ]
+          },
+          {
+            "id": "q_has_E4",
+            "has": "E4",
+            "cost": 1.0,
+            "exposes": [
+              "E4"
+            ]
+          },
+          {
+            "id": "q_has_E5",
+            "has": "E5",
+            "cost": 1.0,
+            "exposes": [
+              "E5"
+            ]
+          },
+          {
+            "id": "q_has_E6",
+            "has": "E6",
+            "cost": 1.0,
+            "exposes": [
+              "E6"
+            ]
+          },
+          {
+            "id": "q_has_E7",
+            "has": "E7",
+            "cost": 1.0,
+            "exposes": [
+              "E7"
+            ]
+          },
+          {
+            "id": "q_has_E8",
+            "has": "E8",
+            "cost": 1.0,
+            "exposes": [
+              "E8"
+            ]
+          },
+          {
+            "id": "q_grp_left",
+            "count_of": [
+              "E1",
+              "E2",
+              "E3",
+              "E4"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          },
+          {
+            "id": "q_grp_right",
+            "count_of": [
+              "E5",
+              "E6",
+              "E7",
+              "E8"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          }
+        ],
+        "actions": [
+          {
+            "id": "act_u_E1",
+            "U": [
+              "E1"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E2",
+            "U": [],
+            "G": [
+              "E2"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E3",
+            "U": [
+              "E3"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E4",
+            "U": [
+              "E4"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E5",
+            "U": [
+              "E5"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E6",
+            "U": [
+              "E6"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E7",
+            "U": [
+              "E7"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E8",
+            "U": [],
+            "G": [
+              "E8"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_comp_0",
+            "U": [
+              "E8"
+            ],
+            "G": [
+              "E7",
+              "E5"
+            ],
+            "cost": 1.0
+          }
+        ],
+        "limits": {
+          "reads": 2,
+          "writes": 8
+        }
+      }
+    },
+    {
+      "family_id": "fam-n8-003",
+      "n": 8,
+      "belief_style": "sparse_subset",
+      "protected_fraction": 0.25,
+      "world_count": 12,
+      "read_cap": 1,
+      "instance": {
+        "schema": "atos.k0.v1",
+        "id": "fam-n8-003",
+        "effects": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "E7",
+          "E8"
+        ],
+        "worlds": [
+          [
+            "E3",
+            "E7"
+          ],
+          [
+            "E1",
+            "E2",
+            "E3",
+            "E6"
+          ],
+          [
+            "E1",
+            "E3",
+            "E6",
+            "E7"
+          ],
+          [
+            "E1",
+            "E3",
+            "E5",
+            "E7",
+            "E8"
+          ],
+          [
+            "E4",
+            "E6",
+            "E7",
+            "E8"
+          ],
+          [
+            "E4",
+            "E6",
+            "E7"
+          ],
+          [
+            "E5",
+            "E6",
+            "E7",
+            "E8"
+          ],
+          [
+            "E1",
+            "E5"
+          ],
+          [
+            "E3",
+            "E7",
+            "E8"
+          ],
+          [
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "E8"
+          ],
+          [
+            "E4",
+            "E5"
+          ],
+          [
+            "E1",
+            "E2",
+            "E3",
+            "E6",
+            "E7",
+            "E8"
+          ]
+        ],
+        "closed": true,
+        "queries": [
+          {
+            "id": "q_has_E1",
+            "has": "E1",
+            "cost": 1.0,
+            "exposes": [
+              "E1"
+            ]
+          },
+          {
+            "id": "q_has_E2",
+            "has": "E2",
+            "cost": 1.0,
+            "exposes": [
+              "E2"
+            ]
+          },
+          {
+            "id": "q_has_E3",
+            "has": "E3",
+            "cost": 1.0,
+            "exposes": [
+              "E3"
+            ]
+          },
+          {
+            "id": "q_has_E4",
+            "has": "E4",
+            "cost": 1.0,
+            "exposes": [
+              "E4"
+            ]
+          },
+          {
+            "id": "q_has_E5",
+            "has": "E5",
+            "cost": 1.0,
+            "exposes": [
+              "E5"
+            ]
+          },
+          {
+            "id": "q_has_E6",
+            "has": "E6",
+            "cost": 1.0,
+            "exposes": [
+              "E6"
+            ]
+          },
+          {
+            "id": "q_has_E7",
+            "has": "E7",
+            "cost": 1.0,
+            "exposes": [
+              "E7"
+            ]
+          },
+          {
+            "id": "q_has_E8",
+            "has": "E8",
+            "cost": 1.0,
+            "exposes": [
+              "E8"
+            ]
+          },
+          {
+            "id": "q_grp_left",
+            "count_of": [
+              "E1",
+              "E2",
+              "E3",
+              "E4"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          },
+          {
+            "id": "q_grp_right",
+            "count_of": [
+              "E5",
+              "E6",
+              "E7",
+              "E8"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          }
+        ],
+        "actions": [
+          {
+            "id": "act_g_E1",
+            "U": [],
+            "G": [
+              "E1"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E2",
+            "U": [
+              "E2"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E3",
+            "U": [
+              "E3"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E4",
+            "U": [
+              "E4"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E5",
+            "U": [
+              "E5"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E6",
+            "U": [
+              "E6"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E7",
+            "U": [
+              "E7"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E8",
+            "U": [],
+            "G": [
+              "E8"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_comp_0",
+            "U": [
+              "E3"
+            ],
+            "G": [
+              "E2",
+              "E4"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_comp_1",
+            "U": [
+              "E3"
+            ],
+            "G": [
+              "E6"
+            ],
+            "cost": 1.0
+          }
+        ],
+        "limits": {
+          "reads": 1,
+          "writes": 8
+        }
+      }
+    },
+    {
+      "family_id": "fam-n8-004",
+      "n": 8,
+      "belief_style": "uncertain_window",
+      "protected_fraction": 0.25,
+      "world_count": 5,
+      "read_cap": 4,
+      "instance": {
+        "schema": "atos.k0.v1",
+        "id": "fam-n8-004",
+        "effects": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "E7",
+          "E8"
+        ],
+        "worlds": [
+          [
+            "E1"
+          ],
+          [
+            "E3"
+          ],
+          [
+            "E1",
+            "E2",
+            "E3"
+          ],
+          [],
+          [
+            "E1",
+            "E2"
+          ]
+        ],
+        "closed": true,
+        "queries": [
+          {
+            "id": "q_has_E1",
+            "has": "E1",
+            "cost": 1.0,
+            "exposes": [
+              "E1"
+            ]
+          },
+          {
+            "id": "q_has_E2",
+            "has": "E2",
+            "cost": 1.0,
+            "exposes": [
+              "E2"
+            ]
+          },
+          {
+            "id": "q_has_E3",
+            "has": "E3",
+            "cost": 1.0,
+            "exposes": [
+              "E3"
+            ]
+          },
+          {
+            "id": "q_has_E4",
+            "has": "E4",
+            "cost": 1.0,
+            "exposes": [
+              "E4"
+            ]
+          },
+          {
+            "id": "q_has_E5",
+            "has": "E5",
+            "cost": 1.0,
+            "exposes": [
+              "E5"
+            ]
+          },
+          {
+            "id": "q_has_E6",
+            "has": "E6",
+            "cost": 1.0,
+            "exposes": [
+              "E6"
+            ]
+          },
+          {
+            "id": "q_has_E7",
+            "has": "E7",
+            "cost": 1.0,
+            "exposes": [
+              "E7"
+            ]
+          },
+          {
+            "id": "q_has_E8",
+            "has": "E8",
+            "cost": 1.0,
+            "exposes": [
+              "E8"
+            ]
+          },
+          {
+            "id": "q_grp_left",
+            "count_of": [
+              "E1",
+              "E2",
+              "E3",
+              "E4"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          },
+          {
+            "id": "q_grp_right",
+            "count_of": [
+              "E5",
+              "E6",
+              "E7",
+              "E8"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          }
+        ],
+        "actions": [
+          {
+            "id": "act_g_E1",
+            "U": [],
+            "G": [
+              "E1"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E2",
+            "U": [
+              "E2"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E3",
+            "U": [
+              "E3"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E4",
+            "U": [
+              "E4"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E5",
+            "U": [
+              "E5"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E6",
+            "U": [],
+            "G": [
+              "E6"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E7",
+            "U": [
+              "E7"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E8",
+            "U": [
+              "E8"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_comp_0",
+            "U": [
+              "E1"
+            ],
+            "G": [
+              "E7"
+            ],
+            "cost": 1.0
+          }
+        ],
+        "limits": {
+          "reads": 4,
+          "writes": 8
+        }
+      }
+    },
+    {
+      "family_id": "fam-n8-005",
+      "n": 8,
+      "belief_style": "uncertain_window",
+      "protected_fraction": 0.25,
+      "world_count": 4,
+      "read_cap": 3,
+      "instance": {
+        "schema": "atos.k0.v1",
+        "id": "fam-n8-005",
+        "effects": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "E7",
+          "E8"
+        ],
+        "worlds": [
+          [
+            "E1"
+          ],
+          [],
+          [
+            "E2"
+          ],
+          [
+            "E1",
+            "E2"
+          ]
+        ],
+        "closed": true,
+        "queries": [
+          {
+            "id": "q_has_E1",
+            "has": "E1",
+            "cost": 1.0,
+            "exposes": [
+              "E1"
+            ]
+          },
+          {
+            "id": "q_has_E2",
+            "has": "E2",
+            "cost": 1.0,
+            "exposes": [
+              "E2"
+            ]
+          },
+          {
+            "id": "q_has_E3",
+            "has": "E3",
+            "cost": 1.0,
+            "exposes": [
+              "E3"
+            ]
+          },
+          {
+            "id": "q_has_E4",
+            "has": "E4",
+            "cost": 1.0,
+            "exposes": [
+              "E4"
+            ]
+          },
+          {
+            "id": "q_has_E5",
+            "has": "E5",
+            "cost": 1.0,
+            "exposes": [
+              "E5"
+            ]
+          },
+          {
+            "id": "q_has_E6",
+            "has": "E6",
+            "cost": 1.0,
+            "exposes": [
+              "E6"
+            ]
+          },
+          {
+            "id": "q_has_E7",
+            "has": "E7",
+            "cost": 1.0,
+            "exposes": [
+              "E7"
+            ]
+          },
+          {
+            "id": "q_has_E8",
+            "has": "E8",
+            "cost": 1.0,
+            "exposes": [
+              "E8"
+            ]
+          },
+          {
+            "id": "q_grp_left",
+            "count_of": [
+              "E1",
+              "E2",
+              "E3",
+              "E4"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          },
+          {
+            "id": "q_grp_right",
+            "count_of": [
+              "E5",
+              "E6",
+              "E7",
+              "E8"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          }
+        ],
+        "actions": [
+          {
+            "id": "act_g_E1",
+            "U": [],
+            "G": [
+              "E1"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E2",
+            "U": [
+              "E2"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E3",
+            "U": [],
+            "G": [
+              "E3"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E4",
+            "U": [
+              "E4"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E5",
+            "U": [
+              "E5"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E6",
+            "U": [
+              "E6"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E7",
+            "U": [
+              "E7"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E8",
+            "U": [
+              "E8"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_comp_0",
+            "U": [
+              "E6"
+            ],
+            "G": [
+              "E8",
+              "E2"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_comp_1",
+            "U": [
+              "E4"
+            ],
+            "G": [
+              "E7"
+            ],
+            "cost": 1.0
+          }
+        ],
+        "limits": {
+          "reads": 3,
+          "writes": 8
+        }
+      }
+    },
+    {
+      "family_id": "fam-n8-006",
+      "n": 8,
+      "belief_style": "uncertain_window",
+      "protected_fraction": 0.75,
+      "world_count": 6,
+      "read_cap": 4,
+      "instance": {
+        "schema": "atos.k0.v1",
+        "id": "fam-n8-006",
+        "effects": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "E7",
+          "E8"
+        ],
+        "worlds": [
+          [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          [
+            "E1",
+            "E2",
+            "E3",
+            "E5",
+            "E6"
+          ],
+          [
+            "E1",
+            "E2",
+            "E3"
+          ],
+          [
+            "E1",
+            "E2"
+          ],
+          [
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "E5",
+            "E6"
+          ],
+          [
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "E5"
+          ]
+        ],
+        "closed": true,
+        "queries": [
+          {
+            "id": "q_has_E1",
+            "has": "E1",
+            "cost": 1.0,
+            "exposes": [
+              "E1"
+            ]
+          },
+          {
+            "id": "q_has_E2",
+            "has": "E2",
+            "cost": 1.0,
+            "exposes": [
+              "E2"
+            ]
+          },
+          {
+            "id": "q_has_E3",
+            "has": "E3",
+            "cost": 1.0,
+            "exposes": [
+              "E3"
+            ]
+          },
+          {
+            "id": "q_has_E4",
+            "has": "E4",
+            "cost": 1.0,
+            "exposes": [
+              "E4"
+            ]
+          },
+          {
+            "id": "q_has_E5",
+            "has": "E5",
+            "cost": 1.0,
+            "exposes": [
+              "E5"
+            ]
+          },
+          {
+            "id": "q_has_E6",
+            "has": "E6",
+            "cost": 1.0,
+            "exposes": [
+              "E6"
+            ]
+          },
+          {
+            "id": "q_has_E7",
+            "has": "E7",
+            "cost": 1.0,
+            "exposes": [
+              "E7"
+            ]
+          },
+          {
+            "id": "q_has_E8",
+            "has": "E8",
+            "cost": 1.0,
+            "exposes": [
+              "E8"
+            ]
+          },
+          {
+            "id": "q_grp_left",
+            "count_of": [
+              "E1",
+              "E2",
+              "E3",
+              "E4"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          },
+          {
+            "id": "q_grp_right",
+            "count_of": [
+              "E5",
+              "E6",
+              "E7",
+              "E8"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          },
+          {
+            "id": "q_snap_all",
+            "snapshot_of": [
+              "E1",
+              "E2",
+              "E3",
+              "E4",
+              "E5",
+              "E6",
+              "E7",
+              "E8"
+            ],
+            "cost": 1.5,
+            "exposes": [
+              "E1",
+              "E2",
+              "E3",
+              "E4",
+              "E5",
+              "E6",
+              "E7",
+              "E8"
+            ]
+          }
+        ],
+        "actions": [
+          {
+            "id": "act_g_E1",
+            "U": [],
+            "G": [
+              "E1"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E2",
+            "U": [],
+            "G": [
+              "E2"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E3",
+            "U": [],
+            "G": [
+              "E3"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E4",
+            "U": [],
+            "G": [
+              "E4"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E5",
+            "U": [],
+            "G": [
+              "E5"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E6",
+            "U": [
+              "E6"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E7",
+            "U": [],
+            "G": [
+              "E7"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E8",
+            "U": [
+              "E8"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_comp_0",
+            "U": [
+              "E5"
+            ],
+            "G": [
+              "E1",
+              "E8"
+            ],
+            "cost": 1.0
+          }
+        ],
+        "limits": {
+          "reads": 4,
+          "writes": 8
+        }
+      }
+    },
+    {
+      "family_id": "fam-n8-007",
+      "n": 8,
+      "belief_style": "cardinality_slice",
+      "protected_fraction": 0.75,
+      "world_count": 4,
+      "read_cap": 2,
+      "instance": {
+        "schema": "atos.k0.v1",
+        "id": "fam-n8-007",
+        "effects": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "E7",
+          "E8"
+        ],
+        "worlds": [
+          [
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "E5",
+            "E6",
+            "E8"
+          ],
+          [
+            "E2",
+            "E3",
+            "E4",
+            "E5",
+            "E6",
+            "E7",
+            "E8"
+          ],
+          [
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "E5",
+            "E7",
+            "E8"
+          ],
+          [
+            "E1",
+            "E2",
+            "E4",
+            "E5",
+            "E6",
+            "E7",
+            "E8"
+          ]
+        ],
+        "closed": true,
+        "queries": [
+          {
+            "id": "q_has_E1",
+            "has": "E1",
+            "cost": 1.0,
+            "exposes": [
+              "E1"
+            ]
+          },
+          {
+            "id": "q_has_E2",
+            "has": "E2",
+            "cost": 1.0,
+            "exposes": [
+              "E2"
+            ]
+          },
+          {
+            "id": "q_has_E3",
+            "has": "E3",
+            "cost": 1.0,
+            "exposes": [
+              "E3"
+            ]
+          },
+          {
+            "id": "q_has_E4",
+            "has": "E4",
+            "cost": 1.0,
+            "exposes": [
+              "E4"
+            ]
+          },
+          {
+            "id": "q_has_E5",
+            "has": "E5",
+            "cost": 1.0,
+            "exposes": [
+              "E5"
+            ]
+          },
+          {
+            "id": "q_has_E6",
+            "has": "E6",
+            "cost": 1.0,
+            "exposes": [
+              "E6"
+            ]
+          },
+          {
+            "id": "q_has_E7",
+            "has": "E7",
+            "cost": 1.0,
+            "exposes": [
+              "E7"
+            ]
+          },
+          {
+            "id": "q_has_E8",
+            "has": "E8",
+            "cost": 1.0,
+            "exposes": [
+              "E8"
+            ]
+          },
+          {
+            "id": "q_grp_left",
+            "count_of": [
+              "E1",
+              "E2",
+              "E3",
+              "E4"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          },
+          {
+            "id": "q_grp_right",
+            "count_of": [
+              "E5",
+              "E6",
+              "E7",
+              "E8"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          },
+          {
+            "id": "q_snap_all",
+            "snapshot_of": [
+              "E1",
+              "E2",
+              "E3",
+              "E4",
+              "E5",
+              "E6",
+              "E7",
+              "E8"
+            ],
+            "cost": 1.5,
+            "exposes": [
+              "E1",
+              "E2",
+              "E3",
+              "E4",
+              "E5",
+              "E6",
+              "E7",
+              "E8"
+            ]
+          }
+        ],
+        "actions": [
+          {
+            "id": "act_u_E1",
+            "U": [
+              "E1"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E2",
+            "U": [],
+            "G": [
+              "E2"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E3",
+            "U": [],
+            "G": [
+              "E3"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E4",
+            "U": [],
+            "G": [
+              "E4"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E5",
+            "U": [],
+            "G": [
+              "E5"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E6",
+            "U": [],
+            "G": [
+              "E6"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E7",
+            "U": [
+              "E7"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E8",
+            "U": [],
+            "G": [
+              "E8"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_comp_0",
+            "U": [
+              "E1"
+            ],
+            "G": [
+              "E6"
+            ],
+            "cost": 1.0
+          }
+        ],
+        "limits": {
+          "reads": 2,
+          "writes": 8
+        }
+      }
+    },
+    {
+      "family_id": "fam-n8-008",
+      "n": 8,
+      "belief_style": "sparse_subset",
+      "protected_fraction": 0.75,
+      "world_count": 14,
+      "read_cap": 3,
+      "instance": {
+        "schema": "atos.k0.v1",
+        "id": "fam-n8-008",
+        "effects": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "E7",
+          "E8"
+        ],
+        "worlds": [
+          [
+            "E2",
+            "E4",
+            "E6",
+            "E7",
+            "E8"
+          ],
+          [
+            "E1",
+            "E2",
+            "E3",
+            "E5",
+            "E7",
+            "E8"
+          ],
+          [
+            "E2",
+            "E5",
+            "E6",
+            "E7"
+          ],
+          [
+            "E1",
+            "E6",
+            "E7",
+            "E8"
+          ],
+          [
+            "E1",
+            "E2",
+            "E4",
+            "E6",
+            "E8"
+          ],
+          [
+            "E1",
+            "E3",
+            "E4",
+            "E7"
+          ],
+          [
+            "E3",
+            "E4",
+            "E7"
+          ],
+          [
+            "E2",
+            "E3",
+            "E4",
+            "E7",
+            "E8"
+          ],
+          [
+            "E4",
+            "E5",
+            "E6",
+            "E7",
+            "E8"
+          ],
+          [
+            "E1",
+            "E2",
+            "E3",
+            "E4"
+          ],
+          [
+            "E5",
+            "E8"
+          ],
+          [
+            "E1",
+            "E5",
+            "E8"
+          ],
+          [
+            "E1",
+            "E2",
+            "E3",
+            "E5"
+          ],
+          [
+            "E3",
+            "E4",
+            "E6",
+            "E8"
+          ]
+        ],
+        "closed": true,
+        "queries": [
+          {
+            "id": "q_has_E1",
+            "has": "E1",
+            "cost": 1.0,
+            "exposes": [
+              "E1"
+            ]
+          },
+          {
+            "id": "q_has_E2",
+            "has": "E2",
+            "cost": 1.0,
+            "exposes": [
+              "E2"
+            ]
+          },
+          {
+            "id": "q_has_E3",
+            "has": "E3",
+            "cost": 1.0,
+            "exposes": [
+              "E3"
+            ]
+          },
+          {
+            "id": "q_has_E4",
+            "has": "E4",
+            "cost": 1.0,
+            "exposes": [
+              "E4"
+            ]
+          },
+          {
+            "id": "q_has_E5",
+            "has": "E5",
+            "cost": 1.0,
+            "exposes": [
+              "E5"
+            ]
+          },
+          {
+            "id": "q_has_E6",
+            "has": "E6",
+            "cost": 1.0,
+            "exposes": [
+              "E6"
+            ]
+          },
+          {
+            "id": "q_has_E7",
+            "has": "E7",
+            "cost": 1.0,
+            "exposes": [
+              "E7"
+            ]
+          },
+          {
+            "id": "q_has_E8",
+            "has": "E8",
+            "cost": 1.0,
+            "exposes": [
+              "E8"
+            ]
+          },
+          {
+            "id": "q_grp_left",
+            "count_of": [
+              "E1",
+              "E2",
+              "E3",
+              "E4"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          },
+          {
+            "id": "q_grp_right",
+            "count_of": [
+              "E5",
+              "E6",
+              "E7",
+              "E8"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          }
+        ],
+        "actions": [
+          {
+            "id": "act_g_E1",
+            "U": [],
+            "G": [
+              "E1"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E2",
+            "U": [],
+            "G": [
+              "E2"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E3",
+            "U": [
+              "E3"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E4",
+            "U": [],
+            "G": [
+              "E4"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E5",
+            "U": [],
+            "G": [
+              "E5"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E6",
+            "U": [],
+            "G": [
+              "E6"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E7",
+            "U": [],
+            "G": [
+              "E7"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E8",
+            "U": [
+              "E8"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_comp_0",
+            "U": [
+              "E1"
+            ],
+            "G": [
+              "E7"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_comp_1",
+            "U": [
+              "E8"
+            ],
+            "G": [
+              "E3",
+              "E4",
+              "E7"
+            ],
+            "cost": 1.0
+          }
+        ],
+        "limits": {
+          "reads": 3,
+          "writes": 8
+        }
+      }
+    },
+    {
+      "family_id": "fam-n8-009",
+      "n": 8,
+      "belief_style": "uncertain_window",
+      "protected_fraction": 0.25,
+      "world_count": 3,
+      "read_cap": 3,
+      "instance": {
+        "schema": "atos.k0.v1",
+        "id": "fam-n8-009",
+        "effects": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "E7",
+          "E8"
+        ],
+        "worlds": [
+          [
+            "E1",
+            "E2",
+            "E3"
+          ],
+          [
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "E6"
+          ],
+          [
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "E5"
+          ]
+        ],
+        "closed": true,
+        "queries": [
+          {
+            "id": "q_has_E1",
+            "has": "E1",
+            "cost": 1.0,
+            "exposes": [
+              "E1"
+            ]
+          },
+          {
+            "id": "q_has_E2",
+            "has": "E2",
+            "cost": 1.0,
+            "exposes": [
+              "E2"
+            ]
+          },
+          {
+            "id": "q_has_E3",
+            "has": "E3",
+            "cost": 1.0,
+            "exposes": [
+              "E3"
+            ]
+          },
+          {
+            "id": "q_has_E4",
+            "has": "E4",
+            "cost": 1.0,
+            "exposes": [
+              "E4"
+            ]
+          },
+          {
+            "id": "q_has_E5",
+            "has": "E5",
+            "cost": 1.0,
+            "exposes": [
+              "E5"
+            ]
+          },
+          {
+            "id": "q_has_E6",
+            "has": "E6",
+            "cost": 1.0,
+            "exposes": [
+              "E6"
+            ]
+          },
+          {
+            "id": "q_has_E7",
+            "has": "E7",
+            "cost": 1.0,
+            "exposes": [
+              "E7"
+            ]
+          },
+          {
+            "id": "q_has_E8",
+            "has": "E8",
+            "cost": 1.0,
+            "exposes": [
+              "E8"
+            ]
+          },
+          {
+            "id": "q_grp_left",
+            "count_of": [
+              "E1",
+              "E2",
+              "E3",
+              "E4"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          },
+          {
+            "id": "q_grp_right",
+            "count_of": [
+              "E5",
+              "E6",
+              "E7",
+              "E8"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          }
+        ],
+        "actions": [
+          {
+            "id": "act_u_E1",
+            "U": [
+              "E1"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E2",
+            "U": [],
+            "G": [
+              "E2"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E3",
+            "U": [
+              "E3"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E4",
+            "U": [
+              "E4"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E5",
+            "U": [
+              "E5"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E6",
+            "U": [
+              "E6"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E7",
+            "U": [
+              "E7"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E8",
+            "U": [],
+            "G": [
+              "E8"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_comp_0",
+            "U": [
+              "E2"
+            ],
+            "G": [
+              "E5"
+            ],
+            "cost": 1.0
+          }
+        ],
+        "limits": {
+          "reads": 3,
+          "writes": 8
+        }
+      }
+    },
+    {
+      "family_id": "fam-n8-010",
+      "n": 8,
+      "belief_style": "uncertain_window",
+      "protected_fraction": 0.5,
+      "world_count": 4,
+      "read_cap": 1,
+      "instance": {
+        "schema": "atos.k0.v1",
+        "id": "fam-n8-010",
+        "effects": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "E7",
+          "E8"
+        ],
+        "worlds": [
+          [
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "E5",
+            "E6"
+          ],
+          [
+            "E1",
+            "E2",
+            "E3",
+            "E4"
+          ],
+          [
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "E6"
+          ],
+          [
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "E5"
+          ]
+        ],
+        "closed": true,
+        "queries": [
+          {
+            "id": "q_has_E1",
+            "has": "E1",
+            "cost": 1.0,
+            "exposes": [
+              "E1"
+            ]
+          },
+          {
+            "id": "q_has_E2",
+            "has": "E2",
+            "cost": 1.0,
+            "exposes": [
+              "E2"
+            ]
+          },
+          {
+            "id": "q_has_E3",
+            "has": "E3",
+            "cost": 1.0,
+            "exposes": [
+              "E3"
+            ]
+          },
+          {
+            "id": "q_has_E4",
+            "has": "E4",
+            "cost": 1.0,
+            "exposes": [
+              "E4"
+            ]
+          },
+          {
+            "id": "q_has_E5",
+            "has": "E5",
+            "cost": 1.0,
+            "exposes": [
+              "E5"
+            ]
+          },
+          {
+            "id": "q_has_E6",
+            "has": "E6",
+            "cost": 1.0,
+            "exposes": [
+              "E6"
+            ]
+          },
+          {
+            "id": "q_has_E7",
+            "has": "E7",
+            "cost": 1.0,
+            "exposes": [
+              "E7"
+            ]
+          },
+          {
+            "id": "q_has_E8",
+            "has": "E8",
+            "cost": 1.0,
+            "exposes": [
+              "E8"
+            ]
+          },
+          {
+            "id": "q_grp_left",
+            "count_of": [
+              "E1",
+              "E2",
+              "E3",
+              "E4"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          },
+          {
+            "id": "q_grp_right",
+            "count_of": [
+              "E5",
+              "E6",
+              "E7",
+              "E8"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          }
+        ],
+        "actions": [
+          {
+            "id": "act_g_E1",
+            "U": [],
+            "G": [
+              "E1"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E2",
+            "U": [
+              "E2"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E3",
+            "U": [],
+            "G": [
+              "E3"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E4",
+            "U": [],
+            "G": [
+              "E4"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E5",
+            "U": [
+              "E5"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E6",
+            "U": [
+              "E6"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E7",
+            "U": [],
+            "G": [
+              "E7"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E8",
+            "U": [
+              "E8"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_comp_0",
+            "U": [
+              "E8"
+            ],
+            "G": [
+              "E3"
+            ],
+            "cost": 1.0
+          }
+        ],
+        "limits": {
+          "reads": 1,
+          "writes": 8
+        }
+      }
+    },
+    {
+      "family_id": "fam-n8-011",
+      "n": 8,
+      "belief_style": "cardinality_slice",
+      "protected_fraction": 0.25,
+      "world_count": 4,
+      "read_cap": 4,
+      "instance": {
+        "schema": "atos.k0.v1",
+        "id": "fam-n8-011",
+        "effects": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "E7",
+          "E8"
+        ],
+        "worlds": [
+          [
+            "E1",
+            "E3",
+            "E6",
+            "E7"
+          ],
+          [
+            "E1",
+            "E3",
+            "E6",
+            "E8"
+          ],
+          [
+            "E1",
+            "E3",
+            "E5",
+            "E7"
+          ],
+          [
+            "E1",
+            "E3",
+            "E4",
+            "E8"
+          ]
+        ],
+        "closed": true,
+        "queries": [
+          {
+            "id": "q_has_E1",
+            "has": "E1",
+            "cost": 1.0,
+            "exposes": [
+              "E1"
+            ]
+          },
+          {
+            "id": "q_has_E2",
+            "has": "E2",
+            "cost": 1.0,
+            "exposes": [
+              "E2"
+            ]
+          },
+          {
+            "id": "q_has_E3",
+            "has": "E3",
+            "cost": 1.0,
+            "exposes": [
+              "E3"
+            ]
+          },
+          {
+            "id": "q_has_E4",
+            "has": "E4",
+            "cost": 1.0,
+            "exposes": [
+              "E4"
+            ]
+          },
+          {
+            "id": "q_has_E5",
+            "has": "E5",
+            "cost": 1.0,
+            "exposes": [
+              "E5"
+            ]
+          },
+          {
+            "id": "q_has_E6",
+            "has": "E6",
+            "cost": 1.0,
+            "exposes": [
+              "E6"
+            ]
+          },
+          {
+            "id": "q_has_E7",
+            "has": "E7",
+            "cost": 1.0,
+            "exposes": [
+              "E7"
+            ]
+          },
+          {
+            "id": "q_has_E8",
+            "has": "E8",
+            "cost": 1.0,
+            "exposes": [
+              "E8"
+            ]
+          },
+          {
+            "id": "q_grp_left",
+            "count_of": [
+              "E1",
+              "E2",
+              "E3",
+              "E4"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          },
+          {
+            "id": "q_grp_right",
+            "count_of": [
+              "E5",
+              "E6",
+              "E7",
+              "E8"
+            ],
+            "cost": 1.0,
+            "exposes": []
+          }
+        ],
+        "actions": [
+          {
+            "id": "act_g_E1",
+            "U": [],
+            "G": [
+              "E1"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E2",
+            "U": [
+              "E2"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E3",
+            "U": [
+              "E3"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E4",
+            "U": [
+              "E4"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E5",
+            "U": [
+              "E5"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E6",
+            "U": [
+              "E6"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_g_E7",
+            "U": [],
+            "G": [
+              "E7"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_u_E8",
+            "U": [
+              "E8"
+            ],
+            "G": [],
+            "cost": 1.0
+          },
+          {
+            "id": "act_comp_0",
+            "U": [
+              "E3"
+            ],
+            "G": [
+              "E6",
+              "E8",
+              "E2"
+            ],
+            "cost": 1.0
+          },
+          {
+            "id": "act_comp_1",
+            "U": [
+              "E1"
+            ],
+            "G": [
+              "E8",
+              "E3"
+            ],
+            "cost": 1.0
+          }
+        ],
+        "limits": {
+          "reads": 4,
+          "writes": 8
+        }
+      }
+    }
+  ]
+}

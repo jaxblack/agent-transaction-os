@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jaxblack/agent-transaction-os/schemas/atos.certificate.v1.schema.json",
+  "title": "ATOS K0 Recovery Certificate v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "verdict",
+    "instance_id",
+    "instance_digest",
+    "contract_version",
+    "snapshot_id",
+    "grant_id",
+    "limits",
+    "epoch",
+    "expires_at"
+  ],
+  "properties": {
+    "schema": { "const": "atos.certificate.v1" },
+    "verdict": {
+      "type": "string",
+      "enum": ["EXECUTE", "READ", "UNSAT_BOUNDED", "UNKNOWN", "INVALID_EVIDENCE", "PREEXISTING_VIOLATION"]
+    },
+    "instance_id": { "type": "string", "minLength": 1 },
+    "instance_digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "contract_version": { "type": "string", "minLength": 1 },
+    "snapshot_id": { "type": "string", "minLength": 1 },
+    "grant_id": { "type": "string", "minLength": 1 },
+    "limits": {
+      "type": "object",
+      "required": ["reads", "writes"],
+      "properties": {
+        "reads": { "type": "integer", "minimum": 0 },
+        "writes": { "type": "integer", "minimum": 0 },
+        "max_read_cost": { "type": "number", "minimum": 0 },
+        "max_write_cost": { "type": "number", "minimum": 0 }
+      }
+    },
+    "epoch": { "type": "integer", "minimum": 0 },
+    "expires_at": { "type": "string", "minLength": 1 },
+    "metrics": {
+      "type": "object",
+      "properties": {
+        "worst_read_cost": { "type": ["number", "null"] },
+        "worst_read_calls": { "type": ["integer", "null"] },
+        "worst_disclosed_objects": { "type": ["integer", "null"] },
+        "worst_write_cost": { "type": ["number", "null"] },
+        "worst_write_steps": { "type": ["integer", "null"] },
+        "solver_nodes_expanded": { "type": "integer", "minimum": 0 },
+        "solve_time_ms": { "type": "number", "minimum": 0 }
+      }
+    },
+    "policy": {
+      "type": "object"
+    },
+    "unsat_dag": {
+      "type": "object"
+    },
+    "reason": {
+      "type": "string"
+    },
+    "explanation": {
+      "type": "object"
+    }
+  }
+}
